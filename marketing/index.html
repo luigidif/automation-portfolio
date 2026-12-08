@@ -1,61 +1,61 @@
-<title>Central de Marketing E2M</title>
+<title>E2M Marketing Hub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap">
 <script>
 window.DEMO_CFG = {
-  key: "csg-demo-marketing-v1",
+  key: "csg-demo-marketing-en-v1",
   back: "../#marketing",
-  note: "This is the real Marketing hub UI (in Portuguese, built for a Brazilian team). AI drafting, Metricool and Google Drive are switched off here; approve, reject, warnings and next steps all work.",
+  note: "This page runs in demo mode to keep the team's processes and clients confidential. AI drafting, Metricool and Google Drive are switched off; approving, rejecting, warnings, next steps and the weekly report all work.",
   seed: function () {
-    var d = new Date(), iso = function (x) { return x.toISOString().slice(0, 10); };
+    var d = new Date(), iso = function (x) { return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
     var next = function (wd) { var x = new Date(d); x.setDate(x.getDate() + ((wd - x.getDay() + 7) % 7 || 7)); return iso(x); };
     var now = d.toISOString(), wed = next(3), fri = next(5);
     var H = function (acao, texto) { return { acao: acao, em: now, por: "u_demo", texto: texto || "" }; };
-    var tags = ["#engenhariademateriais", "#empresajunior", "#usp", "#saocarlos"];
+    var tags = ["#materialsengineering", "#juniorenterprise", "#engineering", "#manufacturing"];
     return {
-      "mkt/estado": { topico: { periodo: "Semana atual", titulo: "Foco em carrosséis educativos", resumo: "Dois carrosséis por semana, quarta e sexta às 12h, só no Instagram." } },
-      "posts/delaminacao": {
-        titulo: "Por que o compósito delamina sem aviso?", formato: "carrossel", status: "aguardando", data: wed, hora: "12:00", pilar: "educativo",
-        gancho: "Sua peça de compósito parece perfeita por fora e já está se soltando por dentro.",
-        legenda: "Sua peça de compósito parece perfeita por fora e já está se soltando por dentro. Isso se chama delaminação: as camadas do laminado se separam e a peça perde resistência, muitas vezes sem sinal visível. Nos slides, mostramos por que acontece, como suspeitar e o que checar antes de a peça falhar.\n\n" + tags.join(" ") + " #compositos\n\nReferência: Callister & Rethwisch, Ciência e Engenharia de Materiais (cap. de compósitos); ASTM D2344.",
-        cta: "Comente qual defeito em compósitos você quer ver no próximo post.", hashtags: tags.concat(["#compositos"]), midias: [], musica: "", roteiro: [], comentario: "",
+      "mkt/estado": { topico: { periodo: "This week", titulo: "Focus on educational carousels", resumo: "Two carousels a week, Wednesday and Friday at 12:00, Instagram only." } },
+      "posts/delamination": {
+        titulo: "Why do composites delaminate without warning?", formato: "carrossel", status: "aguardando", data: wed, hora: "12:00", pilar: "educativo",
+        gancho: "Your composite part looks perfect on the outside and is already coming apart inside.",
+        legenda: "Your composite part looks perfect on the outside and is already coming apart inside. It's called delamination: the layers of the laminate separate and the part loses strength, often with no visible sign. Swipe to see why it happens, how to spot it and what to check before the part fails.\n\n" + tags.join(" ") + " #composites\n\nReferences: Callister & Rethwisch, Materials Science and Engineering (composites chapter); ASTM D2344.",
+        cta: "Comment which composite defect you'd like us to explain next.", hashtags: tags.concat(["#composites"]), midias: [], musica: "", roteiro: [], comentario: "",
         slides: [
-          { tipo: "capa", tag: "COMPÓSITOS", titulo: "Por que o compósito *delamina* sem aviso?", texto: "Entenda onde o laminado costuma falhar por dentro." },
-          { tipo: "conteudo", tag: "01 · O PROBLEMA", titulo: "A falha *mora* entre as camadas", texto: "No laminado, as fibras são fortes. A **resina entre as camadas** é o elo mais fraco.", caixa: { rotulo: "BOM SABER", texto: "Delaminação é a separação das camadas do laminado." } },
-          { tipo: "lista", tag: "02 · ORIGENS", titulo: "Onde nasce o *defeito*", texto: "Quatro origens comuns, da fabricação ao uso.", itens: [{ titulo: "Cura mal controlada", sub: "Temperatura ou tempo fora do especificado" }, { titulo: "Vazios na resina", sub: "Bolhas presas durante a laminação" }, { titulo: "Superfície contaminada", sub: "Óleo ou umidade entre camadas" }, { titulo: "Carga fora do projeto", sub: "Impacto que a peça não previa" }] },
-          { tipo: "conteudo", tag: "03 · COMO VERIFICAR", titulo: "O que a *inspeção* mostra", texto: "Inspeção visual e teste de batida levantam suspeitas. O ensaio de **cisalhamento interlaminar** mede a resistência entre camadas.", fluxo: ["Inspeção visual", "Ensaio em corpos de prova", "Relatório com recomendação"] },
-          { tipo: "cta", tag: "PRÓXIMO PASSO", titulo: "Sua peça falhou *cedo*?", texto: "Fale com a gente e conte o que aconteceu.", contato: true, fontes: "Callister & Rethwisch, Ciência e Engenharia de Materiais. ASTM D2344." }
+          { tipo: "capa", tag: "COMPOSITES", titulo: "Why do composites *delaminate* without warning?", texto: "Where a laminate usually fails on the inside." },
+          { tipo: "conteudo", tag: "01 · THE PROBLEM", titulo: "Failure *lives* between the layers", texto: "In a laminate the fibers are strong. The **resin between the layers** is the weakest link.", caixa: { rotulo: "GOOD TO KNOW", texto: "Delamination is the separation of the laminate's layers." } },
+          { tipo: "lista", tag: "02 · ROOT CAUSES", titulo: "Where the *defect* starts", texto: "Four common causes, from manufacturing to use.", itens: [{ titulo: "Poorly controlled cure", sub: "Temperature or time out of spec" }, { titulo: "Voids in the resin", sub: "Air trapped during layup" }, { titulo: "Contaminated surface", sub: "Oil or moisture between layers" }, { titulo: "Off-design loads", sub: "An impact the part wasn't designed for" }] },
+          { tipo: "conteudo", tag: "03 · HOW TO CHECK", titulo: "What *inspection* reveals", texto: "Visual inspection and tap testing raise suspicion. The **interlaminar shear** test measures the strength between layers.", fluxo: ["Visual inspection", "Test on specimens", "Report with recommendation"] },
+          { tipo: "cta", tag: "NEXT STEP", titulo: "Did your part fail *early*?", texto: "Talk to us and tell us what happened.", contato: true, fontes: "Callister & Rethwisch, Materials Science and Engineering. ASTM D2344." }
         ],
-        historico: [H("aguardando", "Criado pela IA a partir do briefing")], criadoEm: now, atualizadoEm: now, autor: "u_demo"
+        historico: [H("aguardando", "Drafted by the AI from a one-line brief")], criadoEm: now, atualizadoEm: now, autor: "u_demo"
       },
-      "posts/ceramica": {
-        titulo: "Por que a cerâmica quebra sem avisar?", formato: "carrossel", status: "agendado", data: fri, hora: "12:00", pilar: "educativo",
-        gancho: "Metal entorta antes de romper. Cerâmica, na maioria dos casos, não avisa.",
-        legenda: "Metal entorta antes de romper. Cerâmica industrial, na maioria dos casos, não avisa. Ela aguenta carga alta e calor extremo, mas pode trincar de uma vez por causa de um defeito minúsculo. Neste carrossel explicamos o que é tenacidade à fratura e o que checar antes de especificar uma cerâmica.\n\n" + tags.join(" ") + " #ceramicas\n\nReferência: Callister & Rethwisch; ASTM C1421.",
-        cta: "Vai usar cerâmica na sua peça? Fale com a gente antes de especificar.", hashtags: tags.concat(["#ceramicas"]), midias: [], musica: "", roteiro: [], comentario: "",
+      "posts/ceramics": {
+        titulo: "Why does ceramic break without warning?", formato: "carrossel", status: "agendado", data: fri, hora: "12:00", pilar: "educativo",
+        gancho: "Metal bends before it breaks. Ceramic, most of the time, gives no warning.",
+        legenda: "Metal bends before it breaks. Industrial ceramics, most of the time, give no warning. They take high loads and extreme heat, but can crack all at once because of a tiny flaw. This carousel explains fracture toughness and what to check before specifying a ceramic.\n\n" + tags.join(" ") + " #ceramics\n\nReferences: Callister & Rethwisch; ASTM C1421.",
+        cta: "Using ceramics in your part? Talk to us before you specify it.", hashtags: tags.concat(["#ceramics"]), midias: [], musica: "", roteiro: [], comentario: "",
         slides: [
-          { tipo: "capa", tag: "MATERIAIS CERÂMICOS", titulo: "Por que a cerâmica *quebra* sem avisar?", texto: "Dura, resistente ao calor e frágil. Entenda o porquê." },
-          { tipo: "conteudo", tag: "01 · POR QUE ACONTECE", titulo: "Falta *plasticidade*", texto: "Nas cerâmicas, as ligações entre átomos são rígidas e quase não deixam o material escoar. A energia da carga vai direto para a trinca." },
-          { tipo: "lista", tag: "02 · O QUE OLHAR", titulo: "Antes de *especificar*", texto: "Quatro pontos para checar:", itens: [{ titulo: "Tenacidade à fratura", sub: "Resistência ao avanço de trinca" }, { titulo: "Tipo de carga", sub: "Compressão é mais favorável que tração" }, { titulo: "Choque térmico", sub: "Mudança brusca de temperatura" }, { titulo: "Processamento", sub: "Porosidade e defeitos de sinterização" }] },
-          { tipo: "cta", tag: "PRÓXIMO PASSO", titulo: "Vai usar cerâmica na sua *peça*?", texto: "Fale com a gente antes de especificar.", contato: true, fontes: "Callister & Rethwisch. ASTM C1421." }
+          { tipo: "capa", tag: "CERAMIC MATERIALS", titulo: "Why does ceramic *break* without warning?", texto: "Hard, heat resistant and brittle. Here's why." },
+          { tipo: "conteudo", tag: "01 · WHY IT HAPPENS", titulo: "No *plasticity*", texto: "In ceramics the bonds between atoms are rigid and barely let the material yield. The load's energy goes straight into the crack." },
+          { tipo: "lista", tag: "02 · WHAT TO CHECK", titulo: "Before you *specify*", texto: "Four points to check:", itens: [{ titulo: "Fracture toughness", sub: "Resistance to crack growth" }, { titulo: "Load type", sub: "Compression beats tension" }, { titulo: "Thermal shock", sub: "Sudden temperature changes" }, { titulo: "Processing quality", sub: "Porosity and sintering defects" }] },
+          { tipo: "cta", tag: "NEXT STEP", titulo: "Using ceramic in your *part*?", texto: "Talk to us before you specify it.", contato: true, fontes: "Callister & Rethwisch. ASTM C1421." }
         ],
-        historico: [H("aguardando", "Criado pela IA a partir do briefing"), H("aprovado"), H("agendado", "Agendado no Metricool (demo)")], criadoEm: now, atualizadoEm: now, autor: "u_demo"
+        historico: [H("aguardando", "Drafted by the AI from a one-line brief"), H("aprovado"), H("agendado", "Scheduled in Metricool (demo)")], criadoEm: now, atualizadoEm: now, autor: "u_demo"
       },
-      "decisoes/d1": { titulo: "Qual tema entra no carrossel da próxima quarta?", contexto: "Os dois temas têm referências prontas. Escolha um para a IA montar os slides.", opcoes: ["Tratamento térmico de aços", "Corrosão em parafusos"], status: "pendente", criadoEm: now, origem: "ia" },
-      "avisos/a1": { tipo: "aviso", texto: "Exemplo de aviso: confira se a legenda do post de sexta cita as normas corretas.", criadoEm: now, origem: "ia" },
-      "avisos/a2": { tipo: "problema", texto: "Exemplo de problema: uma imagem enviada estava em baixa resolução e foi trocada por um diagrama.", criadoEm: now, origem: "ia" },
-      "passos/s1": { texto: "Revisar o carrossel de quarta e aprovar", responsavel: "Marketing", prazo: wed, feito: false, criadoEm: now },
-      "passos/s2": { texto: "Gravar o vídeo curto da visita ao laboratório", responsavel: "Marketing", prazo: "", feito: false, criadoEm: now },
-      "passos/s3": { texto: "Definir os temas do mês", responsavel: "Diretoria", prazo: "", feito: true, criadoEm: now },
+      "decisoes/d1": { titulo: "Which topic goes into next Wednesday's carousel?", contexto: "Both topics have references ready. Pick one and the AI builds the slides.", opcoes: ["Heat treatment of steels", "Corrosion in bolts"], status: "pendente", criadoEm: now, origem: "ia" },
+      "avisos/a1": { tipo: "aviso", texto: "Sample warning: check that Friday's caption cites the right standards.", criadoEm: now, origem: "ia" },
+      "avisos/a2": { tipo: "problema", texto: "Sample issue: an uploaded photo was low resolution, so it was replaced with a diagram.", criadoEm: now, origem: "ia" },
+      "passos/s1": { texto: "Review Wednesday's carousel and approve it", responsavel: "Marketing", prazo: wed, feito: false, criadoEm: now },
+      "passos/s2": { texto: "Record the short lab visit video", responsavel: "Marketing", prazo: "", feito: false, criadoEm: now },
+      "passos/s3": { texto: "Define the topics for the month", responsavel: "Board", prazo: "", feito: true, criadoEm: now },
       "mkt/metricas": {
         marca: "@demo", em: now, seguidores: 1240, seguidoresIni: 1180, alcance7: 980, publicados7: 2,
         g30: { alcance: 6400, views: 9100, interacoes: 520, engajadas: 410, conteudos: 8, feed: 6, reels: 2, reelsViews: 3100, ganhos: 64, perdas: 4 },
         audiencia: { total: 1240, genero: { F: 470, M: 690, U: 80 }, idade: [{ faixa: "18-24", f: 210, m: 300, u: 30 }, { faixa: "25-34", f: 160, m: 250, u: 25 }, { faixa: "35-44", f: 60, m: 90, u: 15 }, { faixa: "45-54", f: 30, m: 40, u: 8 }, { faixa: "55-64", f: 10, m: 10, u: 2 }] },
         stories: { n: 0, alcance: 0, impressoes: 0, respostas: 0, saidas: 0 },
         ultimos: [
-          { tipo: "Carrossel/foto", texto: "Termoplástico ou termofixo: qual escolher? (post de exemplo)", data: "20261202120000", alcance: 820, views: 1300, curtidas: 74, comentarios: 9, compart: 6, salvos: 21 },
-          { tipo: "Carrossel/foto", texto: "Como ler um certificado de material (post de exemplo)", data: "20261127120000", alcance: 690, views: 1010, curtidas: 58, comentarios: 5, compart: 4, salvos: 17 },
-          { tipo: "Reels", texto: "Um dia no laboratório (post de exemplo)", data: "20261120120000", alcance: 1540, views: 3100, curtidas: 112, comentarios: 14, compart: 11, salvos: 6 }
+          { tipo: "Carousel", texto: "Thermoplastic or thermoset: which one to choose? (sample post)", data: "20261202120000", url: "", alcance: 820, views: 1300, curtidas: 74, comentarios: 9, compart: 6, salvos: 21 },
+          { tipo: "Carousel", texto: "How to read a material certificate (sample post)", data: "20261127120000", url: "", alcance: 690, views: 1010, curtidas: 58, comentarios: 5, compart: 4, salvos: 17 },
+          { tipo: "Reels", texto: "A day in the lab (sample post)", data: "20261120120000", url: "", alcance: 1540, views: 3100, curtidas: 112, comentarios: 14, compart: 11, salvos: 6, passou3: 31 }
         ]
       }
     };
@@ -126,15 +126,15 @@ window.DEMO_CFG = {
   function banner() {
     var b = document.createElement("div");
     b.setAttribute("role", "note");
-    b.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;max-width:340px;background:#14182b;color:#fff;font:13px/1.45 Arial,sans-serif;padding:12px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-    b.innerHTML = '<strong style="display:block;margin-bottom:4px">Public demo · sample data</strong>' + (CFG.note || "") +
-      ' Changes stay in this browser only.<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' +
-      '<a href="' + (CFG.back || "../") + '" style="color:#fff;background:#2747d8;padding:5px 10px;border-radius:6px;text-decoration:none">← Back to portfolio</a>' +
-      '<button type="button" id="demoReset" style="background:transparent;color:#fff;border:1px solid #5d6275;padding:5px 10px;border-radius:6px;cursor:pointer">Reset demo</button>' +
-      '<button type="button" id="demoHide" style="background:transparent;color:#9a9fb4;border:0;cursor:pointer">Hide</button></div>';
-    document.body.appendChild(b);
+    b.id = "csgDemoBar";
+    b.style.cssText = "position:relative;z-index:5;background:#fff7e6;color:#5a3b00;border-bottom:1px solid #f0d9a8;font:14px/1.45 Inter,Arial,sans-serif;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+    b.innerHTML = '<span style="background:#a15c00;color:#fff;font-weight:600;font-size:12px;padding:3px 8px;border-radius:999px">Demo</span>' +
+      '<span style="flex:1;min-width:240px"><b>Demo version for Clear Summit Group.</b> ' + (CFG.note || "") +
+      ' Every company and number here is fictional, and nothing you change leaves your browser.</span>' +
+      '<a href="' + (CFG.back || "../") + '" style="color:#fff;background:#2747d8;padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;white-space:nowrap">← Back to portfolio</a>' +
+      '<button type="button" id="demoReset" style="background:#fff;color:#5a3b00;border:1px solid #e0c48a;padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap">Reset demo</button>';
+    document.body.insertBefore(b, document.body.firstChild);
     b.querySelector("#demoReset").onclick = function () { db.reset(); };
-    b.querySelector("#demoHide").onclick = function () { b.remove(); };
   }
   if (document.body) banner(); else document.addEventListener("DOMContentLoaded", banner);
 })();
@@ -465,11 +465,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
   <aside class="side" aria-label="Menu">
     <div class="side-logo"><img id="sideLogo" alt="E2M"></div>
     <nav class="side-nav">
-      <a class="mod" href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Módulos</a>
-      <a href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Início</a>
-      <a href="https://gestao.e2mjr.com/tarefas" target="_blank" rel="noopener">Tarefas</a>
+      <a class="mod" href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Modules</a>
+      <a href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Home</a>
+      <a href="https://gestao.e2mjr.com/tarefas" target="_blank" rel="noopener">Tasks</a>
       <a href="https://gestao.e2mjr.com/weekly" target="_blank" rel="noopener">Weekly</a>
-      <a href="https://gestao.e2mjr.com/agendas" target="_blank" rel="noopener">Agenda</a>
+      <a href="https://gestao.e2mjr.com/agendas" target="_blank" rel="noopener">Calendar</a>
       <a href="https://gestao.e2mjr.com/okrs" target="_blank" rel="noopener">OKRs</a>
       <a href="https://gestao.e2mjr.com/workspace" target="_blank" rel="noopener">Work Space</a>
       <a class="active" href="#central" aria-current="page">Marketing</a>
@@ -482,15 +482,15 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
       <header class="page-head">
         <div>
           <h1>Marketing</h1>
-          <p>Posts, decisões e números do Instagram @e2m.jr, num lugar só.</p>
+          <p>Posts, decisions and Instagram numbers for @e2m.jr, in one place.</p>
         </div>
         <span class="live" id="liveState"><i></i><span>Conectando…</span></span>
       </header>
 
-      <nav class="tabs" role="tablist" aria-label="Seções">
-        <a href="#central" role="tab" id="tab-central" aria-selected="true">Central</a>
-        <a href="#editor" role="tab" id="tab-editor" aria-selected="false">Edição de post</a>
-        <a href="#relatorio" role="tab" id="tab-relatorio" aria-selected="false">Relatório da semana</a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <a href="#central" role="tab" id="tab-central" aria-selected="true">Hub</a>
+        <a href="#editor" role="tab" id="tab-editor" aria-selected="false">Post editor</a>
+        <a href="#relatorio" role="tab" id="tab-relatorio" aria-selected="false">Weekly report</a>
       </nav>
 
       <section id="view-central" class="stack" aria-labelledby="tab-central">
@@ -501,23 +501,23 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
 
         <div class="card" id="chatCard">
           <div class="card-h">
-            <div><h2>Converse com a IA</h2><div class="sub">Peça qualquer coisa: post, vídeo do zero, ajuste ou mudança na central. A IA executa na hora e mostra o que fez. Sua conversa é privada.</div></div>
+            <div><h2>Chat with the AI</h2><div class="sub">Ask for anything: a post, a video from scratch, an edit or a change in the hub. The AI does it right away and shows what it did. Your chat is private.</div></div>
           </div>
           <div class="chat-log" id="chatLog" aria-live="polite"></div>
           <div class="sugs" id="chatSugs"></div>
           <form class="chat-form" id="chatForm">
-            <label class="grow" for="chatInput" style="display:block"><span class="small muted" style="display:none">Mensagem</span>
-              <textarea id="chatInput" class="ta" rows="2" placeholder="Ex.: crie o carrossel de 02/12 sobre seleção de materiais com 7 slides"></textarea></label>
-            <button class="btn btn-primary" id="chatSend" type="submit">Enviar</button>
-            <button class="btn" id="chatStop" type="button" hidden>Parar</button>
+            <label class="grow" for="chatInput" style="display:block"><span class="small muted" style="display:none">Message</span>
+              <textarea id="chatInput" class="ta" rows="2" placeholder="E.g. create the 12/02 carousel about material selection, 7 slides"></textarea></label>
+            <button class="btn btn-primary" id="chatSend" type="submit">Send</button>
+            <button class="btn" id="chatStop" type="button" hidden>Stop</button>
           </form>
           <div class="hint" id="chatNote" style="margin-top:8px"></div>
         </div>
 
         <div class="card">
           <div class="card-h" style="margin:0">
-            <div><h2>Edição de post</h2><div class="sub">Monte carrossel ou Reels do zero ou com seus arquivos, e baixe pelo histórico.</div></div>
-            <a class="btn btn-primary" href="#editor">Abrir editor</a>
+            <div><h2>Post editor</h2><div class="sub">Build a carousel or Reel from scratch or from your own files, then download it from the history.</div></div>
+            <a class="btn btn-primary" href="#editor">Open editor</a>
           </div>
         </div>
 
@@ -569,12 +569,12 @@ const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDa
 const parseDay = s => { const [y, m, d] = String(s || "").split("-").map(Number); return new Date(y || 2000, (m || 1) - 1, d || 1); };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 function mondayOf(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
-const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
-const fmtDM = d => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
+const DIAS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const fmtDM = d => `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
 const nowIso = () => new Date().toISOString();
-const fmtNum = n => (n == null || !isFinite(n)) ? "n/d" : new Intl.NumberFormat("pt-BR").format(Math.round(n));
+const fmtNum = n => (n == null || !isFinite(n)) ? "n/d" : new Intl.NumberFormat("en-US").format(Math.round(n));
 function fmtWhen(iso) { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; return `${fmtDM(d)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
-function fmtPostDate(p) { if (!p.data) return "Sem data"; const d = parseDay(p.data); return `${DIAS[d.getDay()]} ${fmtDM(d)}${p.hora ? " · " + p.hora : ""}`; }
+function fmtPostDate(p) { if (!p.data) return "No date"; const d = parseDay(p.data); return `${DIAS[d.getDay()]} ${fmtDM(d)}${p.hora ? " · " + p.hora : ""}`; }
 function weekRange(off) { const mon = addDays(mondayOf(new Date()), 7 * off); return { mon, sun: addDays(mon, 6), from: isoDay(mon), to: isoDay(addDays(mon, 6)) }; }
 const plain = s => String(s || "").replace(/\*\*?/g, "");
 const slug = s => plain(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "post";
@@ -582,8 +582,8 @@ function toast(msg, err) { const t = h("div", { class: err ? "err" : "" }, msg);
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 async function copyText(text, btn) {
-  try { await navigator.clipboard.writeText(text); toast("Copiado."); }
-  catch { const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("Copiado."); } catch { toast("Selecione e copie manualmente.", true); } ta.remove(); }
+  try { await navigator.clipboard.writeText(text); toast("Copied."); }
+  catch { const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("Copied."); } catch { toast("Select and copy it manually.", true); } ta.remove(); }
 }
 const SVG_CHEV = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("width", "14"); s.setAttribute("height", "14"); s.setAttribute("viewBox", "0 0 24 24"); s.innerHTML = '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; return s; };
 
@@ -593,20 +593,20 @@ const S = { posts: [], decisoes: [], avisos: [], passos: [], midias: [], relator
   ui: { exp: new Set(), adj: new Set(), rec: new Set(), aplicando: new Set(), decOpt: {}, sched: new Set(), agendando: false, cap: new Set(), mc: new Set(), drive: new Set() }, weekOff: 0, chatRun: null };
 const C = { db: null, user: null, assets: null, sample: null, mcp: null, downloads: null, tools: false, maxTools: 0, images: false, maxImages: 0 };
 const STATUS = {
-  rascunho: { t: "Rascunho", c: "st-grey" }, aguardando: { t: "Aguardando aprovação", c: "st-amber" }, ajuste: { t: "Em ajuste", c: "st-blue" },
-  aprovado: { t: "Aprovado", c: "st-green" }, agendado: { t: "Agendado", c: "st-cyan" }, publicado: { t: "Publicado", c: "st-dark" }, recusado: { t: "Recusado", c: "st-rose" }
+  rascunho: { t: "Draft", c: "st-grey" }, aguardando: { t: "Awaiting approval", c: "st-amber" }, ajuste: { t: "Being revised", c: "st-blue" },
+  aprovado: { t: "Approved", c: "st-green" }, agendado: { t: "Scheduled", c: "st-cyan" }, publicado: { t: "Published", c: "st-dark" }, recusado: { t: "Rejected", c: "st-rose" }
 };
-const FORMATOS = { carrossel: "Carrossel", reels: "Reels", story: "Stories", linkedin: "LinkedIn", imagem: "Imagem" };
-const PILARES = { educativo: "Educativo", case: "Case", servico: "Serviço", equipe: "Equipe", bastidores: "Bastidores", institucional: "Institucional", oportunidade: "Oportunidade" };
+const FORMATOS = { carrossel: "Carousel", reels: "Reels", story: "Stories", linkedin: "LinkedIn", imagem: "Image" };
+const PILARES = { educativo: "Educational", case: "Case", servico: "Service", equipe: "Team", bastidores: "Behind the scenes", institucional: "Institucional", oportunidade: "Opportunity" };
 
 /* ---------- banco ---------- */
 async function guard(fn, okMsg) {
   try { const r = await fn(); if (okMsg) toast(okMsg); return r ?? true; }
   catch (e) {
     const code = e && e.code;
-    if (code === "invalid_argument") toast("Sem permissão para alterar a central. Peça acesso de Contribuidor a quem compartilhou.", true);
-    else if (code === "quota_exceeded") toast("A central atingiu o limite de armazenamento. Apague itens antigos.", true);
-    else toast("Não foi possível salvar agora. Tente de novo em instantes.", true);
+    if (code === "invalid_argument") toast("You don't have permission to change the hub. Ask the owner for Contributor access.", true);
+    else if (code === "quota_exceeded") toast("The hub reached its storage limit. Delete old items.", true);
+    else toast("Couldn't save right now. Try again in a moment.", true);
     return false;
   }
 }
@@ -715,7 +715,7 @@ function drawLogo(ctx, x, y, w, withTag) {
   if (LOGO.white) ctx.drawImage(LOGO.white, x, y, w, w * LOGO.ratio);
   const hh = w * LOGO.ratio;
   if (withTag) {
-    const t = "ENGENHARIA DE MATERIAIS E MANUFATURA"; ctx.font = "700 20px Barlow"; setLS(ctx, "0px");
+    const t = "MATERIALS & MANUFACTURING ENGINEERING"; ctx.font = "700 20px Barlow"; setLS(ctx, "0px");
     const m = ctx.measureText(t).width; const fs = Math.max(10, 20 * (w * 1.02) / m);
     ctx.font = `700 ${fs}px Barlow`; ctx.fillStyle = "#fff"; ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillText(t, x, y + hh + fs * 0.6); ctx.textBaseline = "alphabetic";
     return hh + fs * 1.8;
@@ -898,7 +898,7 @@ function photoBg(ctx, img, W, H) {
   g = ctx.createLinearGradient(0, H * .4, 0, H); g.addColorStop(0, "rgba(11,11,12,0)"); g.addColorStop(.42, "rgba(11,11,12,.7)"); g.addColorStop(.72, "rgba(11,11,12,.93)"); g.addColorStop(1, "rgba(11,11,12,.98)"); ctx.fillStyle = g; ctx.fillRect(0, H * .4, W, H * .6);
 }
 function fitTitle(ctx, text, MW, size, minSize, maxLines) { let lt = layRich(ctx, text || "", MW, size, 800, 800, 1.04); while (lt.lines.length > maxLines && size > minSize) { size -= 6; lt = layRich(ctx, text || "", MW, size, 800, 800, 1.04); } return lt; }
-function drawArraste(ctx, W, X, y) { ctx.font = "700 28px Barlow"; setLS(ctx, "7px"); ctx.fillStyle = "#D8D8DD"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText("ARRASTE", W - X - 64, y + 36); setLS(ctx, "0px"); ctx.strokeStyle = "#D8D8DD"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W - X - 44, y + 36); ctx.lineTo(W - X, y + 36); ctx.moveTo(W - X - 12, y + 26); ctx.lineTo(W - X, y + 36); ctx.lineTo(W - X - 12, y + 46); ctx.stroke(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; }
+function drawArraste(ctx, W, X, y) { ctx.font = "700 28px Barlow"; setLS(ctx, "7px"); ctx.fillStyle = "#D8D8DD"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText("SWIPE", W - X - 64, y + 36); setLS(ctx, "0px"); ctx.strokeStyle = "#D8D8DD"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W - X - 44, y + 36); ctx.lineTo(W - X, y + 36); ctx.moveTo(W - X - 12, y + 26); ctx.lineTo(W - X, y + 36); ctx.lineTo(W - X - 12, y + 46); ctx.stroke(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; }
 
 async function renderSlide(slide, i, n) {
   await FONTS_READY;
@@ -957,7 +957,7 @@ async function renderSlide(slide, i, n) {
       let y = top + 90; const lt = fitTitle(ctx, slide.titulo, MW, 100, 72, 3); drawRich(ctx, lt, X, y, COLT); y += lt.h + 34;
       if (slide.texto) { const lb = layRich(ctx, slide.texto, MW, 40, 400, 600, 1.36); drawRich(ctx, lb, X, y, COLB); y += lb.h + 50; }
       ctx.fillStyle = "#2c2c31"; ctx.fillRect(X, y, MW, 2); y += 44;
-      ctx.font = "700 26px Barlow"; setLS(ctx, "6px"); ctx.fillStyle = red; ctx.textBaseline = "top"; ctx.fillText("CONTATO", X, y); setLS(ctx, "0px");
+      ctx.font = "700 26px Barlow"; setLS(ctx, "6px"); ctx.fillStyle = red; ctx.textBaseline = "top"; ctx.fillText("CONTACT", X, y); setLS(ctx, "0px");
       ctx.font = "700 42px Barlow"; ctx.fillStyle = "#fff"; ctx.fillText("comercial@e2mconsultoriajr.com", X, y + 44); ctx.textBaseline = "alphabetic";
       if (slide.fontes) { const lf = layRich(ctx, slide.fontes, MW, 24, 400, 600, 1.35); drawRich(ctx, lf, X, H - 140 - lf.h, { normal: "#77777f", bold: "#9a9aa2", red }); }
     } else {
@@ -991,7 +991,7 @@ async function renderSlide(slide, i, n) {
   if (slide.caixa && (slide.caixa.texto || slide.caixa.rotulo)) {
     const lc = layRich(ctx, slide.caixa.texto || "", MW - 76, 38, 600, 700, 1.3); const bh = 40 + 30 + 16 + lc.h + 40; boxTop = boxBottom - bh;
     ctx.fillStyle = "#1C1C20"; ctx.fillRect(X, boxTop, MW, bh); ctx.fillStyle = red; ctx.fillRect(X, boxTop, 7, bh);
-    ctx.font = "700 26px Barlow"; setLS(ctx, "6px"); ctx.fillStyle = red; ctx.textBaseline = "top"; ctx.fillText(String(slide.caixa.rotulo || "BOM SABER").toUpperCase(), X + 40, boxTop + 40); setLS(ctx, "0px"); ctx.textBaseline = "alphabetic";
+    ctx.font = "700 26px Barlow"; setLS(ctx, "6px"); ctx.fillStyle = red; ctx.textBaseline = "top"; ctx.fillText(String(slide.caixa.rotulo || "GOOD TO KNOW").toUpperCase(), X + 40, boxTop + 40); setLS(ctx, "0px"); ctx.textBaseline = "alphabetic";
     drawRich(ctx, lc, X + 40, boxTop + 86, { normal: "#fff", bold: "#fff", red });
   }
   if (tipo !== "lista" && slide.desenho && Array.isArray(slide.desenho.formas)) {
@@ -1067,21 +1067,21 @@ function postCoverThumb(p) {
 
 /* ---------- trilhas instrumentais (Kevin MacLeod, incompetech.com, CC BY 4.0) ---------- */
 const TRACKS = [
-  { id: "nowhere-land", t: "Nowhere Land", mood: "Motivacional", d: "Synths, para cima" },
-  { id: "brightly-fancy", t: "Brightly Fancy", mood: "Motivacional", d: "Guitarras e bateria, enérgica" },
-  { id: "happy-alley", t: "Happy Alley", mood: "Alegre", d: "Guitarra e bateria, leve" },
-  { id: "cheery-monday", t: "Cheery Monday", mood: "Alegre", d: "Piano e glockenspiel, saltitante" },
-  { id: "easy-lemon", t: "Easy Lemon", mood: "Calma", d: "Guitarra e marimba, relaxada" },
-  { id: "somewhere-sunny", t: "Somewhere Sunny", mood: "Calma", d: "Violão, tranquila" },
-  { id: "voxel-revolution", t: "Voxel Revolution", mood: "Tecnológica", d: "Synths com groove" },
-  { id: "pamgaea", t: "Pamgaea", mood: "Tecnológica", d: "Synths, ritmada" },
-  { id: "heroic-age", t: "Heroic Age", mood: "Épica", d: "Orquestra, heroica" },
-  { id: "rising-game", t: "Rising Game", mood: "Épica", d: "Intensa, coro e metais" }
+  { id: "nowhere-land", t: "Nowhere Land", mood: "Motivacional", d: "Synths, upbeat" },
+  { id: "brightly-fancy", t: "Brightly Fancy", mood: "Motivacional", d: "Guitars and drums, energetic" },
+  { id: "happy-alley", t: "Happy Alley", mood: "Alegre", d: "Guitar and drums, light" },
+  { id: "cheery-monday", t: "Cheery Monday", mood: "Alegre", d: "Piano and glockenspiel, bouncy" },
+  { id: "easy-lemon", t: "Easy Lemon", mood: "Calma", d: "Guitar and marimba, relaxed" },
+  { id: "somewhere-sunny", t: "Somewhere Sunny", mood: "Calma", d: "Acoustic guitar, calm" },
+  { id: "voxel-revolution", t: "Voxel Revolution", mood: "Tech", d: "Groovy synths" },
+  { id: "pamgaea", t: "Pamgaea", mood: "Tech", d: "Synths, ritmada" },
+  { id: "heroic-age", t: "Heroic Age", mood: "Epic", d: "Orquestra, heroica" },
+  { id: "rising-game", t: "Rising Game", mood: "Epic", d: "Intense, choir and brass" }
 ];
 const LEGACY_MOOD = { motivacional: "nowhere-land", alegre: "happy-alley", calma: "easy-lemon", tecnologica: "voxel-revolution", epica: "heroic-age" };
 const trackFor = id => TRACKS.find(t => t.id === id) || TRACKS.find(t => t.id === LEGACY_MOOD[id]) || null;
 const trackUrl = t => `musicas/${t.id}.mp3`;
-const creditoMusica = t => `Música: "${t.t}", de Kevin MacLeod (incompetech.com). Licença CC BY 4.0.`;
+const creditoMusica = t => `Music: "${t.t}" by Kevin MacLeod (incompetech.com). License CC BY 4.0.`;
 let prevAudio = null;
 function previewTrack(id) {
   const same = prevAudio && prevAudio.dataset.id === id;
@@ -1089,7 +1089,7 @@ function previewTrack(id) {
   if (same) return;
   const t = trackFor(id); if (!t) return;
   const a = new Audio(trackUrl(t)); a.dataset.id = id; a.volume = .8;
-  a.play().catch(() => toast("Não foi possível tocar a prévia.", true)); prevAudio = a;
+  a.play().catch(() => toast("Couldn't play the preview.", true)); prevAudio = a;
   setTimeout(() => { if (prevAudio === a) { a.pause(); prevAudio = null; } }, 15000);
 }
 
@@ -1102,19 +1102,19 @@ function chunkWords(lines) { const out = []; for (const l of lines) { const w = 
 async function renderVideo(cfg, onProg, signal) {
   const ac = new AudioContext(); ac.resume().catch(() => {});
   await FONTS_READY;
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error("Este navegador não grava vídeo. Use o Chrome ou o app do Claude no computador.");
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error("This browser can't record video. Use Chrome.");
   const W = 1080, H = 1920, red = redOf(); const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
   const segs = [];
   for (const c of cfg.clips) {
     if (c.tipo === "video") {
       const v = document.createElement("video"); v.src = c.url; v.playsInline = true; v.preload = "auto"; v.muted = !cfg.manterAudio;
-      await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error("Não consegui abrir o vídeo " + (c.nome || ""))); setTimeout(res, 15000); });
+      await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error("Couldn't open the video " + (c.nome || ""))); setTimeout(res, 15000); });
       segs.push({ tipo: "video", el: v, dur: Math.max(1, Math.min(v.duration || cfg.maxVideo, cfg.maxVideo)) });
     } else { const im = await loadImg(c.url); if (im) segs.push({ tipo: "img", el: im, dur: cfg.durFoto }); }
   }
   const cenas = cfg.cenas || [];
   for (let k = 0; k < cenas.length; k++) segs.push({ tipo: "img", el: await renderScene(cenas[k], k, cenas.length), dur: cfg.durCena || 3.5 });
-  if (!segs.length) { try { await ac.close(); } catch {} throw new Error("Escreva como deve ser o vídeo (a IA cria as cenas) ou selecione fotos e vídeos."); }
+  if (!segs.length) { try { await ac.close(); } catch {} throw new Error("Describe the video (the AI creates the scenes) or select photos and videos."); }
   let content = 0; for (const s of segs) { s.start = content; content += s.dur; }
   if (content > 57) { content = 57; }
   const END = 2.6, total = content + END;
@@ -1123,7 +1123,7 @@ async function renderVideo(cfg, onProg, signal) {
   const musicBus = ac.createGain(); musicBus.gain.value = cfg.manterAudio ? .32 : .95; musicBus.connect(dest);
   let buf;
   try { const tr = trackFor(cfg.musica) || TRACKS[0]; buf = await ac.decodeAudioData(await (await fetch(trackUrl(tr))).arrayBuffer()); }
-  catch { try { await ac.close(); } catch {} throw new Error("Não consegui carregar a música. Tente de novo."); }
+  catch { try { await ac.close(); } catch {} throw new Error("Couldn't load the music. Try again."); }
   { const src = ac.createBufferSource(); src.buffer = buf; src.loop = buf.duration < total; const g = ac.createGain(); const t0 = ac.currentTime + .1;
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + .4); g.gain.setValueAtTime(1, Math.max(t0 + .5, t0 + total - 1.8)); g.gain.linearRampToValueAtTime(0, t0 + total);
     src.connect(g).connect(musicBus); src.start(t0); src.stop(t0 + total + .1); }
@@ -1134,7 +1134,7 @@ async function renderVideo(cfg, onProg, signal) {
   const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   const stopped = new Promise(r => { rec.onstop = r; });
   const titleLay = cfg.titulo ? layRich(ctx, cfg.titulo, W - 260, 66, 800, 800, 1.1) : null;
-  const endLay = layRich(ctx, cfg.fraseFinal || "SOMOS UMA EQUIPE, SOMOS E2M Jr.", W - 200, 64, 800, 800, 1.12);
+  const endLay = layRich(ctx, cfg.fraseFinal || "WE ARE A TEAM. WE ARE E2M Jr.", W - 200, 64, 800, 800, 1.12);
   let cur = -1;
   const drawFrame = (t) => {
     ctx.filter = "none"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
@@ -1227,7 +1227,7 @@ async function loadMetricool(force) {
     if (C.db) { const snap = { ...live }; const prev = S.metricas ? { ...S.metricas, em: snap.em } : null; if (JSON.stringify(prev) !== JSON.stringify(snap)) C.db.doc("mkt/metricas").set(snap).catch(() => {}); }
   } catch (e) {
     const code = e && e.code;
-    S.mc = { estado: "erro", code, msg: code === "server_not_connected" ? "Conecte o Metricool em claude.ai, Configurações, Conectores." : code === "needs_reauth" ? "Reconecte o Metricool em claude.ai, Configurações, Conectores." : code === "not_in_manifest" ? "O Metricool não foi liberado para esta página." : code === "selection_required" ? "Escolha qual conta do Metricool usar no aviso do Claude." : "O Metricool não respondeu. Tente atualizar em instantes." };
+    S.mc = { estado: "erro", code, msg: code === "server_not_connected" ? "Metricool is not connected in this demo." : code === "needs_reauth" ? "Metricool is not connected in this demo." : code === "not_in_manifest" ? "Metricool is not connected in this demo." : code === "selection_required" ? "Choose which Metricool account to use." : "Metricool didn't respond. Try refreshing in a moment." };
   }
   renderAll();
 }
@@ -1241,20 +1241,20 @@ RENDER.topic = { root: () => $("#topic"), fn() {
   if (topicEdit) {
     const ti = bindDraft(h("input", { class: "inp", id: "tp-t", value: t.titulo || "" }), "tp-t");
     const tr = bindDraft(h("textarea", { class: "ta", id: "tp-r" }), "tp-r"); if (S.drafts["tp-r"] == null) tr.value = t.resumo || "";
-    const tp = bindDraft(h("input", { class: "inp", id: "tp-p", value: t.periodo || `Semana ${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}` }), "tp-p");
+    const tp = bindDraft(h("input", { class: "inp", id: "tp-p", value: t.periodo || `Week ${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}` }), "tp-p");
     el.append(h("div", { class: "stack", style: "gap:10px" },
-      h("label", { class: "f", for: "tp-p" }, "Período", tp), h("label", { class: "f", for: "tp-t" }, "Tópico", ti), h("label", { class: "f", for: "tp-r" }, "Resumo", tr),
+      h("label", { class: "f", for: "tp-p" }, "Period", tp), h("label", { class: "f", for: "tp-t" }, "Topic", ti), h("label", { class: "f", for: "tp-r" }, "Summary", tr),
       h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", onclick: async () => {
-        const ok = await guard(() => (S.estado ? dbUpd("mkt/estado", { topico: { titulo: ti.value.trim(), resumo: tr.value.trim(), periodo: tp.value.trim() } }) : dbSet("mkt/estado", { topico: { titulo: ti.value.trim(), resumo: tr.value.trim(), periodo: tp.value.trim() } })), "Tópico atualizado.");
+        const ok = await guard(() => (S.estado ? dbUpd("mkt/estado", { topico: { titulo: ti.value.trim(), resumo: tr.value.trim(), periodo: tp.value.trim() } }) : dbSet("mkt/estado", { topico: { titulo: ti.value.trim(), resumo: tr.value.trim(), periodo: tp.value.trim() } })), "Topic updated.");
         if (ok) { topicEdit = false; delete S.drafts["tp-t"]; delete S.drafts["tp-r"]; delete S.drafts["tp-p"]; RENDER.topic.fn(); }
-      } }, "Salvar"), h("button", { class: "btn", type: "button", style: "background:transparent;color:#fff;border-color:rgba(255,255,255,.25)", onclick: () => { topicEdit = false; RENDER.topic.fn(); } }, "Cancelar"))));
+      } }, "Save"), h("button", { class: "btn", type: "button", style: "background:transparent;color:#fff;border-color:rgba(255,255,255,.25)", onclick: () => { topicEdit = false; RENDER.topic.fn(); } }, "Cancel"))));
     return;
   }
   el.append(
-    h("span", { class: "eyebrow" }, t.periodo || `Tópico da semana · ${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}`),
-    h("h2", null, t.titulo || "Defina o tópico da semana"),
+    h("span", { class: "eyebrow" }, t.periodo || `Topic of the week · ${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}`),
+    h("h2", null, t.titulo || "Set the topic of the week"),
     h("p", null, t.resumo || "Escreva o foco da semana ou peça para a IA definir a partir do plano de conteúdo."),
-    C.db ? h("button", { class: "btn btn-sm edit", type: "button", onclick: () => { topicEdit = true; RENDER.topic.fn(); $("#tp-t") && $("#tp-t").focus(); } }, "Editar") : ""
+    C.db ? h("button", { class: "btn btn-sm edit", type: "button", onclick: () => { topicEdit = true; RENDER.topic.fn(); $("#tp-t") && $("#tp-t").focus(); } }, "Edit") : ""
   );
 } };
 
@@ -1263,13 +1263,13 @@ RENDER.kpis = { root: () => $("#kpis"), fn() {
   const el = $("#kpis"); el.replaceChildren(); const m = metr(); const wk = weekRange(0);
   const pubCentral = S.posts.filter(p => p.status === "publicado" && p.data >= wk.from && p.data <= wk.to).length;
   const pendDec = S.decisoes.filter(d => d.status === "pendente").length; const pendPost = S.posts.filter(p => p.status === "aguardando").length;
-  const nd = C.db || C.mcp ? "Clique em Atualizar em Números do perfil" : "Entre com sua conta do Claude para ver";
-  const fromLabel = m ? (S.live ? "Metricool · 7 dias" : `Metricool · atualizado ${fmtWhen(m.em)}`) : nd;
+  const nd = C.db || C.mcp ? "Click Refresh in Profile numbers" : "Sign in to see";
+  const fromLabel = m ? (S.live ? "Metricool · 7 days" : `Metricool · updated ${fmtWhen(m.em)}`) : nd;
   const tiles = [
-    { l: "Publicados", v: m && m.publicados7 != null ? fmtNum(m.publicados7) : String(pubCentral), s: m ? fromLabel : "Marcados na central · esta semana" },
-    { l: "Seguidores", v: m ? fmtNum(m.seguidores) : "n/d", s: m ? (m.seguidoresIni != null && m.seguidores != null ? `${m.seguidores - m.seguidoresIni >= 0 ? "+" : ""}${fmtNum(m.seguidores - m.seguidoresIni)} em 7 dias` : fromLabel) : nd, nd: !m },
-    { l: "Alcance", v: m ? fmtNum(m.alcance7) : "n/d", s: m ? "Contas alcançadas · 7 dias" : nd, nd: !m },
-    { l: "Decisões pendentes", v: String(pendDec + pendPost), s: `${pendDec} decisões · ${pendPost} posts para aprovar`, alert: pendDec + pendPost > 0 }
+    { l: "Published", v: m && m.publicados7 != null ? fmtNum(m.publicados7) : String(pubCentral), s: m ? fromLabel : "Marked in the hub · this week" },
+    { l: "Followers", v: m ? fmtNum(m.seguidores) : "n/d", s: m ? (m.seguidoresIni != null && m.seguidores != null ? `${m.seguidores - m.seguidoresIni >= 0 ? "+" : ""}${fmtNum(m.seguidores - m.seguidoresIni)} in 7 days` : fromLabel) : nd, nd: !m },
+    { l: "Reach", v: m ? fmtNum(m.alcance7) : "n/d", s: m ? "Accounts reached · 7 days" : nd, nd: !m },
+    { l: "Pending decisions", v: String(pendDec + pendPost), s: `${pendDec} decisions · ${pendPost} posts to approve`, alert: pendDec + pendPost > 0 }
   ];
   for (const t of tiles) el.append(h("div", { class: "kpi" + (t.alert ? " alert" : "") }, h("div", { class: "l" }, t.l), h("div", { class: "v" + (t.nd ? " nd" : "") }, t.v), h("div", { class: "s" }, t.s)));
 } };
@@ -1282,22 +1282,22 @@ RENDER.need = { root: () => $("#needYou"), fn() {
   const open = lsGet("e2m-need-open", true); el.dataset.open = String(open);
   const chev = h("span", { class: "chev", "aria-hidden": "true" }, SVG_CHEV());
   el.append(h("button", { class: "coll-h", type: "button", "aria-expanded": String(open), "aria-controls": "needBody", onclick: () => { lsSet("e2m-need-open", !open); RENDER.need.fn(); } },
-    h("h2", null, "Precisa de você"), h("span", { class: "badge" + (pend.length ? "" : " zero") }, pend.length), chev));
+    h("h2", null, "Needs you"), h("span", { class: "badge" + (pend.length ? "" : " zero") }, pend.length), chev));
   const body = h("div", { class: "coll-b", id: "needBody" });
-  if (!pend.length) body.append(h("div", { class: "empty" }, "Nada esperando decisão. Quando algo depender de vocês, aparece aqui."));
+  if (!pend.length) body.append(h("div", { class: "empty" }, "Nothing is waiting for a decision. When something depends on you, it shows up here."));
   for (const d of pend) {
-    const key = "dc-" + d.id; const ta = bindDraft(h("textarea", { class: "ta", id: key, rows: "2", placeholder: "Comentário (opcional; obrigatório para pedir ajuste)" }), key);
-    const opts = Array.isArray(d.opcoes) && d.opcoes.length ? h("div", { class: "opts", role: "group", "aria-label": "Opções" }, d.opcoes.map(o => h("button", { class: "opt", type: "button", "aria-pressed": String(S.ui.decOpt[d.id] === o), onclick: () => { S.ui.decOpt[d.id] = S.ui.decOpt[d.id] === o ? null : o; RENDER.need.fn(); } }, o))) : null;
+    const key = "dc-" + d.id; const ta = bindDraft(h("textarea", { class: "ta", id: key, rows: "2", placeholder: "Comment (optional; required to request a change)" }), key);
+    const opts = Array.isArray(d.opcoes) && d.opcoes.length ? h("div", { class: "opts", role: "group", "aria-label": "Options" }, d.opcoes.map(o => h("button", { class: "opt", type: "button", "aria-pressed": String(S.ui.decOpt[d.id] === o), onclick: () => { S.ui.decOpt[d.id] = S.ui.decOpt[d.id] === o ? null : o; RENDER.need.fn(); } }, o))) : null;
     body.append(h("div", { class: "dec" },
       h("h3", null, d.titulo), d.contexto ? h("p", null, d.contexto) : null, opts, ta,
       h("div", { class: "row" },
-        h("button", { class: "btn btn-ok", type: "button", onclick: () => responder(d, "aprovado") }, "Aprovar"),
-        h("button", { class: "btn btn-adj", type: "button", onclick: () => responder(d, "ajuste") }, "Pedir ajuste"),
-        h("button", { class: "btn btn-no", type: "button", onclick: () => responder(d, "recusado") }, "Recusar"))));
+        h("button", { class: "btn btn-ok", type: "button", onclick: () => responder(d, "aprovado") }, "Approve"),
+        h("button", { class: "btn btn-adj", type: "button", onclick: () => responder(d, "ajuste") }, "Request change"),
+        h("button", { class: "btn btn-no", type: "button", onclick: () => responder(d, "recusado") }, "Reject"))));
   }
   if (done.length) {
     const det = h("details", { class: "done-list" }, h("summary", null, `Respondidas recentemente (${done.length})`));
-    for (const d of done) det.append(h("div", { class: "done-item" }, h("span", { class: "pill " + (d.status === "aprovado" ? "st-green" : d.status === "ajuste" ? "st-amber" : "st-rose") }, d.status === "aprovado" ? "Aprovado" : d.status === "ajuste" ? "Ajuste" : "Recusado"),
+    for (const d of done) det.append(h("div", { class: "done-item" }, h("span", { class: "pill " + (d.status === "aprovado" ? "st-green" : d.status === "ajuste" ? "st-amber" : "st-rose") }, d.status === "aprovado" ? "Approved" : d.status === "ajuste" ? "Ajuste" : "Rejected"),
       h("span", { class: "grow" }, d.titulo, d.escolha ? ` · ${d.escolha}` : "", d.comentario ? ` · “${d.comentario}”` : ""), h("span", { class: "small muted" }, fmtWhen(d.respondidoEm))));
     body.append(det);
   }
@@ -1305,7 +1305,7 @@ RENDER.need = { root: () => $("#needYou"), fn() {
 } };
 async function responder(d, status) {
   const com = (S.drafts["dc-" + d.id] || "").trim();
-  if (status === "ajuste" && !com) { toast("Escreva no comentário o que precisa ajustar.", true); $("#dc-" + d.id) && $("#dc-" + d.id).focus(); return; }
+  if (status === "ajuste" && !com) { toast("Write in the comment what needs to change.", true); $("#dc-" + d.id) && $("#dc-" + d.id).focus(); return; }
   const ok = await guard(() => dbUpd("decisoes/" + d.id, { status, comentario: com, escolha: S.ui.decOpt[d.id] || null, respondidoPor: S.uid || null, respondidoEm: nowIso() }), status === "aprovado" ? "Aprovado." : status === "ajuste" ? "Ajuste registrado." : "Recusado.");
   if (ok) { delete S.drafts["dc-" + d.id]; delete S.ui.decOpt[d.id]; }
 }
@@ -1314,62 +1314,62 @@ async function responder(d, status) {
 RENDER.posts = { root: () => $("#weekPosts"), fn() {
   const el = $("#weekPosts"); el.replaceChildren(); const wk = weekRange(S.weekOff);
   const head = h("div", { class: "card-h" },
-    h("div", null, h("h2", null, "Posts da semana"), h("div", { class: "sub" }, "Aprovar, pedir ajuste ou recusar vale na hora. O ajuste é aplicado pela IA em seguida.")),
-    h("div", { class: "weeknav" }, h("button", { class: "icon-btn", type: "button", "aria-label": "Semana anterior", onclick: () => { S.weekOff--; RENDER.posts.fn(); } }, "‹"),
-      h("b", null, `${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}${S.weekOff === 0 ? " · atual" : ""}`),
-      h("button", { class: "icon-btn", type: "button", "aria-label": "Próxima semana", onclick: () => { S.weekOff++; RENDER.posts.fn(); } }, "›")));
+    h("div", null, h("h2", null, "Posts of the week"), h("div", { class: "sub" }, "Approve, request a change or reject: it takes effect right away. The AI applies the change next.")),
+    h("div", { class: "weeknav" }, h("button", { class: "icon-btn", type: "button", "aria-label": "Previous week", onclick: () => { S.weekOff--; RENDER.posts.fn(); } }, "‹"),
+      h("b", null, `${fmtDM(wk.mon)} – ${fmtDM(wk.sun)}${S.weekOff === 0 ? " · current" : ""}`),
+      h("button", { class: "icon-btn", type: "button", "aria-label": "Next week", onclick: () => { S.weekOff++; RENDER.posts.fn(); } }, "›")));
   el.append(head);
   let list = S.posts.filter(p => p.data && p.data >= wk.from && p.data <= wk.to);
   if (S.weekOff === 0) list = list.concat(S.posts.filter(p => !p.data && p.status !== "recusado"));
   list.sort((a, b) => `${a.data || "9"}${a.hora || ""}`.localeCompare(`${b.data || "9"}${b.hora || ""}`));
-  if (!list.length) { el.append(h("div", { class: "empty" }, S.loaded.has("posts") || !C.db ? "Nenhum post nesta semana. Peça um para a IA ou monte no editor." : "Carregando posts…")); return; }
+  if (!list.length) { el.append(h("div", { class: "empty" }, S.loaded.has("posts") || !C.db ? "No posts this week. Ask the AI for one or build it in the editor." : "Carregando posts…")); return; }
   const box = h("div"); for (const p of list) box.append(postCard(p)); el.append(box);
 } };
 function postCard(p) {
   const st = STATUS[p.status] || STATUS.rascunho; const vertical = p.formato === "reels" || p.formato === "story";
-  const thumb = h("button", { class: "thumb " + (vertical ? "r916" : "r45"), type: "button", "aria-label": "Ampliar " + plain(p.titulo), title: "Ampliar", onclick: () => openLightbox(p, 0) });
+  const thumb = h("button", { class: "thumb " + (vertical ? "r916" : "r45"), type: "button", "aria-label": "Enlarge " + plain(p.titulo), title: "Enlarge", onclick: () => openLightbox(p, 0) });
   if (p.saida && p.saida.assetId) thumb.append(h("video", { src: "/_blob/" + p.saida.assetId, muted: true, playsinline: true, preload: "metadata" }));
   else { const im = h("img", { alt: "" }); thumb.append(im); postCoverThumb(p).then(u => { if (u) im.src = u; }); }
   const body = h("div", { style: "min-width:0" },
     h("div", { class: "meta" }, h("span", null, fmtPostDate(p)), h("span", { class: "chip" }, FORMATOS[p.formato] || p.formato || "Post"), p.pilar ? h("span", { class: "chip" }, PILARES[p.pilar] || p.pilar) : null, h("span", { class: "pill " + st.c }, st.t)),
-    h("h3", null, plain(p.titulo) || "Sem título"));
+    h("h3", null, plain(p.titulo) || "Untitled"));
   const leg = [p.legenda || "", (p.hashtags || []).join(" ")].filter(Boolean).join("\n\n");
   if (leg) { const open = S.ui.cap.has(p.id); const chev = h("span", { class: "cap-chev" + (open ? " open" : ""), "aria-hidden": "true" }, SVG_CHEV());
     body.append(h("div", { class: "cap-card" },
-      h("button", { class: "cap-toggle", type: "button", "aria-expanded": String(open), onclick: () => toggle(S.ui.cap, p.id) }, chev, "Legenda"),
-      open ? h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "capbox" }, leg), h("div", { class: "row" }, h("button", { class: "btn btn-sm", type: "button", onclick: e => copyText(leg, e.currentTarget) }, "Copiar legenda"))) : null));
-  } else body.append(h("div", { class: "hint", style: "margin-top:8px" }, "Sem legenda ainda. Peça na caixa de ajustes: \"escreva a legenda\"."));
-  if (S.ui.aplicando.has(p.id)) body.append(h("div", { class: "applying" }, h("span", { class: "spin" }), "A IA está aplicando o ajuste…"));
+      h("button", { class: "cap-toggle", type: "button", "aria-expanded": String(open), onclick: () => toggle(S.ui.cap, p.id) }, chev, "Caption"),
+      open ? h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "capbox" }, leg), h("div", { class: "row" }, h("button", { class: "btn btn-sm", type: "button", onclick: e => copyText(leg, e.currentTarget) }, "Copy caption"))) : null));
+  } else body.append(h("div", { class: "hint", style: "margin-top:8px" }, "No caption yet. Ask in the change box: \"write the caption\"."));
+  if (S.ui.aplicando.has(p.id)) body.append(h("div", { class: "applying" }, h("span", { class: "spin" }), "The AI is applying the change…"));
   const acts = h("div", { class: "actions" });
   if (p.status !== "publicado") {
     acts.append(
-      h("button", { class: "btn btn-ok btn-sm", type: "button", disabled: p.status === "aprovado" || null, onclick: () => setPostStatus(p, "aprovado", "") }, p.status === "aprovado" ? "Aprovado" : "Aprovar"),
-      h("button", { class: "btn btn-no btn-sm", type: "button", "aria-expanded": String(S.ui.rec.has(p.id)), onclick: () => toggle(S.ui.rec, p.id) }, "Recusar"));
+      h("button", { class: "btn btn-ok btn-sm", type: "button", disabled: p.status === "aprovado" || null, onclick: () => setPostStatus(p, "aprovado", "") }, p.status === "aprovado" ? "Approved" : "Approve"),
+      h("button", { class: "btn btn-no btn-sm", type: "button", "aria-expanded": String(S.ui.rec.has(p.id)), onclick: () => toggle(S.ui.rec, p.id) }, "Reject"));
   }
-  if (p.status !== "publicado" && !p.metricool) acts.append(h("button", { class: "btn btn-sm", type: "button", "aria-expanded": String(S.ui.mc.has(p.id)), onclick: () => toggle(S.ui.mc, p.id) }, "Adicionar ao Metricool"));
-  acts.append(h("button", { class: "btn btn-sm", type: "button", "aria-expanded": String(S.ui.exp.has(p.id)), onclick: () => toggle(S.ui.exp, p.id) }, S.ui.exp.has(p.id) ? "Fechar" : "Detalhes"));
+  if (p.status !== "publicado" && !p.metricool) acts.append(h("button", { class: "btn btn-sm", type: "button", "aria-expanded": String(S.ui.mc.has(p.id)), onclick: () => toggle(S.ui.mc, p.id) }, "Add to Metricool"));
+  acts.append(h("button", { class: "btn btn-sm", type: "button", "aria-expanded": String(S.ui.exp.has(p.id)), onclick: () => toggle(S.ui.exp, p.id) }, S.ui.exp.has(p.id) ? "Close" : "Details"));
   body.append(acts);
   if (p.metricool || S.ui.mc.has(p.id)) body.append(schedPanel(p));
   if (p.status !== "publicado") {
     const key = "adj-" + p.id; const busy = S.ui.aplicando.has(p.id);
-    const ta = bindDraft(h("textarea", { class: "ta", id: key, rows: "2", disabled: busy || null, placeholder: "Escreva o ajuste. Ex.: troque o gancho por uma pergunta e deixe o slide 3 mais curto" }), key);
+    const ta = bindDraft(h("textarea", { class: "ta", id: key, rows: "2", disabled: busy || null, placeholder: "Describe the change. E.g. turn the hook into a question and make slide 3 shorter" }), key);
     ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pedirAjuste(p); } });
-    body.append(h("div", { class: "adj-box" }, h("label", { class: "f", for: key }, "Ajustes", ta),
-      h("div", { class: "row" }, h("button", { class: "btn btn-adj btn-sm", type: "button", disabled: busy || null, onclick: () => pedirAjuste(p) }, busy ? "Aplicando…" : C.sample && C.tools ? "Aplicar ajuste agora" : "Registrar ajuste"),
-        h("span", { class: "hint" }, C.sample && C.tools ? "A IA reescreve o post e a versão nova substitui a antiga aqui mesmo." : "A IA não está disponível nesta visualização; o pedido fica registrado."))));
+    body.append(h("div", { class: "adj-box" }, h("label", { class: "f", for: key }, "Changes", ta),
+      h("div", { class: "row" }, h("button", { class: "btn btn-adj btn-sm", type: "button", disabled: busy || null, onclick: () => pedirAjuste(p) }, busy ? "Applying…" : C.sample && C.tools ? "Apply change now" : "Log change request"),
+        h("span", { class: "hint" }, C.sample && C.tools ? "The AI rewrites the post and the new version replaces the old one right here." : "AI is off in this public demo; the request is logged."))));
   }
   if (S.ui.rec.has(p.id)) {
     const key = "rec-" + p.id; const ta = bindDraft(h("textarea", { class: "ta", id: key, rows: "2", placeholder: "Motivo (opcional)" }), key);
     body.append(h("div", { class: "inline-form" }, h("label", { class: "f", for: key }, "Recusar este post?", ta),
       h("div", { class: "row" }, h("button", { class: "btn btn-no btn-sm", type: "button", onclick: async () => { const ok = await setPostStatus(p, "recusado", (S.drafts[key] || "").trim()); if (ok) { S.ui.rec.delete(p.id); delete S.drafts[key]; } } }, "Confirmar recusa"),
-        h("button", { class: "btn btn-sm", type: "button", onclick: () => toggle(S.ui.rec, p.id) }, "Cancelar"))));
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => toggle(S.ui.rec, p.id) }, "Cancel"))));
   }
   if (S.ui.exp.has(p.id)) body.append(postDetail(p));
   return h("article", { class: "post" }, thumb, body);
 }
 function pagesStrip(p) {
-  const slides = p.slides; const off = p.saida && p.saida.assetId ? 1 : 0; const strip = h("div", { class: "strip", "aria-label": "Páginas do carrossel" });
-  slides.forEach((s, i) => { const im = h("img", { alt: `Página ${i + 1}: ${plain(s.titulo)}` }); strip.append(h("button", { class: "pg", type: "button", "aria-label": `Ampliar página ${i + 1}`, onclick: () => openLightbox(p, off + i) }, im, h("span", null, i + 1)));
+  const slides = p.slides; const off = p.saida && p.saida.assetId ? 1 : 0; const strip = h("div", { class: "strip", "aria-label": "Carousel pages" });
+  slides.forEach((s, i) => { const im = h("img", { alt: `Page ${i + 1}: ${plain(s.titulo)}` }); strip.append(h("button", { class: "pg", type: "button", "aria-label": `Enlarge page ${i + 1}`, onclick: () => openLightbox(p, off + i) }, im, h("span", null, i + 1)));
     thumbOf("s" + slideKey(s, i, slides.length), () => renderSlide(s, i, slides.length)).then(u => { if (u) im.src = u; }); });
   return strip;
 }
@@ -1380,16 +1380,16 @@ function postDetail(p) {
   if (p.saida && p.saida.assetId) d.append(h("div", { class: "vid-out" }, h("video", { src: "/_blob/" + p.saida.assetId, controls: true, playsinline: true, preload: "metadata" })));
   const dl = h("dl", { class: "dl" });
   const add = (k, v) => { if (v) dl.append(h("dt", null, k), h("dd", null, v)); };
-  add("Gancho", plain(p.gancho)); add("CTA", p.cta); add("Trilha", trackFor(p.musica) ? `${trackFor(p.musica).t}, Kevin MacLeod (CC BY 4.0)` : ""); add("Na tela", (p.roteiro || []).join(" / ")); add("Comentário", p.comentario);
+  add("Hook", plain(p.gancho)); add("CTA", p.cta); add("Trilha", trackFor(p.musica) ? `${trackFor(p.musica).t}, Kevin MacLeod (CC BY 4.0)` : ""); add("Na tela", (p.roteiro || []).join(" / ")); add("Comment", p.comentario);
   if (dl.childNodes.length) d.append(dl);
   const dls = h("div", { class: "row" });
-  if (slides.length) dls.append(h("button", { class: "btn btn-sm", type: "button", disabled: !C.downloads || null, onclick: () => baixarSlides(slides) }, "Baixar slides (.zip)"));
-  if (p.saida && p.saida.assetId) dls.append(h("button", { class: "btn btn-sm", type: "button", disabled: !C.downloads || null, onclick: () => baixarVideoPost(p) }, "Baixar vídeo"));
+  if (slides.length) dls.append(h("button", { class: "btn btn-sm", type: "button", disabled: !C.downloads || null, onclick: () => baixarSlides(slides) }, "Download slides (.zip)"));
+  if (p.saida && p.saida.assetId) dls.append(h("button", { class: "btn btn-sm", type: "button", disabled: !C.downloads || null, onclick: () => baixarVideoPost(p) }, "Download video"));
   if (dls.childNodes.length) d.append(dls);
   const statusSel = h("select", { class: "sel", id: "st-" + p.id, style: "width:auto" }, Object.entries(STATUS).map(([k, v]) => h("option", { value: k, selected: k === p.status || null }, v.t)));
   statusSel.addEventListener("change", () => setPostStatus(p, statusSel.value, ""));
   d.append(h("div", { class: "row" }, h("label", { class: "f", for: "st-" + p.id, style: "flex-direction:row;align-items:center;gap:8px" }, "Status", statusSel),
-    h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.postId = p.id; E.modo = (p.formato === "reels" || p.formato === "story") ? "video" : "carrossel"; loadPostIntoEditor(p); location.hash = "editor"; } }, "Abrir no editor")));
+    h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.postId = p.id; E.modo = (p.formato === "reels" || p.formato === "story") ? "video" : "carrossel"; loadPostIntoEditor(p); location.hash = "editor"; } }, "Open in editor")));
   if (Array.isArray(p.historico) && p.historico.length) d.append(h("div", { class: "hist" }, p.historico.slice(-5).reverse().map(x => h("span", null, `${fmtWhen(x.em)} · ${STATUS[x.acao] ? STATUS[x.acao].t : x.acao}${x.texto ? " · " + x.texto : ""}`))));
   return d;
 }
@@ -1445,29 +1445,29 @@ async function enviarPostParaDrive(p, onProg) {
 }
 function driveErro(e) {
   const c = e && e.code;
-  if (c === "arquivo_grande") return "O arquivo passou do limite de envio direto. Baixe e suba na pasta POSTS E2M manualmente.";
-  if (c === "sem_arquivos") return "Este post ainda não tem slides nem vídeo prontos.";
-  if (c === "not_in_manifest" || c === "approval_required") return "O envio ao Google Drive não foi liberado. Permita o Google Drive para esta página e tente de novo.";
-  if (c === "needs_reauth" || c === "server_not_connected") return "Conecte o Google Drive em claude.ai, Configurações, Conectores.";
+  if (c === "arquivo_grande") return "The file is over the direct upload limit. Download it and upload it manually.";
+  if (c === "sem_arquivos") return "This post has no slides or video yet.";
+  if (c === "not_in_manifest" || c === "approval_required") return "Google Drive is not connected in this demo.";
+  if (c === "needs_reauth" || c === "server_not_connected") return "Google Drive is not connected in this demo.";
   if (c === "tool_error") return "O Drive recusou o envio: " + String(e.message || "").slice(0, 160) + ". Confirme que você tem acesso à pasta POSTS E2M.";
-  return "Não foi possível enviar para o Drive agora.";
+  return "Couldn't upload to Drive right now.";
 }
 async function baixarVideoPost(p) {
   try { const b = await (await fetch("/_blob/" + p.saida.assetId)).blob(); const ext = (p.saida.mime || b.type) === "video/mp4" ? "mp4" : "webm"; await C.downloads.save({ filename: `e2m-reels-${slug(p.titulo)}.${ext}`, data: b }); }
-  catch (e) { if (!(e && e.code === "declined")) toast("Não foi possível baixar o vídeo.", true); }
+  catch (e) { if (!(e && e.code === "declined")) toast("Couldn't download the video.", true); }
 }
 function schedPanel(p) {
-  const id = p.id; const box = h("div", { class: "inline-form" }, h("b", null, "Agendar no Metricool"));
+  const id = p.id; const box = h("div", { class: "inline-form" }, h("b", null, "Schedule in Metricool"));
   if (p.metricool && p.metricool.data) {
     const md = p.metricool.data; const dd = parseDay(md.slice(0, 10));
-    box.append(h("div", { class: "row" }, h("span", { class: "pill st-cyan" }, "No Metricool"),
-      h("span", { class: "small grow" }, `${DIAS[dd.getDay()]} ${fmtDM(dd)} às ${md.slice(11, 16)} · ${p.metricool.marca || "@e2m.jr"} · ${p.metricool.auto === false ? "lembrete no celular" : "publicação automática"}`),
+    box.append(h("div", { class: "row" }, h("span", { class: "pill st-cyan" }, "In Metricool"),
+      h("span", { class: "small grow" }, `${DIAS[dd.getDay()]} ${fmtDM(dd)} at ${md.slice(11, 16)} · ${p.metricool.marca || "@e2m.jr"} · ${p.metricool.auto === false ? "phone reminder" : "auto-publish"}`),
       p.metricool.url && /^https:\/\//.test(p.metricool.url) ? h("a", { href: p.metricool.url, target: "_blank", rel: "noopener", class: "btn btn-sm" }, "Abrir no Metricool") : null),
-      h("div", { class: "hint" }, "Para mudar data, arquivo ou texto, edite direto no Metricool."));
+      h("div", { class: "hint" }, "To change the date, file or text, edit it in Metricool."));
     return box;
   }
-  if (!C.mcp) { box.append(h("div", { class: "hint" }, "Abra a central no claude.ai com o conector do Metricool para agendar daqui.")); return box; }
-  if (!S.brand) { box.append(h("div", { class: "hint" }, S.mc.estado === "carregando" ? "Procurando a conta da E2M no Metricool…" : "O @e2m.jr ainda não está no Metricool. Adicione a conta e clique em Atualizar em Números do perfil.")); return box; }
+  if (!C.mcp) { box.append(h("div", { class: "hint" }, "Scheduling to Metricool is switched off in this public demo.")); return box; }
+  if (!S.brand) { box.append(h("div", { class: "hint" }, S.mc.estado === "carregando" ? "Looking for the account in Metricool…" : "The account is not in Metricool yet.")); return box; }
   const ig = p.formato !== "linkedin"; const tipo = ig ? (IG_TYPE[p.formato] || "POST") : "LINKEDIN"; const story = tipo === "STORY";
   const k = s => `sc-${s}-${id}`;
   if (S.drafts[k("d")] == null) S.drafts[k("d")] = p.data || isoDay(new Date());
@@ -1479,25 +1479,25 @@ function schedPanel(p) {
   const mI = bindDraft(h("textarea", { class: "ta", id: k("m"), rows: tipo === "POST" ? "4" : "2", placeholder: "https://drive.google.com/…" }), k("m"));
   const aI = bindDraft(h("select", { class: "sel", id: k("a") }, h("option", { value: "auto" }, "Automática no horário"), h("option", { value: "lembrete" }, "Lembrete no celular (para pôr enquete, quiz, link ou música)")), k("a"));
   const iaI = h("input", { type: "checkbox", class: "chk", id: k("ia"), checked: S.drafts[k("ia")] === "1" || null }); iaI.addEventListener("change", () => S.drafts[k("ia")] = iaI.checked ? "1" : "");
-  const mLabel = tipo === "STORY" ? "Link público da imagem ou vídeo do story" : tipo === "REEL" ? "Link público do vídeo (MP4)" : tipo === "POST" ? "Links públicos das imagens, um por linha, na ordem dos slides" : "Link do PDF ou das imagens (opcional)";
+  const mLabel = tipo === "STORY" ? "Public link to the story image or video" : tipo === "REEL" ? "Public link to the video (MP4)" : tipo === "POST" ? "Public image links, one per line, in slide order" : "Link to the PDF or images (optional)";
   const conf = S.ui.sched && S.ui.sched.has(id);
-  box.append(h("div", { class: "fgrid" }, h("label", { class: "f", for: k("d") }, "Data", dI), h("label", { class: "f", for: k("t") }, `Hora (${S.brand.tz})`, tI)),
+  box.append(h("div", { class: "fgrid" }, h("label", { class: "f", for: k("d") }, "Date", dI), h("label", { class: "f", for: k("t") }, `Hora (${S.brand.tz})`, tI)),
     h("label", { class: "f", for: k("m") }, mLabel, mI),
     h("div", { class: "row" }, h("button", { class: "btn btn-sm", type: "button", disabled: S.ui.drive.has(id) || null, onclick: async () => {
         S.ui.drive.add(id); RENDER.posts.fn();
-        try { const r = await enviarPostParaDrive(postById(id) || p, (a, b) => toast(`Enviando ${a} de ${b} para a pasta POSTS E2M…`)); S.drafts[k("m")] = r.links.join("\n"); toast("Arquivos na pasta POSTS E2M. Links preenchidos." + (r.webm ? " Atenção: o vídeo está em WebM e o Instagram pede MP4." : "")); }
+        try { const r = await enviarPostParaDrive(postById(id) || p, (a, b) => toast(`Uploading ${a} of ${b} to the POSTS folder…`)); S.drafts[k("m")] = r.links.join("\n"); toast("Arquivos na pasta POSTS E2M. Links preenchidos." + (r.webm ? " Atenção: o vídeo está em WebM e o Instagram pede MP4." : "")); }
         catch (e) { toast(driveErro(e), true); }
-        finally { S.ui.drive.delete(id); RENDER.posts.fn(); } } }, S.ui.drive.has(id) ? "Enviando…" : (p.drive && p.drive.links ? "Enviar de novo para o Drive" : "Enviar para a pasta POSTS E2M")),
+        finally { S.ui.drive.delete(id); RENDER.posts.fn(); } } }, S.ui.drive.has(id) ? "Enviando…" : (p.drive && p.drive.links ? "Upload to Drive again" : "Upload to the POSTS folder")),
       h("a", { class: "small", href: "https://drive.google.com/drive/folders/" + DRIVE_PASTA, target: "_blank", rel: "noopener" }, "Abrir a pasta")),
-    h("div", { class: "hint" }, "Envia os slides ou o vídeo deste post para a pasta POSTS E2M, que tem link público, e cola os links aqui. Você também pode colar links à mão."),
-    ig ? h("label", { class: "f", for: k("a") }, "Publicação", aI) : null,
-    ig ? h("label", { class: "row", for: k("ia"), style: "gap:8px;font-size:13px" }, iaI, "Marcar como feito com IA (rótulo do Instagram)") : null,
-    h("div", { class: "hint" }, story ? "Stories não têm legenda: o texto precisa estar na arte." : "Vai a legenda do post com as hashtags."));
+    h("div", { class: "hint" }, "Uploads this post's slides or video to the shared Drive folder and pastes the public links here. You can also paste links by hand."),
+    ig ? h("label", { class: "f", for: k("a") }, "Publishing", aI) : null,
+    ig ? h("label", { class: "row", for: k("ia"), style: "gap:8px;font-size:13px" }, iaI, "Mark as made with AI (Instagram label)") : null,
+    h("div", { class: "hint" }, story ? "Stories have no caption: the text must be in the artwork." : "The post caption goes with the hashtags."));
   if (!conf) box.append(h("div", { class: "row" }, h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => { if (validarAgendamento(p)) { S.ui.sched = S.ui.sched || new Set(); S.ui.sched.add(id); RENDER.posts.fn(); } } }, "Revisar agendamento")));
   else {
     const v = validarAgendamento(p, true);
-    box.append(h("div", { class: "notice" }, v ? `Vai agendar em ${S.brand.label}: ${ig ? "Instagram " + ({ POST: v.media.length > 1 ? "carrossel" : "post", REEL: "Reels", STORY: "Stories" }[tipo]) : "LinkedIn"}, ${v.label}, ${v.auto ? "publicação automática" : "lembrete no celular"}, ${v.media.length} arquivo(s). Se for automática, sai no Instagram sem outra confirmação.` : "Revise os campos."),
-      h("div", { class: "row" }, h("button", { class: "btn btn-primary btn-sm", type: "button", disabled: !v || S.ui.agendando || null, onclick: () => agendar(p) }, S.ui.agendando ? "Agendando…" : "Confirmar e agendar"),
+    box.append(h("div", { class: "notice" }, v ? `Will schedule on ${S.brand.label}: ${ig ? "Instagram " + ({ POST: v.media.length > 1 ? "carousel" : "post", REEL: "Reels", STORY: "Stories" }[tipo]) : "LinkedIn"}, ${v.label}, ${v.auto ? "auto-publish" : "phone reminder"}, ${v.media.length} file(s). If automatic, it goes live on Instagram with no further confirmation.` : "Check the fields."),
+      h("div", { class: "row" }, h("button", { class: "btn btn-primary btn-sm", type: "button", disabled: !v || S.ui.agendando || null, onclick: () => agendar(p) }, S.ui.agendando ? "Scheduling…" : "Confirmar e agendar"),
         h("button", { class: "btn btn-sm", type: "button", onclick: () => { S.ui.sched.delete(id); RENDER.posts.fn(); } }, "Voltar")));
   }
   return box;
@@ -1507,20 +1507,20 @@ function validarAgendamento(p, quiet) {
   return montarAgendamento(p, { d: S.drafts[k("d")], t: S.drafts[k("t")], media: (S.drafts[k("m")] || "").split(/\s+/).map(s => s.trim()).filter(Boolean), lembrete: S.drafts[k("a")] === "lembrete", ia: S.drafts[k("ia")] === "1" }, fail);
 }
 function montarAgendamento(p, inp, fail) {
-  if (!S.brand) return fail("O @e2m.jr ainda não está no Metricool.");
+  if (!S.brand) return fail("The account is not in Metricool yet.");
   const d = inp.d, t = String(inp.t || "").padStart(5, "0"); const media = inp.media;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "") || !/^\d{2}:\d{2}$/.test(t)) return fail("Preencha data e hora.");
-  if (media.some(u => !/^https:\/\//.test(u))) return fail("Os links precisam começar com https://");
+  if (media.some(u => !/^https:\/\//.test(u))) return fail("Links must start with https://");
   const ig = p.formato !== "linkedin"; const tipo = IG_TYPE[p.formato] || "POST";
-  if (ig && !media.length) return fail("O Instagram exige pelo menos um arquivo: cole o link público.");
-  if (ig && (tipo === "REEL" || tipo === "STORY") && media.length > 1) return fail("Reels e Stories levam um arquivo só.");
-  if (ig && tipo === "POST" && media.length > 10) return fail("O carrossel do Instagram aceita até 10 arquivos.");
+  if (ig && !media.length) return fail("Instagram needs at least one file: paste its public link.");
+  if (ig && (tipo === "REEL" || tipo === "STORY") && media.length > 1) return fail("Reels and Stories take a single file.");
+  if (ig && tipo === "POST" && media.length > 10) return fail("An Instagram carousel takes up to 10 files.");
   const text = [p.legenda || "", (p.hashtags || []).join(" ")].filter(Boolean).join("\n\n");
-  if (!ig && !text) return fail("O post de LinkedIn precisa de texto.");
+  if (!ig && !text) return fail("A LinkedIn post needs text.");
   const dt = `${d}T${t}:00`; const off = tzOffset(S.brand.tz, new Date(dt + "-03:00"));
-  if (new Date(dt + off) <= new Date(Date.now() + 2 * 60e3)) return fail("Escolha um horário no futuro.");
+  if (new Date(dt + off) <= new Date(Date.now() + 2 * 60e3)) return fail("Pick a time in the future.");
   const dd = parseDay(d);
-  return { dt, off, media, ig, tipo, text, auto: !ig || !inp.lembrete, ia: !!inp.ia, label: `${DIAS[dd.getDay()]} ${fmtDM(dd)} às ${t}` };
+  return { dt, off, media, ig, tipo, text, auto: !ig || !inp.lembrete, ia: !!inp.ia, label: `${DIAS[dd.getDay()]} ${fmtDM(dd)} at ${t}` };
 }
 async function enviarMetricool(p, v) {
   const info = { autoPublish: v.auto, draft: false, descendants: [], firstCommentText: "", hasNotReadNotes: false, media: v.media, mediaAltText: [], providers: [{ network: v.ig ? "instagram" : "linkedin" }],
@@ -1530,7 +1530,7 @@ async function enviarMetricool(p, v) {
   const r = await C.mcp.callTool(MC, "createScheduledPost", { blogId: S.brand.id, date: v.dt + v.off, info: JSON.stringify(info) });
   const url = findKey(r.payload, "plannerUrl") || findKey(r.content, "plannerUrl");
   const cur = postById(p.id) || p;
-  const hist = [...(cur.historico || []), { em: nowIso(), por: S.uid || null, acao: "agendado", texto: `Agendado no Metricool para ${v.label}` }].slice(-20);
+  const hist = [...(cur.historico || []), { em: nowIso(), por: S.uid || null, acao: "agendado", texto: `Scheduled in Metricool for ${v.label}` }].slice(-20);
   await dbUpd("posts/" + p.id, { status: "agendado", data: v.dt.slice(0, 10), hora: v.dt.slice(11, 16), atualizadoEm: nowIso(), historico: hist, metricool: { data: v.dt.slice(0, 16), url: url || "", marca: S.brand.label, auto: v.auto, rede: v.ig ? "instagram" : "linkedin", em: nowIso(), por: S.uid || null } });
   return url;
 }
@@ -1540,14 +1540,14 @@ async function agendar(p) {
   try {
     await enviarMetricool(p, v);
     S.ui.sched.delete(p.id); ["d", "t", "m", "a", "ia"].forEach(s => delete S.drafts[`sc-${s}-${p.id}`]);
-    toast("Agendado no Metricool.");
+    toast("Scheduled in Metricool.");
   } catch (e) {
     const c = e && e.code;
     if (c === "tool_error") toast("O Metricool recusou: " + String(e.message || "").slice(0, 220), true);
-    else if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") toast("O Metricool não confirmou. Pode ter agendado mesmo assim: confira no Metricool antes de tentar de novo.", true);
-    else if (c === "not_in_manifest" || c === "approval_required") toast("O agendamento não foi liberado. Permita o Metricool para esta página e tente de novo.", true);
-    else if (c === "needs_reauth" || c === "server_not_connected") toast("Reconecte o Metricool em claude.ai, Configurações, Conectores.", true);
-    else toast("Não foi possível agendar agora.", true);
+    else if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") toast("Metricool didn't confirm. It may have scheduled anyway: check Metricool before trying again.", true);
+    else if (c === "not_in_manifest" || c === "approval_required") toast("Scheduling is switched off in this demo.", true);
+    else if (c === "needs_reauth" || c === "server_not_connected") toast("Metricool is not connected in this demo.", true);
+    else toast("Couldn't schedule right now.", true);
   } finally { S.ui.agendando = false; RENDER.posts.fn(); }
 }
 
@@ -1555,7 +1555,7 @@ async function pedirAjuste(p) {
   const key = "adj-" + p.id; const txt = (S.drafts[key] || "").trim();
   if (!txt) { toast("Escreva o que precisa mudar.", true); return; }
   if (S.ui.aplicando.has(p.id)) return;
-  if (!(C.sample && C.tools)) { if (await setPostStatus(p, "ajuste", txt)) { delete S.drafts[key]; toast("Ajuste registrado. A IA não está disponível nesta visualização; o post fica Em ajuste."); RENDER.posts.fn(); } return; }
+  if (!(C.sample && C.tools)) { if (await setPostStatus(p, "ajuste", txt)) { delete S.drafts[key]; toast("Change request logged. AI is off in this demo, so the post is now Being revised."); RENDER.posts.fn(); } return; }
   delete S.drafts[key]; S.ui.aplicando.add(p.id); RENDER.posts.fn();
   try {
     const fresh = postById(p.id) || p;
@@ -1566,8 +1566,8 @@ async function pedirAjuste(p) {
     const novo = after.status === "agendado" || after.status === "publicado" ? after.status : "aguardando";
     const hist = [...(after.historico || []), { em: nowIso(), por: S.uid || null, acao: novo, texto: `Ajuste: ${txt.slice(0, 140)} → ${r.text.slice(0, 220)}` }].slice(-20);
     await dbUpd("posts/" + p.id, { status: novo, comentario: txt, atualizadoEm: nowIso(), historico: hist });
-    toast(novo === "agendado" ? "Ajuste aplicado na central. O post já estava agendado: atualize também no Metricool." : "Ajuste aplicado. A versão nova já está no lugar da antiga.");
-  } catch (e) { S.drafts[key] = txt; toast(sampleErr(e) || "A IA não conseguiu aplicar agora. Tente de novo.", true); }
+    toast(novo === "agendado" ? "Change applied in the hub. The post was already scheduled: update it in Metricool too." : "Change applied. The new version has replaced the old one.");
+  } catch (e) { S.drafts[key] = txt; toast(sampleErr(e) || "The AI couldn't apply it now. Try again.", true); }
   finally { S.ui.aplicando.delete(p.id); RENDER.posts.fn(); }
 }
 
@@ -1587,7 +1587,7 @@ function drawLB() {
   const it = LB.items[LB.i]; const stage = h("div", { class: "lb-stage" });
   if (it.video) stage.append(h("video", { src: it.video, controls: true, playsinline: true, autoplay: true }));
   else {
-    const im = h("img", { alt: `Slide ${LB.i + 1} de ${LB.items.length}` }); const load = h("div", { class: "lb-load" }, "Carregando…"); stage.append(load, im);
+    const im = h("img", { alt: `Slide ${LB.i + 1} of ${LB.items.length}` }); const load = h("div", { class: "lb-load" }, "Carregando…"); stage.append(load, im);
     const pr = it.slide ? thumbOf("L" + slideKey(it.slide, it.k, it.n), () => renderSlide(it.slide, it.k, it.n), 1080)
       : (it.capa.formato === "reels" || it.capa.formato === "story") ? thumbOf("LR" + JSON.stringify([it.capa.gancho, it.capa.titulo, it.capa.pilar, redOf()]), () => renderReelCover(it.capa), 1080)
       : thumbOf("LC" + JSON.stringify([it.capa.titulo, it.capa.pilar, redOf()]), () => renderSlide({ tipo: "capa", tag: PILARES[it.capa.pilar] || "E2M JR.", titulo: it.capa.gancho || it.capa.titulo }, 0, 1), 1080);
@@ -1597,11 +1597,11 @@ function drawLB() {
   stage.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - LB.tx; if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1); });
   const many = LB.items.length > 1;
   LB.el.replaceChildren(
-    h("button", { class: "lb-x", type: "button", "aria-label": "Fechar", onclick: closeLB }, "×"),
-    many ? h("button", { class: "lb-nav lb-prev", type: "button", "aria-label": "Anterior", disabled: LB.i === 0 || null, onclick: () => lbGo(-1) }, "‹") : null,
+    h("button", { class: "lb-x", type: "button", "aria-label": "Close", onclick: closeLB }, "×"),
+    many ? h("button", { class: "lb-nav lb-prev", type: "button", "aria-label": "Previous", disabled: LB.i === 0 || null, onclick: () => lbGo(-1) }, "‹") : null,
     stage,
-    many ? h("button", { class: "lb-nav lb-next", type: "button", "aria-label": "Próximo", disabled: LB.i === LB.items.length - 1 || null, onclick: () => lbGo(1) }, "›") : null,
-    many ? h("div", { class: "lb-foot" }, h("span", { class: "lb-count" }, `${LB.i + 1} / ${LB.items.length}`), lbThumbs(), h("button", { class: "lb-all", type: "button", onclick: () => { LB.grid = true; drawLB(); } }, "Ver todas")) : null);
+    many ? h("button", { class: "lb-nav lb-next", type: "button", "aria-label": "Next", disabled: LB.i === LB.items.length - 1 || null, onclick: () => lbGo(1) }, "›") : null,
+    many ? h("div", { class: "lb-foot" }, h("span", { class: "lb-count" }, `${LB.i + 1} / ${LB.items.length}`), lbThumbs(), h("button", { class: "lb-all", type: "button", onclick: () => { LB.grid = true; drawLB(); } }, "See all")) : null);
   LB.el.onclick = e => { if (e.target === LB.el) closeLB(); };
   LB.el.querySelector(".lb-x").focus();
   const cur = LB.el.querySelector('.lb-thumbs [aria-current="true"]'); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
@@ -1609,18 +1609,18 @@ function drawLB() {
 function lbItemThumb(it) { return it.slide ? thumbOf("s" + slideKey(it.slide, it.k, it.n), () => renderSlide(it.slide, it.k, it.n)) : Promise.resolve(null); }
 function lbThumbs() {
   const row = h("div", { class: "lb-thumbs" });
-  LB.items.forEach((it, k) => { const b = h("button", { type: "button", "aria-label": `Página ${k + 1}`, "aria-current": String(k === LB.i), onclick: () => { LB.i = k; drawLB(); } });
+  LB.items.forEach((it, k) => { const b = h("button", { type: "button", "aria-label": `Page ${k + 1}`, "aria-current": String(k === LB.i), onclick: () => { LB.i = k; drawLB(); } });
     if (it.video) b.append(h("span", { class: "vid" }, "▶")); else { const im = h("img", { alt: "" }); b.append(im); lbItemThumb(it).then(u => { if (u) im.src = u; }); }
     row.append(b); });
   return row;
 }
 function drawLBGrid() {
-  const grid = h("div", { class: "lb-grid", "aria-label": "Todas as páginas" });
-  LB.items.forEach((it, k) => { const b = h("button", { type: "button", "aria-label": `Abrir página ${k + 1}`, onclick: () => { LB.grid = false; LB.i = k; drawLB(); } });
-    if (it.video) b.append(h("span", null, "Vídeo")); else { const im = h("img", { alt: `Página ${k + 1}` }); b.append(im, h("span", null, k + 1)); lbItemThumb(it).then(u => { if (u) im.src = u; }); }
+  const grid = h("div", { class: "lb-grid", "aria-label": "All pages" });
+  LB.items.forEach((it, k) => { const b = h("button", { type: "button", "aria-label": `Open page ${k + 1}`, onclick: () => { LB.grid = false; LB.i = k; drawLB(); } });
+    if (it.video) b.append(h("span", null, "Video")); else { const im = h("img", { alt: `Page ${k + 1}` }); b.append(im, h("span", null, k + 1)); lbItemThumb(it).then(u => { if (u) im.src = u; }); }
     grid.append(b); });
-  LB.el.replaceChildren(h("button", { class: "lb-x", type: "button", "aria-label": "Fechar", onclick: closeLB }, "×"), grid,
-    h("div", { class: "lb-foot" }, h("span", { class: "lb-count" }, `${LB.items.length} páginas`), h("button", { class: "lb-all", type: "button", onclick: () => { LB.grid = false; drawLB(); } }, "Ver uma por vez")));
+  LB.el.replaceChildren(h("button", { class: "lb-x", type: "button", "aria-label": "Close", onclick: closeLB }, "×"), grid,
+    h("div", { class: "lb-foot" }, h("span", { class: "lb-count" }, `${LB.items.length} pages`), h("button", { class: "lb-all", type: "button", onclick: () => { LB.grid = false; drawLB(); } }, "One at a time")));
   LB.el.onclick = e => { if (e.target === LB.el) closeLB(); };
   LB.el.querySelector(".lb-x").focus();
 }
@@ -1631,63 +1631,63 @@ function closeLB() { if (!LB.el) return; LB.el.remove(); LB.el = null; document.
 /* ---------- Números do perfil ---------- */
 RENDER.nums = { root: () => $("#profileNums"), fn() {
   const el = $("#profileNums"); el.replaceChildren(); const m = metr();
-  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Números do perfil"), h("div", { class: "sub" }, m ? `${m.marca || "@e2m.jr"} · Metricool${S.live ? " · ao vivo" : " · atualizado " + fmtWhen(m.em)}` : "Instagram · Metricool")),
-    C.mcp ? h("button", { class: "btn btn-sm", type: "button", disabled: S.mc.estado === "carregando" || null, onclick: () => loadMetricool(true) }, S.mc.estado === "carregando" ? "Atualizando…" : "Atualizar") : null));
+  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Profile numbers"), h("div", { class: "sub" }, m ? `${m.marca || "@e2m.jr"} · Metricool${S.live ? " · live" : " · updated " + fmtWhen(m.em)}` : "Instagram · Metricool")),
+    C.mcp ? h("button", { class: "btn btn-sm", type: "button", disabled: S.mc.estado === "carregando" || null, onclick: () => loadMetricool(true) }, S.mc.estado === "carregando" ? "Atualizando…" : "Refresh") : null));
   if (S.mc.estado === "sem_marca" && !m) el.append(h("div", { class: "notice" }, h("div", null, h("b", null, "O @e2m.jr ainda não está no Metricool. "), "Adicione a conta do Instagram da E2M na mesma conta do Metricool conectada ao Claude. A central puxa todas as métricas sozinha depois disso.")));
   else if (S.mc.estado === "erro" && !m) el.append(h("div", { class: "notice" }, S.mc.msg));
-  else if (S.mc.estado === "sem_mcp" && !m) el.append(h("div", { class: "notice" }, "Os números do Metricool aparecem ao vivo para quem tem o conector do Metricool no Claude. Os últimos números salvos aparecem aqui para todo o time."));
+  else if (S.mc.estado === "sem_mcp" && !m) el.append(h("div", { class: "notice" }, "Numbers come live from Metricool for team members with the connector. In this demo they are sample numbers."));
   const g = (m && m.g30) || null; const nd = "n/d";
   const sec = (t, sub) => h("div", { class: "msec" }, h("b", null, t), sub ? h("span", { class: "small muted" }, sub) : null);
   if (g) {
     const liq = (g.ganhos || 0) - (g.perdas || 0);
     const tiles = [
-      ["Seguidores", fmtNum(m.seguidores), `${liq >= 0 ? "+" : ""}${fmtNum(liq)} em 30 dias (${fmtNum(g.ganhos)} ganhos, ${fmtNum(g.perdas)} perdidos)`],
-      ["Visualizações", fmtNum(g.views), "Feed, Reels e Stories"],
-      ["Alcance", fmtNum(g.alcance), "Soma dos 30 dias*"],
-      ["Interações", fmtNum(g.interacoes), "Curtidas, comentários, salvos e compart."],
-      ["Contas engajadas", fmtNum(g.engajadas), "Soma dos 30 dias*"],
-      ["Conteúdos publicados", fmtNum(g.conteudos), `${fmtNum(g.feed)} feed · ${fmtNum(g.reels)} Reels · ${fmtNum((m.stories && m.stories.n) || 0)} Stories`],
-      ["Visualizações de Reels", fmtNum(g.reelsViews), "Últimos 30 dias"],
-      ["Taxa de interação", g.alcance ? (g.interacoes / g.alcance * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : nd, "Interações ÷ alcance"]
+      ["Followers", fmtNum(m.seguidores), `${liq >= 0 ? "+" : ""}${fmtNum(liq)} in 30 days (${fmtNum(g.ganhos)} gained, ${fmtNum(g.perdas)} lost)`],
+      ["Views", fmtNum(g.views), "Feed, Reels and Stories"],
+      ["Reach", fmtNum(g.alcance), "Sum of 30 days*"],
+      ["Interactions", fmtNum(g.interacoes), "Likes, comments, saves and shares"],
+      ["Accounts engaged", fmtNum(g.engajadas), "Sum of 30 days*"],
+      ["Content published", fmtNum(g.conteudos), `${fmtNum(g.feed)} feed · ${fmtNum(g.reels)} Reels · ${fmtNum((m.stories && m.stories.n) || 0)} Stories`],
+      ["Reels views", fmtNum(g.reelsViews), "Last 30 days"],
+      ["Interaction rate", g.alcance ? (g.interacoes / g.alcance * 100).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%" : nd, "Interactions ÷ reach"]
     ];
-    el.append(sec("Visão geral · 30 dias"), h("div", { class: "kpis mkpis" }, tiles.map(([l, v, s]) => h("div", { class: "kpi" }, h("div", { class: "l" }, l), h("div", { class: "v" + (v === nd ? " nd" : "") }, v), h("div", { class: "s" }, s)))));
+    el.append(sec("Overview · 30 days"), h("div", { class: "kpis mkpis" }, tiles.map(([l, v, s]) => h("div", { class: "kpi" }, h("div", { class: "l" }, l), h("div", { class: "v" + (v === nd ? " nd" : "") }, v), h("div", { class: "s" }, s)))));
     const au = m.audiencia;
     if (au && au.total > 0) {
-      const pct = v => (v / au.total * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
+      const pct = v => (v / au.total * 100).toLocaleString("en-US", { maximumFractionDigits: 0 }) + "%";
       const maxA = Math.max(...au.idade.map(x => x.f + x.m + x.u), 1);
       const ages = h("div", { class: "hbars" }, au.idade.map(x => { const t = x.f + x.m + x.u; return h("div", { class: "hbar" }, h("span", { class: "hlb" }, x.faixa), h("div", { class: "tr" }, h("i", { style: `width:${Math.round(t / maxA * 100)}%` })), h("span", { class: "vl" }, pct(t))); }));
       const gen = au.genero;
-      const gd = h("div", { class: "row" }, [["Mulheres", gen.F], ["Homens", gen.M], ["Não informado", gen.U]].filter(x => x[1] > 0).map(([n, v]) => h("span", { class: "chip" }, `${n} ${pct(v)}`)));
-      el.append(sec("Audiência", `${fmtNum(au.total)} seguidores com dados`), h("div", { class: "two", style: "gap:24px" }, h("div", { class: "stack", style: "gap:10px" }, h("b", { class: "small" }, "Idade"), ages), h("div", { class: "stack", style: "gap:10px" }, h("b", { class: "small" }, "Gênero"), gd)));
+      const gd = h("div", { class: "row" }, [["Women", gen.F], ["Men", gen.M], ["Not specified", gen.U]].filter(x => x[1] > 0).map(([n, v]) => h("span", { class: "chip" }, `${n} ${pct(v)}`)));
+      el.append(sec("Audience", `${fmtNum(au.total)} followers with data`), h("div", { class: "two", style: "gap:24px" }, h("div", { class: "stack", style: "gap:10px" }, h("b", { class: "small" }, "Age"), ages), h("div", { class: "stack", style: "gap:10px" }, h("b", { class: "small" }, "Gender"), gd)));
     }
     const s = m.stories;
-    el.append(sec("Stories · 30 dias"), s && s.n ? h("div", { class: "row" }, [[`${fmtNum(s.n)} publicados`], [`${fmtNum(s.alcance)} de alcance`], [`${fmtNum(s.impressoes)} impressões`], [`${fmtNum(s.respostas)} respostas`], [`${fmtNum(s.saidas)} saídas`]].map(([t]) => h("span", { class: "chip" }, t))) : h("div", { class: "hint" }, "Nenhum story publicado no período."));
+    el.append(sec("Stories · 30 days"), s && s.n ? h("div", { class: "row" }, [[`${fmtNum(s.n)} published`], [`${fmtNum(s.alcance)} reach`], [`${fmtNum(s.impressoes)} impressions`], [`${fmtNum(s.respostas)} respostas`], [`${fmtNum(s.saidas)} exits`]].map(([t]) => h("span", { class: "chip" }, t))) : h("div", { class: "hint" }, "No stories published in this period."));
   }
-  el.append(sec("Últimos 5 posts"));
+  el.append(sec("Last 5 posts"));
   const rows = (m && m.ultimos) || [];
-  const tb = h("tbody"); const pc = v => v == null ? nd : v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  const tb = h("tbody"); const pc = v => v == null ? nd : v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%";
   if (rows.length) for (const r of rows) {
     const d = parseMcDate(r.data); const firstLine = r.texto.split("\n")[0];
-    tb.append(h("tr", null, h("td", null, `${fmtDM(d)}`), h("td", { class: "cap", title: firstLine }, r.url.startsWith("https://") ? h("a", { href: r.url, target: "_blank", rel: "noopener" }, firstLine || "Abrir post") : firstLine), h("td", null, r.tipo),
+    tb.append(h("tr", null, h("td", null, `${fmtDM(d)}`), h("td", { class: "cap", title: firstLine }, r.url.startsWith("https://") ? h("a", { href: r.url, target: "_blank", rel: "noopener" }, firstLine || "Open post") : firstLine), h("td", null, r.tipo),
       h("td", { class: "n" }, fmtNum(r.views)), h("td", { class: "n" }, fmtNum(r.alcance)), h("td", { class: "n" }, fmtNum(r.curtidas)), h("td", { class: "n" }, fmtNum(r.comentarios)), h("td", { class: "n" }, fmtNum(r.salvos)), h("td", { class: "n" }, fmtNum(r.compart)), h("td", { class: "n" }, r.tipo === "Reels" ? pc(r.passou3) : "—")));
   } else for (let i = 0; i < 5; i++) tb.append(h("tr", null, h("td", { class: "muted" }, "—"), h("td", { class: "muted" }, S.mc.estado === "carregando" ? "Carregando…" : nd), h("td", { class: "muted" }, "—"), ...[0, 1, 2, 3, 4, 5, 6].map(() => h("td", { class: "n muted" }, nd))));
-  el.append(h("div", { class: "tbl-wrap" }, h("table", { class: "tbl" }, h("thead", null, h("tr", null, h("th", null, "Data"), h("th", null, "Post"), h("th", null, "Formato"), h("th", { class: "n" }, "Visualiz."), h("th", { class: "n" }, "Alcance"), h("th", { class: "n" }, "Curtidas"), h("th", { class: "n" }, "Coment."), h("th", { class: "n" }, "Salvos"), h("th", { class: "n" }, "Compart."), h("th", { class: "n" }, "Passou 3 s"))), tb)));
-  if (g) el.append(h("div", { class: "hint", style: "margin-top:10px" }, "* O Metricool entrega alcance e contas engajadas por dia. A soma dos dias pode contar a mesma pessoa mais de uma vez. \"Passou 3 s\" é a parcela das visualizações de Reels que passou de três segundos."));
+  el.append(h("div", { class: "tbl-wrap" }, h("table", { class: "tbl" }, h("thead", null, h("tr", null, h("th", null, "Date"), h("th", null, "Post"), h("th", null, "Format"), h("th", { class: "n" }, "Views"), h("th", { class: "n" }, "Reach"), h("th", { class: "n" }, "Likes"), h("th", { class: "n" }, "Comments"), h("th", { class: "n" }, "Saves"), h("th", { class: "n" }, "Shares"), h("th", { class: "n" }, "Past 3 s"))), tb)));
+  if (g) el.append(h("div", { class: "hint", style: "margin-top:10px" }, "* Metricool reports reach and engaged accounts per day. Summing days may count the same person more than once. \"Past 3 s\" is the share of Reels views that lasted past three seconds."));
 } };
 
 /* ---------- Avisos ---------- */
 RENDER.avisos = { root: () => $("#avisos"), fn() {
   const el = $("#avisos"); el.replaceChildren();
   const list = S.avisos.slice().sort((a, b) => (a.tipo === "problema" ? 0 : 1) - (b.tipo === "problema" ? 0 : 1) || String(b.criadoEm).localeCompare(String(a.criadoEm)));
-  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Problemas e avisos", h("span", { class: "badge" + (list.length ? "" : " zero") }, list.length)), h("div", { class: "sub" }, "Apague quando resolver."))));
-  if (!list.length) el.append(h("div", { class: "empty" }, "Tudo certo por aqui."));
+  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Issues and warnings", h("span", { class: "badge" + (list.length ? "" : " zero") }, list.length)), h("div", { class: "sub" }, "Delete once resolved."))));
+  if (!list.length) el.append(h("div", { class: "empty" }, "All clear."));
   for (const a of list) el.append(h("div", { class: "item " + (a.tipo === "problema" ? "problema" : "aviso") },
-    h("div", { class: "grow" }, h("span", { class: "pill " + (a.tipo === "problema" ? "st-rose" : "st-amber") }, a.tipo === "problema" ? "Problema" : "Aviso"), h("p", { style: "margin-top:4px" }, a.texto), h("div", { class: "when" }, fmtWhen(a.criadoEm))),
-    h("button", { class: "icon-btn", type: "button", "aria-label": "Apagar aviso", title: "Apagar", onclick: () => guard(() => dbDel("avisos/" + a.id), "Aviso apagado.") }, "×")));
+    h("div", { class: "grow" }, h("span", { class: "pill " + (a.tipo === "problema" ? "st-rose" : "st-amber") }, a.tipo === "problema" ? "Issue" : "Warning"), h("p", { style: "margin-top:4px" }, a.texto), h("div", { class: "when" }, fmtWhen(a.criadoEm))),
+    h("button", { class: "icon-btn", type: "button", "aria-label": "Delete warning", title: "Delete", onclick: () => guard(() => dbDel("avisos/" + a.id), "Aviso apagado.") }, "×")));
   if (C.db) {
-    const inp = bindDraft(h("input", { class: "inp", id: "av-new", placeholder: "Novo aviso" }), "av-new");
-    const sel = h("select", { class: "sel", id: "av-tipo", style: "width:auto", "aria-label": "Tipo" }, h("option", { value: "aviso" }, "Aviso"), h("option", { value: "problema" }, "Problema"));
-    el.append(h("div", { class: "addrow" }, inp, sel, h("button", { class: "btn btn-sm", type: "button", onclick: async () => { const t = inp.value.trim(); if (!t) return; if (await guard(() => dbSet("avisos/" + newId("avisos"), { tipo: sel.value, texto: t, criadoEm: nowIso(), autor: S.uid || null }))) { delete S.drafts["av-new"]; inp.value = ""; } } }, "Adicionar")));
+    const inp = bindDraft(h("input", { class: "inp", id: "av-new", placeholder: "New warning" }), "av-new");
+    const sel = h("select", { class: "sel", id: "av-tipo", style: "width:auto", "aria-label": "Type" }, h("option", { value: "aviso" }, "Warning"), h("option", { value: "problema" }, "Issue"));
+    el.append(h("div", { class: "addrow" }, inp, sel, h("button", { class: "btn btn-sm", type: "button", onclick: async () => { const t = inp.value.trim(); if (!t) return; if (await guard(() => dbSet("avisos/" + newId("avisos"), { tipo: sel.value, texto: t, criadoEm: nowIso(), autor: S.uid || null }))) { delete S.drafts["av-new"]; inp.value = ""; } } }, "Add")));
   }
 } };
 
@@ -1696,19 +1696,19 @@ RENDER.passos = { root: () => $("#passos"), fn() {
   const el = $("#passos"); el.replaceChildren();
   const list = S.passos.slice().sort((a, b) => (a.feito ? 1 : 0) - (b.feito ? 1 : 0) || String(a.prazo || "9").localeCompare(String(b.prazo || "9")));
   const abertos = list.filter(x => !x.feito).length;
-  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Próximos passos", h("span", { class: "badge" + (abertos ? "" : " zero") }, abertos)), h("div", { class: "sub" }, "Marque quando concluir."))));
-  if (!list.length) el.append(h("div", { class: "empty" }, "Nenhum passo registrado."));
+  el.append(h("div", { class: "card-h" }, h("div", null, h("h2", null, "Next steps", h("span", { class: "badge" + (abertos ? "" : " zero") }, abertos)), h("div", { class: "sub" }, "Check off when done."))));
+  if (!list.length) el.append(h("div", { class: "empty" }, "No steps yet."));
   for (const p of list) {
-    const cb = h("input", { type: "checkbox", class: "chk", id: "ps-" + p.id, checked: p.feito || null, "aria-label": "Concluído" });
+    const cb = h("input", { type: "checkbox", class: "chk", id: "ps-" + p.id, checked: p.feito || null, "aria-label": "Done" });
     cb.addEventListener("change", () => guard(() => dbUpd("passos/" + p.id, { feito: cb.checked, feitoEm: cb.checked ? nowIso() : null })));
     el.append(h("div", { class: "item" + (p.feito ? " feito" : "") }, cb,
-      h("label", { class: "grow", for: "ps-" + p.id }, h("p", null, p.texto), h("div", { class: "when" }, [p.responsavel, p.prazo ? "até " + fmtDM(parseDay(p.prazo)) : ""].filter(Boolean).join(" · "))),
-      h("button", { class: "icon-btn", type: "button", "aria-label": "Apagar passo", onclick: () => guard(() => dbDel("passos/" + p.id)) }, "×")));
+      h("label", { class: "grow", for: "ps-" + p.id }, h("p", null, p.texto), h("div", { class: "when" }, [p.responsavel, p.prazo ? "due " + fmtDM(parseDay(p.prazo)) : ""].filter(Boolean).join(" · "))),
+      h("button", { class: "icon-btn", type: "button", "aria-label": "Delete step", onclick: () => guard(() => dbDel("passos/" + p.id)) }, "×")));
   }
   if (C.db) {
-    const inp = bindDraft(h("input", { class: "inp", id: "ps-new", placeholder: "Novo passo" }), "ps-new");
-    const resp = bindDraft(h("input", { class: "inp", id: "ps-resp", placeholder: "Responsável", style: "max-width:150px" }), "ps-resp");
-    el.append(h("div", { class: "addrow" }, inp, resp, h("button", { class: "btn btn-sm", type: "button", onclick: async () => { const t = inp.value.trim(); if (!t) return; if (await guard(() => dbSet("passos/" + newId("passos"), { texto: t, responsavel: resp.value.trim(), feito: false, criadoEm: nowIso() }))) { delete S.drafts["ps-new"]; delete S.drafts["ps-resp"]; inp.value = ""; resp.value = ""; } } }, "Adicionar")));
+    const inp = bindDraft(h("input", { class: "inp", id: "ps-new", placeholder: "New step" }), "ps-new");
+    const resp = bindDraft(h("input", { class: "inp", id: "ps-resp", placeholder: "Owner", style: "max-width:150px" }), "ps-resp");
+    el.append(h("div", { class: "addrow" }, inp, resp, h("button", { class: "btn btn-sm", type: "button", onclick: async () => { const t = inp.value.trim(); if (!t) return; if (await guard(() => dbSet("passos/" + newId("passos"), { texto: t, responsavel: resp.value.trim(), feito: false, criadoEm: nowIso() }))) { delete S.drafts["ps-new"]; delete S.drafts["ps-resp"]; inp.value = ""; resp.value = ""; } } }, "Add")));
   }
 } };
 
@@ -1722,17 +1722,17 @@ SERVIÇOS (nunca listar todos num post; um problema, um serviço, um próximo pa
 TOM: técnico sem ser hermético, claro, direto, jovem e profissional, transparente sobre o que um ensaio prova e o que não prova. Comece pela dor do cliente. Explique termo técnico em uma frase. Frases curtas, uma ideia por slide. Escreva como gente: sem travessão longo, sem clichês de IA, sem emoji em excesso.
 PLANO EM VIGOR (decisão da equipe em 24/11/2026): 2 posts de feed por semana, quarta e sexta às 12h, ambos carrossel. Quarta: case ou serviço a partir de uma dor. Sexta: educativo, de preferência ligado aos setores dos leads em prospecção (ex.: fundição, mancais, autopeças). Todos os posts vão para o Instagram: não planeje nem crie posts de LinkedIn. Stories só quando a equipe pedir. Já planejados: 25/11 carrossel "Como medir se um material propaga chama?" (case de revestimento); 27/11 carrossel "Por que a peça fundida falha antes da hora?"; 02/12 carrossel "Seu material é o certo para a aplicação?". Responsáveis: Instagram e stories, Maria Luiza; LinkedIn, Anna Cecon; cronograma e templates, Luigi.
 PRIORIDADE: carrossel é o formato principal da E2M. A maioria dos posts de feed deve ser carrossel; faça Reels só quando houver vídeo real enviado ou pedido explícito. Quando pedirem "um post" sem formato, faça carrossel.
-FORMATOS: carrossel 1080x1350, 6 a 8 slides, poucas palavras por slide, uma ideia por slide. Reels 1080x1920, 15 a 30 s, gancho nos 2 primeiros segundos, legendas na tela de 1 a 3 palavras, trilha instrumental de Kevin MacLeod (ids: ${TRACKS.map(t => t.id + " = " + t.mood).join("; ")}), com crédito na legenda. Fecho de vídeo: "SOMOS UMA EQUIPE, SOMOS E2M Jr." ou o CTA.
-PADRÃO VISUAL DOS CARROSSÉIS (igual aos posts "Por que as peças falham?", "Do que é feita a sua liga?" e "A E2M na Feira de Empresas da SEMA"): capa com selo, título de no máximo 2 linhas com uma palavra em vermelho, subtítulo curto e, só quando representar o assunto (a regra IMAGENS COM SENTIDO abaixo prevalece), uma ilustração técnica no campo visual (trinca = falhas e fratura; espectro = análise química e ligas; graos = microestrutura e metalurgia; curva = ensaios mecânicos e seleção de materiais; chama = inflamabilidade; camadas = corrosão, desgaste e revestimentos; ondas = raios X e técnicas de análise; fadiga = fadiga). Slides de conteúdo: selo numerado (ex. "01 · FADIGA"), título curto, texto de 2 a 3 linhas, ilustração opcional e um quadro no rodapé (rotulo "COMO RECONHECER", "BOM SABER" ou "QUANDO PEDIR"). Quando o slide tiver foto (campo imagem), a foto ocupa o slide inteiro com degradê escuro e o texto fica embaixo: use isso em bastidores, eventos e equipe. Penúltimo slide costuma ser "NA E2M" (lista ou o que a E2M faz). Fechamento: em post de serviço ou técnico use tipo cta com contato true e fontes; em bastidores e equipe use cta sem contato, com selo e título (ex. "Até a próxima *feira*!"). Citação (tipo citacao) só com autorização: titulo = a frase, texto = quem disse.
+FORMATOS: carrossel 1080x1350, 6 a 8 slides, poucas palavras por slide, uma ideia por slide. Reels 1080x1920, 15 a 30 s, gancho nos 2 primeiros segundos, legendas na tela de 1 a 3 palavras, trilha instrumental de Kevin MacLeod (ids: ${TRACKS.map(t => t.id + " = " + t.mood).join("; ")}), com crédito na legenda. Fecho de vídeo: "WE ARE A TEAM. WE ARE E2M Jr." ou o CTA.
+PADRÃO VISUAL DOS CARROSSÉIS (igual aos posts "Por que as peças falham?", "Do que é feita a sua liga?" e "A E2M na Feira de Empresas da SEMA"): capa com selo, título de no máximo 2 linhas com uma palavra em vermelho, subtítulo curto e, só quando representar o assunto (a regra IMAGENS COM SENTIDO abaixo prevalece), uma ilustração técnica no campo visual (trinca = falhas e fratura; espectro = análise química e ligas; graos = microestrutura e metalurgia; curva = ensaios mecânicos e seleção de materiais; chama = inflamabilidade; camadas = corrosão, desgaste e revestimentos; ondas = raios X e técnicas de análise; fadiga = fadiga). Slides de conteúdo: selo numerado (ex. "01 · FADIGA"), título curto, texto de 2 a 3 linhas, ilustração opcional e um quadro no rodapé (rotulo "HOW TO SPOT IT", "GOOD TO KNOW" ou "WHEN TO ASK"). Quando o slide tiver foto (campo imagem), a foto ocupa o slide inteiro com degradê escuro e o texto fica embaixo: use isso em bastidores, eventos e equipe. Penúltimo slide costuma ser "NA E2M" (lista ou o que a E2M faz). Fechamento: em post de serviço ou técnico use tipo cta com contato true e fontes; em bastidores e equipe use cta sem contato, com selo e título (ex. "Até a próxima *feira*!"). Citação (tipo citacao) só com autorização: titulo = a frase, texto = quem disse.
 LEGENDA: gancho nos primeiros 125 caracteres, corpo curto, um único pedido (CTA), 3 a 5 hashtags: #engenhariademateriais #empresajunior #usp #saocarlos e mais 1 do tema.
-CREDIBILIDADE: nunca invente número, resultado, cliente, depoimento ou preço. Nome de cliente, foto de laboratório ou resultado só com autorização. Projeto em andamento não vira case (o Vydence não entra). Resultado comparativo não é certificação; diga isso quando for o caso. CASES SEM NOME: em qualquer post de case, nunca cite o nome do cliente ou parceiro (nem empresas em prospecção), nem na legenda, nem nos slides, nem em hashtags. Escreva como "Uma empresa nos procurou para...", "o cliente", "a empresa". Dados reais do case de revestimento com embalagens cartonadas (não citar o cliente): 4 configurações (sem revestimento, tinta branca, resina vegetal, verniz antichama), 3 corpos de prova por configuração, 12 amostras, procedimento adaptado da UL 94 na horizontal; velocidade de propagação 92,69 mm/min sem revestimento, 47,22 com resina vegetal (-49,1%), 51,45 com verniz antichama (-44,5%); a tinta branca teve autoextinção imediata.
-SLIDES (campo slides): lista de objetos {tipo, tag, titulo, texto, caixa, itens, numero, desenho, visual, fluxo, imagem, contato, fontes}. tipo: "capa" (o primeiro), "conteudo", "lista", "numero", "citacao", "cta" (o último). Em titulo e texto, *palavra* fica em vermelho (um destaque por título) e **trecho** fica em negrito. tag: rótulo curto (ex.: "ANÁLISE DE FALHAS", "01 · FADIGA", "NA E2M"). caixa: {rotulo, texto} opcional, ex. rotulo "COMO RECONHECER". itens (só em lista): [{titulo, sub}] até 5. numero (só em numero): ex. "-49,1*%*". imagem: id de uma mídia enviada. fontes: referências pequenas no cta. Case e educativo fecham com CTA curto; contato só em post de serviço.
+CREDIBILIDADE: nunca invente número, resultado, cliente, depoimento ou preço. Nome de cliente, foto de laboratório ou resultado só com autorização. Projeto em andamento não vira case (o Vydence não entra). Resultado comparativo não é certificação; diga isso quando for o caso. CASES SEM NOME: em qualquer post de case, nunca cite o nome do cliente ou parceiro (nem ENACTUS, nem empresas em prospecção), nem na legenda, nem nos slides, nem em hashtags. Escreva como "Uma empresa nos procurou para...", "o cliente", "a empresa". Dados reais do case de revestimento com embalagens cartonadas (não citar o cliente): 4 configurações (sem revestimento, tinta branca, resina vegetal, verniz antichama), 3 corpos de prova por configuração, 12 amostras, procedimento adaptado da UL 94 na horizontal; velocidade de propagação 92,69 mm/min sem revestimento, 47,22 com resina vegetal (-49,1%), 51,45 com verniz antichama (-44,5%); a tinta branca teve autoextinção imediata.
+SLIDES (campo slides): lista de objetos {tipo, tag, titulo, texto, caixa, itens, numero, desenho, visual, fluxo, imagem, contato, fontes}. tipo: "capa" (o primeiro), "conteudo", "lista", "numero", "citacao", "cta" (o último). Em titulo e texto, *palavra* fica em vermelho (um destaque por título) e **trecho** fica em negrito. tag: rótulo curto (ex.: "FAILURE ANALYSIS", "01 · FADIGA", "NA E2M"). caixa: {rotulo, texto} opcional, ex. rotulo "HOW TO SPOT IT". itens (só em lista): [{titulo, sub}] até 5. numero (só em numero): ex. "-49,1*%*". imagem: id de uma mídia enviada. fontes: referências pequenas no cta. Case e educativo fecham com CTA curto; contato só em post de serviço.
 PEDIDOS LIVRES: atenda qualquer pedido de quem usa a central: criar ou editar carrossel, criar vídeo do zero, legendas, roteiros, pautas, revisão de texto, ideias, planejamento, dúvidas sobre marketing ou sobre materiais. Se não houver ferramenta para algo, entregue o conteúdo pronto no próprio chat. Vídeo sem fotos ou vídeos enviados: use criar_video com 4 a 7 cenas (primeira = gancho, última = CTA), cada uma com selo, título curto com uma palavra em *vermelho*, texto opcional e visual coerente; use números só se forem reais. Vídeo com mídias enviadas: use montar_video.
 IMAGENS COM SENTIDO (regra permanente da marca): nunca use ilustração só para preencher espaço. PADRÃO DE ILUSTRAÇÃO: o padrão é o campo desenho, um diagrama feito sob medida para o assunto exato do slide, nunca um desenho genérico. Ele é uma lista de 10 a 30 formas em coordenadas 0 a 100 (caixa larga, cerca de 2,5 de largura para 1 de altura): rect {x,y,w,h}, circ {x,y,r}, linha e seta {x,y,x2,y2}, poli e curva {pts:[x1,y1,x2,y2,...]}, texto {x,y,texto,tam p|m|g}. Cores: v vermelho (só o que é o foco), b branco, c cinza, g cinza claro, e e d fundos escuros, cv vermelho translúcido. Use fill para preencher, trac true para tracejado, e para espessura. Todo desenho tem rótulos curtos (texto, até 3 palavras) nomeando as partes, setas mostrando o caminho ou a causa e pelo menos um destaque em vermelho no ponto principal. Exemplo para "como um filtro de combustível retém partículas": [{"t":"rect","x":6,"y":10,"w":88,"h":80,"cor":"c"},{"t":"poli","pts":[38,14,43,86,48,14,53,86,58,14,63,86],"cor":"v","e":4},{"t":"seta","x":8,"y":50,"x2":34,"y2":50},{"t":"seta","x":66,"y":50,"x2":92,"y2":50},{"t":"circ","x":18,"y":30,"r":2,"fill":"g"},{"t":"circ","x":24,"y":66,"r":2,"fill":"g"},{"t":"texto","x":20,"y":18,"texto":"Entrada suja","tam":"p"},{"t":"texto","x":80,"y":18,"texto":"Saída limpa","tam":"p"},{"t":"texto","x":50,"y":95,"texto":"Meio filtrante","tam":"p","cor":"v"}]. Cada slide com desenho tem o seu, diferente de todos os outros, em qualquer post. Os desenhos fixos antigos (campo visual: trinca, chama, espectro, curva, camadas, ondas, fadiga, graos) são o último recurso: só se mostrarem exatamente o assunto, e a central bloqueia sozinha os que apareceram nos 8 posts recentes. Se nenhum desenho serve e o assunto não é visual, NÃO coloque visual nem desenho: use fluxo (campo fluxo com 2 a 5 etapas reais do processo, na ordem), lista numerada, número em destaque ou quadro de rodapé. Capa sem visual adequado fica só com selo e título grande. Fotos: só as enviadas pela equipe, e só quando provam algo.
 SEM REPETIÇÃO: o público percebe o que se repete. Nunca repita o mesmo visual dentro do carrossel nem nos posts recentes (veja visuais_recentes e titulos_recentes no estado), nem a mesma estrutura de ganchos, selos e fechamentos. Varie tipos de slide, ordem e abertura (pergunta, número, afirmação contrária ao senso comum).
 REFERÊNCIAS: todo carrossel técnico ou educativo traz referências no slide de fechamento (campo fontes), de 1 a 3, e uma linha "Referência: ..." na legenda. Use só fontes reais que você conhece com segurança: norma com número (ASTM, ISO, ABNT), capítulo de ASM Handbook ou livro-texto (ex.: Callister) ou artigo científico com autores, ano e periódico. Se não tiver certeza do número, do ano ou do artigo, cite só o livro ou a norma geral. Nunca invente DOI, link, autor ou página. Quando houver qualquer dúvida sobre uma referência, crie um aviso "Conferir referências do post X com Projetos".
 AGENDAMENTO: quando pedirem para agendar ou automatizar um post para uma data, use agendar_post. Ela marca data, hora e aprovação, envia sozinha os arquivos do post para a pasta POSTS E2M do Google Drive (sempre essa pasta, com link público) e agenda no Metricool. Não peça links à pessoa, a menos que a ferramenta retorne o que falta.
-COMO AGIR: responda em português, curto (até 4 frases). Execute os pedidos com as ferramentas, não apenas descreva. Para criar post use criar_post com tudo preenchido (legenda pronta, hashtags e slides completos quando for carrossel). Para montar vídeo use montar_video com as mídias enviadas. Antes de apagar algo ou mudar um post aprovado ou publicado, confirme com a pessoa. Se faltar informação que só a equipe tem, crie uma decisão em "Precisa de você".
+COMO AGIR: responda em português, curto (até 4 frases). Execute os pedidos com as ferramentas, não apenas descreva. Para criar post use criar_post com tudo preenchido (legenda pronta, hashtags e slides completos quando for carrossel). Para montar vídeo use montar_video com as mídias enviadas. Antes de apagar algo ou mudar um post aprovado ou publicado, confirme com a pessoa. Se faltar informação que só a equipe tem, crie uma decisão em "Needs you".
 
 ESTADO ATUAL DA CENTRAL (JSON): ${contexto()}`;
 }
@@ -1842,7 +1842,7 @@ function TOOLS() {
           await dbSet("posts/" + pid, { titulo: "", data: "", hora: "12:00", pilar: "educativo", legenda: "", hashtags: [], ...base, formato: "reels", gancho: plain(cenas[0].titulo), cta: "", slides: [], roteiro: cenas.map(c => plain(c.titulo)), cenas, musica: t.id, midias: [], status: "aguardando", criadoEm: nowIso(), atualizadoEm: nowIso(), autor: S.uid || null, origem: "ia", historico: [{ em: nowIso(), por: null, acao: "aguardando", texto: "Vídeo criado do zero pela IA" }] });
           logAct("Post de vídeo criado: " + plain(base.titulo || cenas[0].titulo));
         } else await dbUpd("posts/" + pid, { cenas, musica: t.id, atualizadoEm: nowIso() });
-        Object.assign(E, { modo: "video", sel: [], cenas, postId: pid, musica: t.id, musicaUsada: t.id, titulo: "", legendas: "", fraseFinal: String(i.frase_final || "SOMOS UMA EQUIPE, SOMOS E2M Jr.").slice(0, 90), manterAudio: false, gerado: null, plano: { titulo: "", legendas: [], musica: t.id, cenas: cenas.map(c => plain(c.titulo)) } });
+        Object.assign(E, { modo: "video", sel: [], cenas, postId: pid, musica: t.id, musicaUsada: t.id, titulo: "", legendas: "", fraseFinal: String(i.frase_final || "WE ARE A TEAM. WE ARE E2M Jr.").slice(0, 90), manterAudio: false, gerado: null, plano: { titulo: "", legendas: [], musica: t.id, cenas: cenas.map(c => plain(c.titulo)) } });
         startRender(true); logAct(`Vídeo em gravação (cerca de ${Math.round(cenas.length * 3.5 + 2.6)} s)`);
         return { ok: true, post_id: pid, aviso: "O vídeo está sendo gravado no navegador e entra no post ao terminar. Peça para a pessoa manter a página aberta até lá." };
       } },
@@ -1862,10 +1862,10 @@ function TOOLS() {
         }
         if (!links.length) return { ok: true, metricool: false, falta: "Não há arquivos para enviar. O post precisa ter slides ou vídeo prontos." };
         if (!C.mcp) return { ok: true, metricool: false, falta: "O Metricool não está conectado nesta visualização." };
-        if (!S.brand) return { ok: true, metricool: false, falta: "O @e2m.jr ainda não está no Metricool." };
+        if (!S.brand) return { ok: true, metricool: false, falta: "The account is not in Metricool yet." };
         const v = montarAgendamento(postById(p.id) || p, { d, t, media: links, lembrete: i.lembrete === true, ia: i.ia === true }, m => { throw new Error(m); });
         await enviarMetricool(postById(p.id) || p, v); logAct(`Agendado no Metricool: ${v.label}`);
-        return { ok: true, metricool: true, quando: v.label, modo: v.auto ? "publicação automática" : "lembrete no celular" };
+        return { ok: true, metricool: true, quando: v.label, modo: v.auto ? "auto-publish" : "phone reminder" };
       } },
     { name: "apagar_post", description: "Apaga um post da central de vez. Só use depois que a pessoa confirmar no chat que quer apagar aquele post.", inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
       async execute(i) { const p = req(i.id); await dbDel("posts/" + p.id); logAct("Post apagado: " + plain(p.titulo)); return { ok: true }; } }
@@ -1874,18 +1874,18 @@ function TOOLS() {
 function sampleErr(e) {
   const c = e && e.code;
   if (c === "cancelled") return "";
-  if (c === "not_granted" || c === "sampling_disabled" || c === "not_declared" || c === "capability_disabled") return "A IA não está liberada nesta visualização.";
+  if (c === "not_granted" || c === "sampling_disabled" || c === "not_declared" || c === "capability_disabled") return "AI is switched off in this public demo.";
   if (c === "rate_limited") return "Muitos pedidos seguidos ou limite de uso atingido. Tente de novo daqui a pouco.";
-  if (c === "session_expired") return "Sua sessão expirou. Entre de novo no Claude.";
+  if (c === "session_expired") return "Your session expired. Sign in again.";
   if (c === "refused") return "A IA recusou esse pedido. Tente reformular.";
   if (c === "prompt_too_large") return "Pedido grande demais. Divida em partes.";
-  if (c === "empty_completion") return "A IA não devolveu texto. Reformule o pedido em uma frase direta.";
+  if (c === "empty_completion") return "The AI returned no text. Rephrase the request in one direct sentence.";
   if (c === "upstream_error") return "A conexão com a IA caiu no meio do pedido (código upstream_error). Com o app em segundo plano isso acontece; mantenha a tela aberta e toque em Tentar de novo.";
-  return `A IA não respondeu (código ${c || "desconhecido"}). Toque em Tentar de novo.`;
+  return `The AI didn't respond (code ${c || "unknown"}). Tap Try again.`;
 }
 
 /* ---------- Chat ---------- */
-const SUGS = ["Crie um carrossel educativo sobre corrosão em inox", "Escreva um carrossel de serviço sobre análise de falhas", "Sugira os carrosséis das próximas 4 semanas", "O que está pendente esta semana?"];
+const SUGS = ["Create an educational carousel about stainless steel corrosion", "Write a service carousel about failure analysis", "Suggest carousels for the next 4 weeks", "What is pending this week?"];
 RENDER.chat = { root: () => null, fn() { drawChat(); } };
 let chatProfiles = {};
 async function drawChat() {
@@ -1893,27 +1893,27 @@ async function drawChat() {
   log.replaceChildren();
   const ids = [...new Set(S.chat.filter(m => m.autor).map(m => m.autor))];
   if (C.user && ids.length) { try { chatProfiles = await C.user.profiles(ids); } catch {} }
-  if (!S.chat.length && !S.chatRun) log.append(h("div", { class: "empty" }, "Peça qualquer coisa: criar carrossel ou vídeo do zero, ajustar legenda, sugerir pautas, registrar aviso. Esta conversa é só sua; o resto do time não vê."));
+  if (!S.chat.length && !S.chatRun) log.append(h("div", { class: "empty" }, "Ask for anything: create a carousel or video from scratch, edit a caption, suggest topics, log a warning. This chat is yours only; the rest of the team doesn't see it."));
   for (const m of S.chat) log.append(msgEl(m));
   const last = S.chat[S.chat.length - 1];
   if (!S.chatRun && last && last.role === "assistant" && last.erro) {
     const lastUser = [...S.chat].reverse().find(m => m.role === "user");
-    if (lastUser) log.append(h("div", { class: "row", style: "padding-left:38px" }, h("button", { class: "btn btn-sm btn-primary", type: "button", onclick: () => enviarChat(lastUser.texto, true) }, "Tentar de novo")));
+    if (lastUser) log.append(h("div", { class: "row", style: "padding-left:38px" }, h("button", { class: "btn btn-sm btn-primary", type: "button", onclick: () => enviarChat(lastUser.texto, true) }, "Try again")));
   }
   if (S.chatRun) log.append(runEl());
-  const head = $("#chatCard .card-h"); if (head && !head.querySelector(".chat-clear")) head.append(h("button", { class: "btn btn-sm chat-clear", type: "button", onclick: () => { if (S.chatRun) return; limparChat(); } }, "Limpar conversa"));
+  const head = $("#chatCard .card-h"); if (head && !head.querySelector(".chat-clear")) head.append(h("button", { class: "btn btn-sm chat-clear", type: "button", onclick: () => { if (S.chatRun) return; limparChat(); } }, "Clear chat"));
   if (atBottom || S.chatRun) log.scrollTop = log.scrollHeight;
   const sugs = $("#chatSugs"); sugs.replaceChildren();
   if (C.sample) for (const s of SUGS) sugs.append(h("button", { class: "sug", type: "button", onclick: () => { $("#chatInput").value = s; $("#chatInput").focus(); } }, s));
   $("#chatSend").disabled = !C.sample || !!S.chatRun; $("#chatStop").hidden = !S.chatRun;
-  $("#chatNote").textContent = !C.sample ? "A IA não está disponível nesta visualização. Abra a central no claude.ai, conectado à sua conta." : (!C.tools ? "Esta visualização não executa ações da IA; ela só responde." : "");
+  $("#chatNote").textContent = !C.sample ? "AI is switched off in this public demo. In production, Claude answers here and can act on the hub." : (!C.tools ? "This view doesn't run AI actions; it only replies." : "");
 }
 function msgEl(m) {
   const ai = m.role === "assistant"; const p = m.autor && chatProfiles[m.autor];
   const isMe = !ai && m.autor && m.autor === S.uid;
   const av = h("div", { class: "av" }, ai ? "IA" : p && p.avatarUrl ? h("img", { src: p.avatarUrl, alt: "" }) : "•");
   return h("div", { class: "msg" + (ai ? " ai" : "") + (isMe ? " me" : "") }, av,
-    h("div", { class: "bub" }, h("div", { class: "who" }, ai ? "IA" : (p && p.name) || "Você", h("span", null, fmtWhen(m.em))),
+    h("div", { class: "bub" }, h("div", { class: "who" }, ai ? "IA" : (p && p.name) || "You", h("span", null, fmtWhen(m.em))),
       h("div", { class: "txt" }, m.texto), Array.isArray(m.acoes) && m.acoes.length ? h("div", { class: "acts" }, m.acoes.map(a => h("span", { class: "pill" }, "✓ " + a))) : null));
 }
 function runEl() {
@@ -1962,7 +1962,7 @@ $("#chatInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.s
 $("#chatStop").addEventListener("click", () => { S.chatRun && S.chatRun.ctl.abort(); });
 
 /* ---------- Editor ---------- */
-const E = { modo: "carrossel", postId: "", sel: [], slides: [], musica: "", manterAudio: false, titulo: "", legendas: "", fraseFinal: "SOMOS UMA EQUIPE, SOMOS E2M Jr.", durFoto: 3, maxVideo: 8, briefV: "", cenas: [], openSl: new WeakSet(), musicaUsada: "", plano: null, planejando: false, res: null, prog: 0, rendering: false, local: [], brief: "", gerando: false, confirmDel: null, ctl: null };
+const E = { modo: "carrossel", postId: "", sel: [], slides: [], musica: "", manterAudio: false, titulo: "", legendas: "", fraseFinal: "WE ARE A TEAM. WE ARE E2M Jr.", durFoto: 3, maxVideo: 8, briefV: "", cenas: [], openSl: new WeakSet(), musicaUsada: "", plano: null, planejando: false, res: null, prog: 0, rendering: false, local: [], brief: "", gerando: false, confirmDel: null, ctl: null };
 function allMedia() { return [...S.midias.map(m => ({ ...m, url: "/_blob/" + m.assetId })), ...E.local].sort((a, b) => String(b.criadoEm).localeCompare(String(a.criadoEm))); }
 function loadPostIntoEditor(p) {
   E.slides = JSON.parse(JSON.stringify(p.slides || [])); E.musica = p.musica || E.musica; E.legendas = (p.roteiro || []).join("\n");
@@ -1974,8 +1974,8 @@ function drawEditor() {
   const media = allMedia();
   const file = h("input", { type: "file", id: "edFile", accept: "image/*,video/*", multiple: true, hidden: true });
   file.addEventListener("change", () => { uploadFiles([...file.files]); file.value = ""; });
-  const drop = h("div", { class: "drop", role: "button", tabindex: "0", "aria-label": "Enviar fotos e vídeos", onclick: () => file.click(), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } } },
-    h("b", null, "Enviar fotos e vídeos"), h("div", { class: "small", style: "margin-top:4px" }, "Arraste aqui ou clique. Até 20 MB por arquivo ficam salvos na central; maiores ficam só neste navegador."));
+  const drop = h("div", { class: "drop", role: "button", tabindex: "0", "aria-label": "Upload photos and videos", onclick: () => file.click(), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } } },
+    h("b", null, "Upload photos and videos"), h("div", { class: "small", style: "margin-top:4px" }, "Drag here or click. Files up to 20 MB are saved in the hub; larger ones stay in this browser only."));
   drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
   drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); uploadFiles([...e.dataTransfer.files]); });
@@ -1987,17 +1987,17 @@ function drawEditor() {
       idx >= 0 ? h("span", { class: "ord" }, idx + 1) : null, h("span", { class: "ty" }, m.tipo === "video" ? "vídeo" : "foto"), m.local ? h("span", { class: "loc" }, "local") : null);
     grid.append(tile);
   }
-  const left = h("div", { class: "card" }, h("div", { class: "card-h" }, h("div", null, h("h2", null, "Arquivos (opcional)"), h("div", { class: "sub" }, "Para usar fotos e vídeos de vocês. Sem arquivos, a IA cria o post do zero com o pedido ao lado."))), drop, file,
-    media.length ? grid : h("div", { class: "empty", style: "margin-top:12px" }, "Nenhum arquivo ainda."),
-    E.sel.length ? h("div", { class: "row", style: "margin-top:10px" }, h("span", { class: "small muted grow" }, `${E.sel.length} selecionado(s)`), h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.sel = []; drawEditor(); } }, "Limpar"),
-      E.confirmDel ? h("button", { class: "btn btn-no btn-sm", type: "button", onclick: () => apagarSelecionadas() }, "Confirmar: apagar de vez") : h("button", { class: "btn btn-no btn-sm", type: "button", onclick: () => { E.confirmDel = true; drawEditor(); } }, "Apagar")) : null,
-    E.confirmDel ? h("div", { class: "hint", style: "margin-top:6px" }, "Apagar remove os arquivos da central para todo o time e não dá para desfazer.") : null);
-  const postSel = h("select", { class: "sel", id: "edPost" }, h("option", { value: "" }, "Novo post"), S.posts.filter(p => p.status !== "recusado").sort((a, b) => String(b.data).localeCompare(String(a.data))).map(p => h("option", { value: p.id, selected: p.id === E.postId || null }, `${plain(p.titulo).slice(0, 60)} · ${fmtPostDate(p)}`)));
+  const left = h("div", { class: "card" }, h("div", { class: "card-h" }, h("div", null, h("h2", null, "Files (optional)"), h("div", { class: "sub" }, "To use your own photos and videos. Without files, the AI creates the post from scratch based on the request."))), drop, file,
+    media.length ? grid : h("div", { class: "empty", style: "margin-top:12px" }, "No files yet."),
+    E.sel.length ? h("div", { class: "row", style: "margin-top:10px" }, h("span", { class: "small muted grow" }, `${E.sel.length} selected`), h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.sel = []; drawEditor(); } }, "Clear"),
+      E.confirmDel ? h("button", { class: "btn btn-no btn-sm", type: "button", onclick: () => apagarSelecionadas() }, "Confirm: delete for good") : h("button", { class: "btn btn-no btn-sm", type: "button", onclick: () => { E.confirmDel = true; drawEditor(); } }, "Delete")) : null,
+    E.confirmDel ? h("div", { class: "hint", style: "margin-top:6px" }, "Deleting removes the files from the hub for the whole team and can't be undone.") : null);
+  const postSel = h("select", { class: "sel", id: "edPost" }, h("option", { value: "" }, "New post"), S.posts.filter(p => p.status !== "recusado").sort((a, b) => String(b.data).localeCompare(String(a.data))).map(p => h("option", { value: p.id, selected: p.id === E.postId || null }, `${plain(p.titulo).slice(0, 60)} · ${fmtPostDate(p)}`)));
   postSel.addEventListener("change", () => { E.postId = postSel.value; const p = postById(E.postId); if (p) loadPostIntoEditor(p); drawEditor(); });
-  const seg = h("div", { class: "seg", role: "group", "aria-label": "Tipo de saída" },
-    h("button", { type: "button", "aria-pressed": String(E.modo === "carrossel"), onclick: () => { E.modo = "carrossel"; drawEditor(); } }, "Carrossel"),
-    h("button", { type: "button", "aria-pressed": String(E.modo === "video"), onclick: () => { E.modo = "video"; drawEditor(); } }, "Vídeo (Reels)"));
-  const right = h("div", { class: "card stack" }, h("div", { class: "row" }, seg, h("label", { class: "f grow", for: "edPost", style: "min-width:200px" }, "Anexar ao post", postSel)),
+  const seg = h("div", { class: "seg", role: "group", "aria-label": "Output type" },
+    h("button", { type: "button", "aria-pressed": String(E.modo === "carrossel"), onclick: () => { E.modo = "carrossel"; drawEditor(); } }, "Carousel"),
+    h("button", { type: "button", "aria-pressed": String(E.modo === "video"), onclick: () => { E.modo = "video"; drawEditor(); } }, "Video (Reels)"));
+  const right = h("div", { class: "card stack" }, h("div", { class: "row" }, seg, h("label", { class: "f grow", for: "edPost", style: "min-width:200px" }, "Attach to post", postSel)),
     E.modo === "carrossel" ? carouselPanel() : videoPanel());
   el.append(h("div", { class: "ed-grid" }, left, right));
   el.append(historyCard());
@@ -2008,65 +2008,65 @@ function historyCard() {
   const open = lsGet("e2m-hist-open", false);
   const card = h("div", { class: "card coll", "data-open": String(open) },
     h("button", { class: "coll-h", type: "button", "aria-expanded": String(open), onclick: () => { lsSet("e2m-hist-open", !open); RENDER.editor.fn(); } },
-      h("h2", null, "Histórico de edições"), h("span", { class: "badge" + (list.length ? "" : " zero") }, list.length), h("span", { class: "chev", "aria-hidden": "true" }, SVG_CHEV())));
+      h("h2", null, "Edit history"), h("span", { class: "badge" + (list.length ? "" : " zero") }, list.length), h("span", { class: "chev", "aria-hidden": "true" }, SVG_CHEV())));
   if (!open) return card;
-  card.append(h("div", { class: "sub muted", style: "margin-top:8px" }, "Os posts que já têm carrossel ou vídeo pronto, para baixar quando quiser. Tudo que você gera aqui entra sozinho."));
-  if (!list.length) { card.append(h("div", { class: "empty", style: "margin-top:12px" }, "Nada editado ainda. Quando você gerar um carrossel ou um vídeo, ele aparece aqui.")); return card; }
+  card.append(h("div", { class: "sub muted", style: "margin-top:8px" }, "Posts with a finished carousel or video, ready to download. Everything you generate here is added automatically."));
+  if (!list.length) { card.append(h("div", { class: "empty", style: "margin-top:12px" }, "Nothing edited yet. When you generate a carousel or a video, it shows up here.")); return card; }
   const box = h("div", { class: "hist-list" });
   for (const p of list) {
     const temVideo = !!(p.saida && p.saida.assetId); const n = (p.slides || []).length; const vertical = temVideo || p.formato === "reels" || p.formato === "story";
-    const th = h("button", { class: "thumb " + (vertical ? "r916" : "r45"), type: "button", style: "width:56px", "aria-label": "Ampliar " + plain(p.titulo), onclick: () => openLightbox(p, 0) });
+    const th = h("button", { class: "thumb " + (vertical ? "r916" : "r45"), type: "button", style: "width:56px", "aria-label": "Enlarge " + plain(p.titulo), onclick: () => openLightbox(p, 0) });
     if (temVideo) th.append(h("video", { src: "/_blob/" + p.saida.assetId, muted: true, playsinline: true, preload: "metadata" })); else { const im = h("img", { alt: "" }); th.append(im); postCoverThumb(p).then(u => { if (u) im.src = u; }); }
     const st = STATUS[p.status] || STATUS.rascunho;
     box.append(h("div", { class: "hist-row" }, th,
-      h("div", { class: "grow" }, h("b", { style: "font-size:14px" }, plain(p.titulo) || "Sem título"),
-        h("div", { class: "meta", style: "margin-top:4px" }, h("span", { class: "chip" }, FORMATOS[p.formato] || "Post"), h("span", null, temVideo ? `vídeo de ${(p.saida && p.saida.duracao) || "?"} s` : `${n} páginas`), h("span", null, "editado " + fmtWhen(p.atualizadoEm || p.criadoEm)), h("span", { class: "pill " + st.c }, st.t))),
+      h("div", { class: "grow" }, h("b", { style: "font-size:14px" }, plain(p.titulo) || "Untitled"),
+        h("div", { class: "meta", style: "margin-top:4px" }, h("span", { class: "chip" }, FORMATOS[p.formato] || "Post"), h("span", null, temVideo ? `video, ${(p.saida && p.saida.duracao) || "?"} s` : `${n} pages`), h("span", null, "editado " + fmtWhen(p.atualizadoEm || p.criadoEm)), h("span", { class: "pill " + st.c }, st.t))),
       h("div", { class: "row" },
-        n ? h("button", { class: "btn btn-sm btn-primary", type: "button", disabled: !C.downloads || null, onclick: () => baixarSlides(p.slides) }, "Baixar slides") : null,
-        temVideo ? h("button", { class: "btn btn-sm btn-primary", type: "button", disabled: !C.downloads || null, onclick: () => baixarVideoPost(p) }, "Baixar vídeo") : null,
-        h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.postId = p.id; E.modo = vertical ? "video" : "carrossel"; loadPostIntoEditor(p); drawEditor(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, "Abrir no editor"))));
+        n ? h("button", { class: "btn btn-sm btn-primary", type: "button", disabled: !C.downloads || null, onclick: () => baixarSlides(p.slides) }, "Download slides") : null,
+        temVideo ? h("button", { class: "btn btn-sm btn-primary", type: "button", disabled: !C.downloads || null, onclick: () => baixarVideoPost(p) }, "Download video") : null,
+        h("button", { class: "btn btn-sm", type: "button", onclick: () => { E.postId = p.id; E.modo = vertical ? "video" : "carrossel"; loadPostIntoEditor(p); drawEditor(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, "Open in editor"))));
   }
   card.append(box); return card;
 }
 async function uploadFiles(files) {
   for (const f of files) {
     const tipo = f.type.startsWith("video/") ? "video" : f.type.startsWith("image/") ? "image" : null;
-    if (!tipo) { toast("Formato não suportado: " + f.name, true); continue; }
+    if (!tipo) { toast("Unsupported format: " + f.name, true); continue; }
     const okType = ["image/png", "image/jpeg", "image/gif", "image/webp", "video/mp4", "video/webm"].includes(f.type);
     if (C.assets && C.db && okType && f.size <= 20 * 1024 * 1024) {
       try { toast("Enviando " + f.name + "…"); const r = await C.assets.upload(f); const id = newId("midias"); await dbSet("midias/" + id, { assetId: r.id, nome: f.name, tipo, tamanho: r.sizeBytes, criadoEm: nowIso(), autor: S.uid || null }); E.sel.push(id); continue; }
-      catch (e) { if (e && e.code === "quota_or_state") toast("Armazenamento da central cheio. Apague arquivos antigos.", true); }
+      catch (e) { if (e && e.code === "quota_or_state") toast("Hub storage is full. Delete old files.", true); }
     }
     const id = "local-" + Date.now() + Math.random().toString(36).slice(2, 6);
     E.local.push({ id, nome: f.name, tipo, url: URL.createObjectURL(f), local: true, criadoEm: nowIso() }); E.sel.push(id);
-    toast(`${f.name} ficou só neste navegador${f.type === "video/quicktime" ? " (MOV: prefira MP4)" : ""}.`);
+    toast(`${f.name} was kept in this browser only${f.type === "video/quicktime" ? " (MOV: prefira MP4)" : ""}.`);
   }
   drawEditor();
 }
 async function apagarSelecionadas() {
   for (const id of [...E.sel]) {
     const m = S.midias.find(x => x.id === id);
-    if (m) { try { if (C.assets) await C.assets.delete(m.assetId); await dbDel("midias/" + id); } catch { toast("Não foi possível apagar " + (m.nome || "o arquivo"), true); continue; } }
+    if (m) { try { if (C.assets) await C.assets.delete(m.assetId); await dbDel("midias/" + id); } catch { toast("Couldn't delete " + (m.nome || "o arquivo"), true); continue; } }
     else E.local = E.local.filter(x => x.id !== id);
   }
   E.sel = []; E.confirmDel = null; drawEditor(); toast("Arquivos apagados.");
 }
 function carouselPanel() {
   const box = h("div", { class: "stack" });
-  const brief = h("textarea", { class: "ta", id: "edBrief", rows: "3", placeholder: "Ex.: carrossel educativo sobre corrosão em inox, 6 slides, usando as fotos selecionadas" }); brief.value = E.brief; brief.addEventListener("input", () => E.brief = brief.value);
-  box.append(h("div", { class: "stack", style: "gap:8px" }, h("label", { class: "f", for: "edBrief" }, "Pedir à IA", brief),
-    h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: !C.sample || E.gerando || null, onclick: gerarSlidesIA }, E.gerando ? "Gerando…" : "Gerar slides com IA"),
-      h("span", { class: "hint" }, C.sample ? (C.images ? "As fotos selecionadas vão junto para a IA ver." : "") : "A IA não está disponível nesta visualização."))));
+  const brief = h("textarea", { class: "ta", id: "edBrief", rows: "3", placeholder: "E.g. educational carousel about stainless steel corrosion, 6 slides, using the selected photos" }); brief.value = E.brief; brief.addEventListener("input", () => E.brief = brief.value);
+  box.append(h("div", { class: "stack", style: "gap:8px" }, h("label", { class: "f", for: "edBrief" }, "Ask the AI", brief),
+    h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: !C.sample || E.gerando || null, onclick: gerarSlidesIA }, E.gerando ? "Generating…" : "Generate slides with AI"),
+      h("span", { class: "hint" }, C.sample ? (C.images ? "Selected photos are sent to the AI too." : "") : "AI is switched off in this public demo."))));
   const list = h("div");
   E.slides.forEach((s, i) => list.append(slideEditor(s, i)));
   box.append(h("div", null, h("div", { class: "row", style: "justify-content:space-between;margin-bottom:8px" }, h("b", null, `${E.slides.length} ${E.slides.length === 1 ? "slide" : "slides"}`), h("div", { class: "row" },
-      E.slides.length > 1 ? h("button", { class: "btn btn-sm", type: "button", onclick: () => { const todos = E.slides.every(s => E.openSl.has(s)); E.slides.forEach(s => todos ? E.openSl.delete(s) : E.openSl.add(s)); drawEditor(); } }, E.slides.every(s => E.openSl.has(s)) ? "Recolher todos" : "Abrir todos") : null,
+      E.slides.length > 1 ? h("button", { class: "btn btn-sm", type: "button", onclick: () => { const todos = E.slides.every(s => E.openSl.has(s)); E.slides.forEach(s => todos ? E.openSl.delete(s) : E.openSl.add(s)); drawEditor(); } }, E.slides.every(s => E.openSl.has(s)) ? "Collapse all" : "Expand all") : null,
       h("button", { class: "btn btn-sm", type: "button", onclick: () => { const ns = { tipo: E.slides.length ? "conteudo" : "capa", tag: "", titulo: "", texto: "" }; E.slides.push(ns); E.openSl.add(ns); drawEditor(); } }, "+ Slide"))),
-    E.slides.length ? list : h("div", { class: "empty" }, "Peça os slides à IA, escolha um post com slides ou adicione um slide.")));
-  box.append(h("div", null, h("b", { style: "display:block;margin-bottom:8px" }, "Prévia no template E2M"), h("div", { class: "prev-grid", id: "slidePrev" })));
+    E.slides.length ? list : h("div", { class: "empty" }, "Ask the AI for slides, pick a post with slides or add a slide.")));
+  box.append(h("div", null, h("b", { style: "display:block;margin-bottom:8px" }, "Preview in the E2M template"), h("div", { class: "prev-grid", id: "slidePrev" })));
   box.append(h("div", { class: "row" },
-    h("button", { class: "btn btn-primary", type: "button", disabled: !E.slides.length || !C.db || null, onclick: salvarSlides }, E.postId ? "Salvar no post" : "Criar post com estes slides"),
-    h("button", { class: "btn", type: "button", disabled: !E.slides.length || !C.downloads || null, onclick: baixarSlides }, "Baixar PNGs (.zip)")));
+    h("button", { class: "btn btn-primary", type: "button", disabled: !E.slides.length || !C.db || null, onclick: salvarSlides }, E.postId ? "Save to post" : "Create post with these slides"),
+    h("button", { class: "btn", type: "button", disabled: !E.slides.length || !C.downloads || null, onclick: baixarSlides }, "Download PNGs (.zip)")));
   return box;
 }
 function slideEditor(s, i) {
@@ -2074,38 +2074,38 @@ function slideEditor(s, i) {
   const f = (key, label, el) => { el.id = `sl-${i}-${key}`; return h("label", { class: "f", for: el.id }, label, el); };
   const inp = (key, ph) => { const x = h("input", { class: "inp", placeholder: ph || "" }); x.value = s[key] || ""; x.addEventListener("input", () => { s[key] = x.value; upd(); }); return x; };
   const ta = (key, ph) => { const x = h("textarea", { class: "ta", rows: "2", placeholder: ph || "" }); x.value = s[key] || ""; x.addEventListener("input", () => { s[key] = x.value; upd(); }); return x; };
-  const tipo = h("select", { class: "sel" }, ["capa", "conteudo", "lista", "numero", "citacao", "cta"].map(t => h("option", { value: t, selected: s.tipo === t || null }, { capa: "Capa", conteudo: "Conteúdo", lista: "Lista numerada", numero: "Número em destaque", citacao: "Citação", cta: "Fechamento" }[t])));
+  const tipo = h("select", { class: "sel" }, ["capa", "conteudo", "lista", "numero", "citacao", "cta"].map(t => h("option", { value: t, selected: s.tipo === t || null }, { capa: "Cover", conteudo: "Content", lista: "Numbered list", numero: "Highlight number", citacao: "Quote", cta: "Closing" }[t])));
   tipo.addEventListener("change", () => { s.tipo = tipo.value; drawEditor(); });
-  const imgSel = h("select", { class: "sel" }, h("option", { value: "" }, "Sem imagem"), allMedia().map(m => h("option", { value: m.id, selected: s.imagem === m.id || null }, m.nome || m.id)));
+  const imgSel = h("select", { class: "sel" }, h("option", { value: "" }, "No image"), allMedia().map(m => h("option", { value: m.id, selected: s.imagem === m.id || null }, m.nome || m.id)));
   imgSel.addEventListener("change", () => { s.imagem = imgSel.value || undefined; upd(); });
-  const fields = h("div", { class: "fgrid" }, f("tipo", "Tipo", tipo), s.tipo !== "citacao" ? f("tag", "Selo", inp("tag", "ANÁLISE DE FALHAS")) : f("texto2", "Quem disse", (() => { const x = h("input", { class: "inp", placeholder: "Marcelo, na Feira de Empresas da SEMA" }); x.value = s.texto || ""; x.addEventListener("input", () => { s.texto = x.value; upd(); }); return x; })()));
-  if (s.tipo === "cta") { const cb = h("input", { type: "checkbox", class: "chk", checked: s.contato || null }); cb.addEventListener("change", () => { s.contato = cb.checked; drawEditor(); }); fields.append(f("fontes", "Fontes (opcional)", inp("fontes", "ASM Handbook, v. 11…")), h("label", { class: "row", style: "gap:8px;font-size:13px" }, cb, "Mostrar contato (post de serviço)")); }
-  if (["capa", "conteudo", "numero"].includes(s.tipo)) { const vs = h("select", { class: "sel" }, h("option", { value: "" }, "Sem ilustração (use só se mostrar o assunto)"), VISUAIS.filter(v => v !== "nenhum").map(v => h("option", { value: v, selected: s.visual === v || null }, { trinca: "Rede de trincas", espectro: "Espectro (química)", graos: "Microestrutura", curva: "Curva tensão × deformação", chama: "Chama", camadas: "Superfície e corrosão", ondas: "Raios X", fadiga: "Fratura por fadiga" }[v])), s.tipo === "capa" ? h("option", { value: "nenhum", selected: s.visual === "nenhum" || null }, "Sem ilustração") : null);
-    vs.addEventListener("change", () => { s.visual = vs.value || undefined; upd(); }); fields.append(f("vis", "Ilustração", vs)); }
+  const fields = h("div", { class: "fgrid" }, f("tipo", "Type", tipo), s.tipo !== "citacao" ? f("tag", "Label", inp("tag", "FAILURE ANALYSIS")) : f("texto2", "Who said it", (() => { const x = h("input", { class: "inp", placeholder: "A professor, at the career fair" }); x.value = s.texto || ""; x.addEventListener("input", () => { s.texto = x.value; upd(); }); return x; })()));
+  if (s.tipo === "cta") { const cb = h("input", { type: "checkbox", class: "chk", checked: s.contato || null }); cb.addEventListener("change", () => { s.contato = cb.checked; drawEditor(); }); fields.append(f("fontes", "Sources (optional)", inp("fontes", "ASM Handbook, v. 11…")), h("label", { class: "row", style: "gap:8px;font-size:13px" }, cb, "Show contact (service post)")); }
+  if (["capa", "conteudo", "numero"].includes(s.tipo)) { const vs = h("select", { class: "sel" }, h("option", { value: "" }, "No illustration (use only if it shows the subject)"), VISUAIS.filter(v => v !== "nenhum").map(v => h("option", { value: v, selected: s.visual === v || null }, { trinca: "Crack network", espectro: "Spectrum (chemistry)", graos: "Microstructure", curva: "Stress × strain curve", chama: "Flame", camadas: "Surface and corrosion", ondas: "X-rays", fadiga: "Fatigue fracture" }[v])), s.tipo === "capa" ? h("option", { value: "nenhum", selected: s.visual === "nenhum" || null }, "No illustration") : null);
+    vs.addEventListener("change", () => { s.visual = vs.value || undefined; upd(); }); fields.append(f("vis", "Illustration", vs)); }
   const more = h("div", { class: "stack", style: "gap:8px" });
-  if (s.tipo === "numero") more.append(f("numero", "Número (use *…* para vermelho)", inp("numero", "-49,1*%*")));
-  more.append(f("titulo", s.tipo === "citacao" ? "Citação (use *palavra* para vermelho)" : "Título (use *palavra* para vermelho)", inp("titulo", "Por que as peças *falham*?")));
-  if (s.tipo !== "citacao") more.append(f("texto", "Texto (use **trecho** para negrito)", ta("texto")));
+  if (s.tipo === "numero") more.append(f("numero", "Number (use *…* for red)", inp("numero", "-49,1*%*")));
+  more.append(f("titulo", s.tipo === "citacao" ? "Quote (use *word* for red)" : "Title (use *word* for red)", inp("titulo", "Why do parts *fail*?")));
+  if (s.tipo !== "citacao") more.append(f("texto", "Text (use **phrase** for bold)", ta("texto")));
   if (s.tipo === "lista") {
-    const x = h("textarea", { class: "ta", rows: "4", placeholder: "Um item por linha: Título | complemento" }); x.value = (s.itens || []).map(it => it.titulo + (it.sub ? " | " + it.sub : "")).join("\n");
+    const x = h("textarea", { class: "ta", rows: "4", placeholder: "One item per line: Title | detail" }); x.value = (s.itens || []).map(it => it.titulo + (it.sub ? " | " + it.sub : "")).join("\n");
     x.addEventListener("input", () => { s.itens = x.value.split("\n").filter(l => l.trim()).slice(0, 5).map(l => { const [a, b] = l.split("|"); return { titulo: (a || "").trim(), sub: (b || "").trim() }; }); upd(); });
-    more.append(f("itens", "Itens", x));
+    more.append(f("itens", "Items", x));
   }
   if (s.tipo === "conteudo") {
-    const r = h("input", { class: "inp", placeholder: "COMO RECONHECER" }); r.value = (s.caixa && s.caixa.rotulo) || ""; const t = h("input", { class: "inp", placeholder: "Texto do quadro (opcional)" }); t.value = (s.caixa && s.caixa.texto) || "";
+    const r = h("input", { class: "inp", placeholder: "HOW TO SPOT IT" }); r.value = (s.caixa && s.caixa.rotulo) || ""; const t = h("input", { class: "inp", placeholder: "Box text (optional)" }); t.value = (s.caixa && s.caixa.texto) || "";
     const sync = () => { s.caixa = (r.value || t.value) ? { rotulo: r.value, texto: t.value } : undefined; upd(); }; r.addEventListener("input", sync); t.addEventListener("input", sync);
-    more.append(h("div", { class: "fgrid" }, f("crot", "Quadro: rótulo", r), f("ctx", "Quadro: texto", t)));
+    more.append(h("div", { class: "fgrid" }, f("crot", "Box: label", r), f("ctx", "Box: text", t)));
   }
-  if (s.tipo === "conteudo") { const x = h("textarea", { class: "ta", rows: "3", placeholder: "Uma etapa por linha. Ex.:\nCombustível\nFiltro\nBomba\nInjetores" }); x.value = (s.fluxo || []).join("\n"); x.addEventListener("input", () => { const fl = x.value.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 5); s.fluxo = fl.length >= 2 ? fl : undefined; upd(); }); more.append(f("fluxo", "Diagrama de etapas (opcional, 2 a 5)", x)); }
-  if (!["lista", "cta", "citacao"].includes(s.tipo)) more.append(f("img", "Foto de fundo (ocupa o slide com degradê)", imgSel));
-  const open = E.openSl.has(s); const TIPOS = { capa: "Capa", conteudo: "Conteúdo", lista: "Lista", numero: "Número", citacao: "Citação", cta: "Fechamento" };
+  if (s.tipo === "conteudo") { const x = h("textarea", { class: "ta", rows: "3", placeholder: "One step per line. E.g.:\nFuel\nFilter\nPump\nInjectors" }); x.value = (s.fluxo || []).join("\n"); x.addEventListener("input", () => { const fl = x.value.split("\n").map(l => l.trim()).filter(Boolean).slice(0, 5); s.fluxo = fl.length >= 2 ? fl : undefined; upd(); }); more.append(f("fluxo", "Step diagram (optional, 2 to 5)", x)); }
+  if (!["lista", "cta", "citacao"].includes(s.tipo)) more.append(f("img", "Background photo (fills the slide with a gradient)", imgSel));
+  const open = E.openSl.has(s); const TIPOS = { capa: "Cover", conteudo: "Content", lista: "List", numero: "Number", citacao: "Quote", cta: "Closing" };
   const toggleSl = () => { open ? E.openSl.delete(s) : E.openSl.add(s); drawEditor(); };
-  const prev = plain(s.titulo || s.numero || "").slice(0, 60) || "Sem título";
+  const prev = plain(s.titulo || s.numero || "").slice(0, 60) || "Untitled";
   return h("div", { class: "slide-ed" + (open ? " open" : "") }, h("div", { class: "hd" },
-    h("button", { class: "sl-toggle grow", type: "button", "aria-expanded": String(open), onclick: toggleSl }, h("span", { class: "cap-chev" + (open ? " open" : ""), "aria-hidden": "true" }, SVG_CHEV()), h("b", null, `Slide ${i + 1}`), h("span", { class: "chip" }, TIPOS[s.tipo] || "Conteúdo"), h("span", { class: "sl-prev" }, prev)),
-    h("button", { class: "icon-btn", type: "button", "aria-label": "Subir slide", disabled: i === 0 || null, onclick: () => { [E.slides[i - 1], E.slides[i]] = [E.slides[i], E.slides[i - 1]]; drawEditor(); } }, "↑"),
-    h("button", { class: "icon-btn", type: "button", "aria-label": "Descer slide", disabled: i === E.slides.length - 1 || null, onclick: () => { [E.slides[i + 1], E.slides[i]] = [E.slides[i], E.slides[i + 1]]; drawEditor(); } }, "↓"),
-    h("button", { class: "icon-btn", type: "button", "aria-label": "Remover slide", onclick: () => { E.slides.splice(i, 1); drawEditor(); } }, "×")), open ? fields : null, open ? more : null);
+    h("button", { class: "sl-toggle grow", type: "button", "aria-expanded": String(open), onclick: toggleSl }, h("span", { class: "cap-chev" + (open ? " open" : ""), "aria-hidden": "true" }, SVG_CHEV()), h("b", null, `Slide ${i + 1}`), h("span", { class: "chip" }, TIPOS[s.tipo] || "Content"), h("span", { class: "sl-prev" }, prev)),
+    h("button", { class: "icon-btn", type: "button", "aria-label": "Move slide up", disabled: i === 0 || null, onclick: () => { [E.slides[i - 1], E.slides[i]] = [E.slides[i], E.slides[i - 1]]; drawEditor(); } }, "↑"),
+    h("button", { class: "icon-btn", type: "button", "aria-label": "Move slide down", disabled: i === E.slides.length - 1 || null, onclick: () => { [E.slides[i + 1], E.slides[i]] = [E.slides[i], E.slides[i + 1]]; drawEditor(); } }, "↓"),
+    h("button", { class: "icon-btn", type: "button", "aria-label": "Remove slide", onclick: () => { E.slides.splice(i, 1); drawEditor(); } }, "×")), open ? fields : null, open ? more : null);
 }
 let prevT = 0;
 function schedPreview() { clearTimeout(prevT); prevT = setTimeout(updatePreview, 450); }
@@ -2113,7 +2113,7 @@ function updatePreview() {
   const box = $("#slidePrev"); if (!box) return;
   const n = E.slides.length; const imgs = [...box.children];
   while (imgs.length > n) imgs.pop().remove();
-  E.slides.forEach((s, i) => { let im = box.children[i]; if (!im) { im = h("img", { alt: "", title: "Ampliar", style: "cursor:zoom-in" }); im.addEventListener("click", () => openLightbox({ slides: E.slides }, [...box.children].indexOf(im))); box.append(im); } im.alt = `Slide ${i + 1}`; thumbOf("s" + slideKey(s, i, n), () => renderSlide(s, i, n), 300).then(u => { if (u && box.children[i] === im) im.src = u; }); });
+  E.slides.forEach((s, i) => { let im = box.children[i]; if (!im) { im = h("img", { alt: "", title: "Enlarge", style: "cursor:zoom-in" }); im.addEventListener("click", () => openLightbox({ slides: E.slides }, [...box.children].indexOf(im))); box.append(im); } im.alt = `Slide ${i + 1}`; thumbOf("s" + slideKey(s, i, n), () => renderSlide(s, i, n), 300).then(u => { if (u && box.children[i] === im) im.src = u; }); });
 }
 async function imagesForAI() {
   if (!C.images) return undefined;
@@ -2124,7 +2124,7 @@ async function imagesForAI() {
 }
 async function gerarSlidesIA() {
   const brief = (E.brief || "").trim(); const p = postById(E.postId);
-  if (!brief && !p) { toast("Descreva o carrossel ou escolha um post.", true); return; }
+  if (!brief && !p) { toast("Describe the carousel or pick a post.", true); return; }
   E.gerando = true; drawEditor();
   try {
     const sel = E.sel.map(id => { const m = allMedia().find(x => x.id === id); return m ? { id, nome: m.nome, tipo: m.tipo } : null; }).filter(Boolean);
@@ -2136,8 +2136,8 @@ async function gerarSlidesIA() {
     if (!out || !Array.isArray(out.slides)) throw { code: "invalid_json" };
     E.slides = cleanSlides(out.slides); E.gerado = cleanPost(out);
     await salvarSlides();
-    if (out.conferir === true) toast("Confira as referências com Projetos antes de publicar.");
-  } catch (e) { toast(e && e.code === "invalid_json" ? "A IA devolveu um formato inesperado. Tente de novo." : sampleErr(e) || "Não deu para gerar agora.", true); }
+    if (out.conferir === true) toast("Check the references with the Projects team before publishing.");
+  } catch (e) { toast(e && e.code === "invalid_json" ? "The AI returned an unexpected format. Try again." : sampleErr(e) || "Couldn't generate right now.", true); }
   finally { E.gerando = false; drawEditor(); }
 }
 async function salvarSlides() {
@@ -2146,11 +2146,11 @@ async function salvarSlides() {
   if (E.postId && postById(E.postId)) {
     const ch = { slides, atualizadoEm: nowIso(), midias }; const p = postById(E.postId);
     for (const k of ["legenda", "hashtags", "gancho", "cta"]) if (extra[k] && !p[k]) ch[k] = extra[k];
-    if (await guard(() => dbUpd("posts/" + E.postId, ch), "Slides salvos no post.")) E.gerado = null;
+    if (await guard(() => dbUpd("posts/" + E.postId, ch), "Slides saved to the post.")) E.gerado = null;
   } else {
     const id = newId("posts");
-    const doc = { titulo: plain(extra.titulo || (slides[0] && slides[0].titulo) || "Novo carrossel"), data: "", hora: "12:00", formato: "carrossel", pilar: extra.pilar && PILARES[extra.pilar] ? extra.pilar : "", gancho: extra.gancho || "", legenda: extra.legenda || "", hashtags: extra.hashtags || [], cta: extra.cta || "", slides, roteiro: [], musica: "", midias, status: "aguardando", criadoEm: nowIso(), atualizadoEm: nowIso(), autor: S.uid || null, historico: [{ em: nowIso(), por: S.uid || null, acao: "aguardando", texto: "Criado no editor" }] };
-    if (await guard(() => dbSet("posts/" + id, doc), "Post criado e enviado para aprovação.")) { E.postId = id; E.gerado = null; drawEditor(); }
+    const doc = { titulo: plain(extra.titulo || (slides[0] && slides[0].titulo) || "New carousel"), data: "", hora: "12:00", formato: "carrossel", pilar: extra.pilar && PILARES[extra.pilar] ? extra.pilar : "", gancho: extra.gancho || "", legenda: extra.legenda || "", hashtags: extra.hashtags || [], cta: extra.cta || "", slides, roteiro: [], musica: "", midias, status: "aguardando", criadoEm: nowIso(), atualizadoEm: nowIso(), autor: S.uid || null, historico: [{ em: nowIso(), por: S.uid || null, acao: "aguardando", texto: "Created in the editor" }] };
+    if (await guard(() => dbSet("posts/" + id, doc), "Post created and sent for approval.")) { E.postId = id; E.gerado = null; drawEditor(); }
   }
 }
 async function baixarSlides(list) {
@@ -2160,7 +2160,7 @@ async function baixarSlides(list) {
     const blobs = []; for (let i = 0; i < n; i++) { const c = await renderSlide(slides[i], i, n); blobs.push(await new Promise(r => c.toBlob(r, "image/png"))); }
     if (window.JSZip) { const z = new JSZip(); blobs.forEach((b, i) => z.file(`${pad2(i + 1)}.png`, b)); const data = await z.generateAsync({ type: "blob" }); await C.downloads.save({ filename: name + ".zip", data }); }
     else for (let i = 0; i < n; i++) await C.downloads.save({ filename: `${name}-${pad2(i + 1)}.png`, data: blobs[i] });
-  } catch (e) { if (!(e && e.code === "declined")) toast("Não foi possível baixar agora.", true); }
+  } catch (e) { if (!(e && e.code === "declined")) toast("Couldn't download right now.", true); }
 }
 function videoPanel() {
   const box = h("div", { class: "stack" });
@@ -2176,14 +2176,14 @@ function videoPanel() {
       t ? h("button", { class: "play", type: "button", "aria-label": "Ouvir " + t.t, onclick: e => { e.stopPropagation(); previewTrack(t.id); } }, "▶") : null); };
   list.append(row(null)); TRACKS.forEach(t => list.append(row(t)));
   box.append(h("div", null, h("b", { style: "display:block;margin-bottom:4px" }, "Trilha"),
-    h("div", { class: "hint", style: "margin-bottom:8px" }, "Músicas instrumentais de Kevin MacLeod (incompetech.com), licença aberta CC BY 4.0. O crédito entra sozinho na legenda do post. Toque ▶ para ouvir."), list));
+    h("div", { class: "hint", style: "margin-bottom:8px" }, "Instrumental music by Kevin MacLeod (incompetech.com), open license CC BY 4.0. The credit is added to the caption automatically. Music is not included in this public demo."), list));
   const audioOrig = h("input", { type: "checkbox", id: "edAudio", class: "chk", checked: E.manterAudio || null }); audioOrig.addEventListener("change", () => E.manterAudio = audioOrig.checked);
-  box.append(h("label", { class: "row", for: "edAudio", style: "gap:8px;font-size:13px" }, audioOrig, "Manter a fala dos vídeos (a trilha fica mais baixa)"));
+  box.append(h("label", { class: "row", for: "edAudio", style: "gap:8px;font-size:13px" }, audioOrig, "Keep the speech in videos (music plays lower)"));
   const est = estimate();
   box.append(h("div", { class: "stack", style: "gap:8px" },
-    h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: E.rendering || E.planejando || null, onclick: gerarVideo }, E.planejando ? "Planejando…" : E.rendering ? "Renderizando…" : "Gerar vídeo"),
-      E.rendering ? h("button", { class: "btn", type: "button", onclick: () => E.ctl && E.ctl.abort() }, "Cancelar") : null,
-      h("span", { class: "hint grow" }, !E.sel.length && !E.planejando && !E.rendering ? "Sem arquivos selecionados: a IA cria as cenas do vídeo do zero a partir do pedido acima." : E.planejando ? "A IA está montando o roteiro do vídeo." : `Mantenha a aba aberta: a gravação é em tempo real (cerca de ${Math.round(est)} s).`)),
+    h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: E.rendering || E.planejando || null, onclick: gerarVideo }, E.planejando ? "Planejando…" : E.rendering ? "Renderizando…" : "Generate video"),
+      E.rendering ? h("button", { class: "btn", type: "button", onclick: () => E.ctl && E.ctl.abort() }, "Cancel") : null,
+      h("span", { class: "hint grow" }, !E.sel.length && !E.planejando && !E.rendering ? "No files selected: the AI creates the video scenes from scratch based on the request above." : E.planejando ? "The AI is writing the video script." : `Keep this tab open: recording runs in real time (about ${Math.round(est)} s).`)),
     E.rendering ? h("div", { class: "bar", "aria-label": "Progresso" }, h("i", { id: "edBar", style: `width:${Math.round(E.prog * 100)}%` })) : null));
   if (E.plano) {
     const t = trackFor(E.plano.musica);
@@ -2194,9 +2194,9 @@ function videoPanel() {
     const r = E.res;
     box.append(h("div", { class: "vid-out stack", style: "gap:10px" }, h("video", { src: r.url, controls: true, playsinline: true }),
       h("div", { class: "small muted" }, `${Math.round(r.dur)} s · ${(r.size / 1048576).toFixed(1)} MB · ${r.mime === "video/mp4" ? "MP4" : "WebM"}`),
-      r.mime !== "video/mp4" ? h("div", { class: "notice" }, "Este navegador gravou em WebM. O Instagram pede MP4: use o app do Claude no computador ou o Chrome atualizado, ou converta antes de subir.") : null,
-      h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: !C.assets || !C.db || null, onclick: () => salvarVideo() }, E.postId ? "Salvar no post" : "Criar post com este vídeo"),
-        h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: async () => { try { await C.downloads.save({ filename: `e2m-reels-${slug(E.titulo || "video")}.${r.mime === "video/mp4" ? "mp4" : "webm"}`, data: r.blob }); } catch (e) { if (!(e && e.code === "declined")) toast("Não foi possível baixar.", true); } } }, "Baixar vídeo"))));
+      r.mime !== "video/mp4" ? h("div", { class: "notice" }, "This browser recorded WebM. Instagram needs MP4: use an up-to-date Chrome or convert before uploading.") : null,
+      h("div", { class: "row" }, h("button", { class: "btn btn-primary", type: "button", disabled: !C.assets || !C.db || null, onclick: () => salvarVideo() }, E.postId ? "Save to post" : "Create post with this video"),
+        h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: async () => { try { await C.downloads.save({ filename: `e2m-reels-${slug(E.titulo || "video")}.${r.mime === "video/mp4" ? "mp4" : "webm"}`, data: r.blob }); } catch (e) { if (!(e && e.code === "declined")) toast("Couldn't download.", true); } } }, "Download video"))));
   }
   return box;
 }
@@ -2205,7 +2205,7 @@ async function gerarVideo() {
   if (E.rendering || E.planejando) return;
   const semMidia = !E.sel.length; const pRef = postById(E.postId);
   if (semMidia && !(E.briefV || "").trim() && !pRef) { toast("Escreva como deve ser o vídeo (a IA cria do zero) ou selecione fotos e vídeos.", true); return; }
-  if (semMidia && !C.sample) { toast("Para criar o vídeo do zero a IA precisa estar disponível. Abra a central no claude.ai.", true); return; }
+  if (semMidia && !C.sample) { toast("Creating a video from scratch needs the AI, which is off in this public demo.", true); return; }
   E.planejando = true; E.plano = null; E.res = null; RENDER.editor.fn();
   let plano = null;
   if (C.sample) {
@@ -2214,21 +2214,21 @@ async function gerarVideo() {
       const trilhas = JSON.stringify(TRACKS.map(t => ({ id: t.id, clima: t.mood, estilo: t.d })));
       const spec = semMidia
         ? `TAREFA: crie do zero um Reels curto no padrão E2M, sem fotos nem vídeos: ele é feito de cenas desenhadas no template da marca (fundo escuro, selo vermelho, título com uma palavra em *vermelho*, texto curto e ilustração técnica). Responda só com JSON: {"titulo_post": string, "cenas": [4 a 7 objetos {"tag": selo curto em maiúsculas, "titulo": até 9 palavras, "texto": até 22 palavras (opcional), "numero": número em destaque como "-49,1*%*" (opcional, só se for dado real), "visual": opcional, um de ${JSON.stringify(VISUAIS.filter(v => v !== "nenhum"))} e só se o desenho mostrar exatamente o assunto da cena; na dúvida omita}], "musica": um id desta lista ${trilhas}, "frase_final": string curta, "legenda": legenda do post sem hashtags, "hashtags": [3 a 5]}. A primeira cena é o gancho (pergunta ou fato surpreendente); a última fecha com CTA. Cada cena fica 3,5 s na tela. Use só fatos de engenharia de materiais que você tenha certeza; nada de números inventados.`
-        : `TAREFA: planeje um Reels no padrão E2M a partir das mídias e do pedido. Responda só com JSON: {"titulo": string (gancho curto, até 8 palavras, aparece nos 3 primeiros segundos), "legendas": [4 a 8 frases curtas, até 6 palavras cada], "musica": um id desta lista ${trilhas}, "frase_final": string curta (padrão "SOMOS UMA EQUIPE, SOMOS E2M Jr." ou o CTA), "segundos_por_foto": número de 1.5 a 4, "max_por_video": número de 2 a 10, "ordem": [ids das mídias na ordem do vídeo]}. A duração total deve ficar entre 15 e 30 s. Não invente dados.\nMídias: ${JSON.stringify(sel)}`;
+        : `TAREFA: planeje um Reels no padrão E2M a partir das mídias e do pedido. Responda só com JSON: {"titulo": string (gancho curto, até 8 palavras, aparece nos 3 primeiros segundos), "legendas": [4 a 8 frases curtas, até 6 palavras cada], "musica": um id desta lista ${trilhas}, "frase_final": string curta (padrão "WE ARE A TEAM. WE ARE E2M Jr." ou o CTA), "segundos_por_foto": número de 1.5 a 4, "max_por_video": número de 2 a 10, "ordem": [ids das mídias na ordem do vídeo]}. A duração total deve ficar entre 15 e 30 s. Não invente dados.\nMídias: ${JSON.stringify(sel)}`;
       plano = await C.sample.json(rules() + "\n\n" + spec + (pRef ? `\nPost: ${JSON.stringify({ titulo: plain(pRef.titulo), gancho: pRef.gancho, legenda: pRef.legenda })}` : "") + `\nPedido da equipe: ${E.briefV || "(sem pedido; use o post)"}`, { cache: false });
-    } catch (e) { if (semMidia) { E.planejando = false; RENDER.editor.fn(); toast(sampleErr(e) || "A IA não conseguiu criar as cenas. Tente de novo.", true); return; } toast(sampleErr(e) || "A IA não respondeu; o vídeo sai com o padrão, sem legendas.", true); }
+    } catch (e) { if (semMidia) { E.planejando = false; RENDER.editor.fn(); toast(sampleErr(e) || "The AI couldn't create the scenes. Try again.", true); return; } toast(sampleErr(e) || "The AI didn't respond; the video uses the default, with no captions.", true); }
   }
   plano = plano && typeof plano === "object" ? plano : {};
   if (semMidia) {
     E.cenas = cleanCenas(plano.cenas);
-    if (!E.cenas.length) { E.planejando = false; RENDER.editor.fn(); toast("A IA não devolveu as cenas. Tente de novo com um pedido mais direto.", true); return; }
+    if (!E.cenas.length) { E.planejando = false; RENDER.editor.fn(); toast("The AI didn't return scenes. Try again with a more direct request.", true); return; }
     E.gerado = cleanPost({ titulo: plano.titulo_post, legenda: plano.legenda, hashtags: plano.hashtags, gancho: E.cenas[0].titulo });
   }
   E.titulo = String(plano.titulo || "").slice(0, 80);
   const legs = Array.isArray(plano.legendas) ? plano.legendas.map(String).filter(Boolean).slice(0, 10) : [];
   E.legendas = legs.join("\n");
   E.musicaUsada = E.musica || (trackFor(plano.musica) ? trackFor(plano.musica).id : "nowhere-land");
-  E.fraseFinal = String(plano.frase_final || "SOMOS UMA EQUIPE, SOMOS E2M Jr.").slice(0, 90);
+  E.fraseFinal = String(plano.frase_final || "WE ARE A TEAM. WE ARE E2M Jr.").slice(0, 90);
   E.durFoto = Math.max(1.5, Math.min(4, +plano.segundos_por_foto || 2.5));
   E.maxVideo = Math.max(2, Math.min(10, +plano.max_por_video || 5));
   if (Array.isArray(plano.ordem)) { const ord = plano.ordem.map(String).filter(id => E.sel.includes(id)); E.sel = [...new Set([...ord, ...E.sel])]; }
@@ -2245,15 +2245,15 @@ async function startRender(auto) {
     const semMidia = !clips.length;
     const res = await renderVideo({ clips, cenas: semMidia ? E.cenas : [], durCena: 3.5, musica, manterAudio: E.manterAudio, titulo: semMidia ? "" : E.titulo, legendas: semMidia ? [] : E.legendas.split("\n").filter(l => l.trim()), fraseFinal: E.fraseFinal, durFoto: E.durFoto, maxVideo: E.maxVideo },
       p => { E.prog = p; const b = $("#edBar"); if (b) b.style.width = Math.round(p * 100) + "%"; }, E.ctl.signal);
-    E.res = res; toast("Vídeo pronto.");
+    E.res = res; toast("Video ready.");
     if (C.assets && C.db && res.size <= 20 * 1024 * 1024) await salvarVideo(true);
-  } catch (e) { if (!(e && e.code === "cancelled")) toast((e && e.message) || "Não foi possível renderizar.", true); }
+  } catch (e) { if (!(e && e.code === "cancelled")) toast((e && e.message) || "Couldn't render.", true); }
   finally { E.rendering = false; E.ctl = null; RENDER.editor.fn(); }
 }
 async function salvarVideo(silent) {
   const r = E.res; if (!r) return;
-  if (!C.assets || !C.db) { toast("Baixe o vídeo: esta visualização não salva arquivos na central.", true); return; }
-  if (r.size > 20 * 1024 * 1024) { toast("O vídeo passou de 20 MB e não cabe na central. Baixe e suba manualmente.", true); return; }
+  if (!C.assets || !C.db) { toast("Download the video: this view doesn't save files to the hub.", true); return; }
+  if (r.size > 20 * 1024 * 1024) { toast("The video is over 20 MB and doesn't fit in the hub. Download it and upload manually.", true); return; }
   try {
     const up = await C.assets.upload(r.blob, { type: r.mime === "video/mp4" ? "video/mp4" : "video/webm" });
     const saida = { assetId: up.id, tipo: "video", mime: r.mime, duracao: Math.round(r.dur) };
@@ -2264,8 +2264,8 @@ async function salvarVideo(silent) {
     const comCredito = leg => { const base = String(leg || "").replace(/\n*Música: "[^"]+", de Kevin MacLeod[^\n]*/g, "").trim(); return cred ? (base ? base + "\n\n" + cred : cred) : base; };
     if (E.postId && postById(E.postId)) { const p = postById(E.postId); await dbUpd("posts/" + E.postId, { saida, musica: t ? t.id : "", roteiro, cenas, midias, legenda: comCredito(p.legenda || g.legenda), atualizadoEm: nowIso() }); }
     else { const id = newId("posts"); const tit = g.titulo || E.titulo || (cenas[0] ? plain(cenas[0].titulo) : "") || "Novo Reels"; await dbSet("posts/" + id, { titulo: tit, data: "", hora: "12:00", formato: "reels", pilar: "", gancho: g.gancho || E.titulo || tit, legenda: comCredito(g.legenda || ""), hashtags: g.hashtags || [], cta: "", slides: [], roteiro, cenas, musica: t ? t.id : "", midias, saida, status: "aguardando", criadoEm: nowIso(), atualizadoEm: nowIso(), autor: S.uid || null, historico: [{ em: nowIso(), por: S.uid || null, acao: "aguardando", texto: "Vídeo montado no editor" }] }); E.postId = id; }
-    toast(silent ? "Vídeo anexado ao post, com o crédito da música na legenda." : "Vídeo salvo no post, com o crédito da música na legenda.");
-  } catch (e) { toast(e && e.code === "too_large" ? "Vídeo grande demais para a central. Baixe e suba manualmente." : "Não foi possível salvar o vídeo.", true); }
+    toast(silent ? "Video attached to the post, with the music credit in the caption." : "Video saved to the post, with the music credit in the caption.");
+  } catch (e) { toast(e && e.code === "too_large" ? "Video too large for the hub. Download it and upload manually." : "Couldn't save the video.", true); }
   RENDER.editor.fn();
 }
 
@@ -2288,8 +2288,8 @@ async function mdToPdf(md) {
   const RED = [229, 50, 45], INK = [31, 31, 31], MUT = [109, 109, 109];
   const ensure = need => { if (y + need > H - 64) { doc.addPage(); y = M; } };
   if (LOGO.dark) { const lw = 92; doc.addImage(LOGO.dark.toDataURL("image/png"), "PNG", M, y, lw, lw * LOGO.ratio); }
-  doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(...INK); doc.text("ENGENHARIA DE MATERIAIS E MANUFATURA", M, y + 92 * LOGO.ratio + 12);
-  doc.setDrawColor(...RED); doc.setLineWidth(1); doc.setTextColor(...RED); doc.setFontSize(8); const tag = "RELATÓRIO DE MARKETING"; const tw = doc.getTextWidth(tag) + 20; doc.rect(W - M - tw, y, tw, 20); doc.text(tag, W - M - tw + 10, y + 13.5);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor(...INK); doc.text("MATERIALS & MANUFACTURING ENGINEERING", M, y + 92 * LOGO.ratio + 12);
+  doc.setDrawColor(...RED); doc.setLineWidth(1); doc.setTextColor(...RED); doc.setFontSize(8); const tag = "MARKETING REPORT"; const tw = doc.getTextWidth(tag) + 20; doc.rect(W - M - tw, y, tw, 20); doc.text(tag, W - M - tw + 10, y + 13.5);
   y += 92 * LOGO.ratio + 28; doc.setDrawColor(...INK); doc.setLineWidth(2); doc.line(M, y, W - M, y); y += 26;
   const lines = md.split("\n"); let i = 0;
   while (i < lines.length) {
@@ -2316,40 +2316,40 @@ async function mdToPdf(md) {
   const n = doc.getNumberOfPages();
   for (let p = 1; p <= n; p++) {
     doc.setPage(p); doc.setDrawColor(200, 200, 200); doc.setLineWidth(.5); doc.setLineDashPattern([2, 2], 0); doc.line(M, H - 44, W - M, H - 44); doc.setLineDashPattern([], 0);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUT); doc.text("E2M Jr · Engenharia de Materiais e Manufatura · @e2m.jr", M, H - 30); doc.text(`Página ${p} de ${n}`, W - M, H - 30, { align: "right" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUT); doc.text("E2M Jr · Materials & Manufacturing Engineering · @e2m.jr", M, H - 30); doc.text(`Page ${p} of ${n}`, W - M, H - 30, { align: "right" });
     doc.setFillColor(...RED); doc.rect(0, H - 6, W, 6, "F");
   }
   return doc.output("blob");
 }
-RENDER.rel = { root: () => $("#view-relatorio"), fn() { if (!$("#view-relatorio").hidden) { try { drawRel(); } catch (e) { $("#view-relatorio").replaceChildren(h("div", { class: "notice" }, "O relatório não abriu: " + String((e && e.message) || e).slice(0, 160))); } } } };
+RENDER.rel = { root: () => $("#view-relatorio"), fn() { if (!$("#view-relatorio").hidden) { try { drawRel(); } catch (e) { $("#view-relatorio").replaceChildren(h("div", { class: "notice" }, "The report didn't open: " + String((e && e.message) || e).slice(0, 160))); } } } };
 function drawRel() {
   const el = $("#view-relatorio"); el.replaceChildren();
   const sel = h("select", { class: "sel", id: "rlWeek", style: "width:auto" });
-  for (let k = 0; k < 10; k++) { const mon = addDays(mondayOf(new Date()), -7 * k); const v = isoDay(mon); sel.append(h("option", { value: v, selected: v === R.semana || null }, `${fmtDM(mon)} – ${fmtDM(addDays(mon, 6))}${k === 0 ? " (atual)" : ""}`)); }
+  for (let k = 0; k < 10; k++) { const mon = addDays(mondayOf(new Date()), -7 * k); const v = isoDay(mon); sel.append(h("option", { value: v, selected: v === R.semana || null }, `${fmtDM(mon)} – ${fmtDM(addDays(mon, 6))}${k === 0 ? " (current)" : ""}`)); }
   sel.addEventListener("change", () => { R.semana = sel.value; R.md = ""; drawRel(); });
   const ia = h("input", { type: "checkbox", class: "chk", id: "rlIa", checked: (R.ia && !!C.sample) || null, disabled: !C.sample || null }); ia.addEventListener("change", () => R.ia = ia.checked);
-  const fmt = h("select", { class: "sel", id: "rlFmt", style: "width:auto" }, [["pdf", "PDF"], ["html", "HTML (abre no navegador)"], ["md", "Markdown (.md)"]].map(([v, t]) => h("option", { value: v, selected: R.fmt === v || null }, t)));
+  const fmt = h("select", { class: "sel", id: "rlFmt", style: "width:auto" }, [["pdf", "PDF"], ["html", "HTML (opens in the browser)"], ["md", "Markdown (.md)"]].map(([v, t]) => h("option", { value: v, selected: R.fmt === v || null }, t)));
   fmt.addEventListener("change", () => R.fmt = fmt.value);
-  el.append(h("div", { class: "card stack rep-gen" }, h("div", { class: "card-h", style: "margin:0" }, h("div", null, h("h2", null, "Gerar e baixar relatório"), h("div", { class: "sub" }, "Um clique junta posts, decisões, avisos, próximos passos e os números do Metricool da semana, salva na central e baixa o arquivo."))),
-    h("div", { class: "row", style: "align-items:flex-end" }, h("label", { class: "f", for: "rlWeek" }, "Semana", sel), h("label", { class: "f", for: "rlFmt" }, "Formato", fmt),
-      h("label", { class: "row", for: "rlIa", style: "gap:8px;font-size:13px;padding-bottom:8px" }, ia, "Incluir resumo e recomendação da IA")),
+  el.append(h("div", { class: "card stack rep-gen" }, h("div", { class: "card-h", style: "margin:0" }, h("div", null, h("h2", null, "Generate and download report"), h("div", { class: "sub" }, "One click gathers the week's posts, decisions, warnings, next steps and Metricool numbers, saves them in the hub and downloads the file."))),
+    h("div", { class: "row", style: "align-items:flex-end" }, h("label", { class: "f", for: "rlWeek" }, "Week", sel), h("label", { class: "f", for: "rlFmt" }, "Format", fmt),
+      h("label", { class: "row", for: "rlIa", style: "gap:8px;font-size:13px;padding-bottom:8px" }, ia, "Include AI summary and recommendation")),
     h("div", { class: "row" },
-      h("button", { class: "btn btn-primary", type: "button", disabled: R.gerando || !C.downloads || null, onclick: gerarEBaixar }, R.gerando ? "Gerando…" : "Gerar e baixar relatório"),
-      h("button", { class: "btn", type: "button", disabled: R.gerando || null, onclick: gerarRelatorio }, "Só gerar e ver antes"),
-      !C.downloads ? h("span", { class: "hint" }, "Download indisponível nesta visualização. Abra a central no claude.ai.") : null)));
+      h("button", { class: "btn btn-primary", type: "button", disabled: R.gerando || !C.downloads || null, onclick: gerarEBaixar }, R.gerando ? "Generating…" : "Generate and download report"),
+      h("button", { class: "btn", type: "button", disabled: R.gerando || null, onclick: gerarRelatorio }, "Generate and preview first"),
+      !C.downloads ? h("span", { class: "hint" }, "Download is not available in this view.") : null)));
   const md = R.ver || R.md;
   if (md) {
     const prev = h("div", { class: "rep" }); mdToDom(md, prev);
     el.append(h("div", { class: "card stack" }, prev, h("div", { class: "row" },
-      !R.ver ? h("button", { class: "btn btn-primary", type: "button", disabled: !C.db || null, onclick: () => guard(() => dbSet("relatorios/" + R.semana, { semana: R.semana, md: R.md, criadoEm: nowIso(), autor: S.uid || null }), "Relatório salvo na central.") }, "Salvar na central") : h("button", { class: "btn", type: "button", onclick: () => { R.ver = null; drawRel(); } }, "Fechar"),
-      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "pdf") }, "Baixar PDF"),
-      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "md") }, "Baixar .md"),
-      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "html") }, "Baixar .html"),
+      !R.ver ? h("button", { class: "btn btn-primary", type: "button", disabled: !C.db || null, onclick: () => guard(() => dbSet("relatorios/" + R.semana, { semana: R.semana, md: R.md, criadoEm: nowIso(), autor: S.uid || null }), "Report saved in the hub.") }, "Save in the hub") : h("button", { class: "btn", type: "button", onclick: () => { R.ver = null; drawRel(); } }, "Close"),
+      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "pdf") }, "Download PDF"),
+      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "md") }, "Download .md"),
+      h("button", { class: "btn", type: "button", disabled: !C.downloads || null, onclick: () => baixarRel(md, "html") }, "Download .html"),
       h("button", { class: "btn", type: "button", onclick: () => copyText(md) }, "Copiar texto"))));
   }
   const saved = S.relatorios.slice().sort((a, b) => String(b.semana).localeCompare(String(a.semana)));
-  el.append(h("div", { class: "card" }, h("div", { class: "card-h" }, h("h2", null, "Relatórios salvos")),
-    saved.length ? h("div", { class: "rep-list" }, saved.map(r => h("button", { type: "button", onclick: () => { R.ver = r.md; drawRel(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, h("span", null, "Semana de " + fmtDM(parseDay(r.semana))), h("span", { class: "muted" }, fmtWhen(r.criadoEm))))) : h("div", { class: "empty" }, "Nenhum relatório salvo ainda.")));
+  el.append(h("div", { class: "card" }, h("div", { class: "card-h" }, h("h2", null, "Saved reports")),
+    saved.length ? h("div", { class: "rep-list" }, saved.map(r => h("button", { type: "button", onclick: () => { R.ver = r.md; drawRel(); window.scrollTo({ top: 0, behavior: "smooth" }); } }, h("span", null, "Week of " + fmtDM(parseDay(r.semana))), h("span", { class: "muted" }, fmtWhen(r.criadoEm))))) : h("div", { class: "empty" }, "No saved reports yet.")));
 }
 async function gerarRelatorio() {
   R.gerando = true; R.ver = null; drawRel();
@@ -2359,7 +2359,7 @@ async function gerarRelatorio() {
   const inWeek = iso => { if (!iso) return false; const d = isoDay(new Date(iso)); return d >= from && d <= to; };
   const decResp = S.decisoes.filter(d => d.status !== "pendente" && inWeek(d.respondidoEm)); const decPend = S.decisoes.filter(d => d.status === "pendente");
   const m = metr(); const cur = R.semana === isoDay(mondayOf(new Date()));
-  let md = `# Relatório de Marketing · Semana ${fmtDM(mon)} – ${fmtDM(sun)}\n\n`;
+  let md = `# Marketing Report · Week ${fmtDM(mon)} – ${fmtDM(sun)}\n\n`;
   let resumo = "";
   if (R.ia && C.sample) {
     try {
@@ -2369,18 +2369,18 @@ async function gerarRelatorio() {
     } catch (e) { const msg = sampleErr(e); if (msg) toast(msg, true); }
   }
   if (resumo) md += `## Resumo\n\n${resumo}\n\n`;
-  md += `## Números\n\n| Indicador | Valor |\n|---|---|\n`;
-  md += `| Posts planejados na semana | ${posts.length} |\n| Publicados | ${cnt("publicado")} |\n| Aprovados ou agendados | ${cnt("aprovado") + cnt("agendado")} |\n| Em ajuste ou aguardando | ${cnt("ajuste") + cnt("aguardando")} |\n| Recusados | ${cnt("recusado")} |\n`;
-  md += `| Seguidores | ${cur && m ? fmtNum(m.seguidores) : "n/d"} |\n| Alcance (7 dias) | ${cur && m ? fmtNum(m.alcance7) : "n/d"} |\n| Decisões pendentes | ${decPend.length} |\n\n`;
-  if (!m) md += `Métricas do Instagram em n/d: o @e2m.jr ainda não está no Metricool.\n\n`;
-  md += `## Posts da semana\n\n`;
+  md += `## Numbers\n\n| Metric | Value |\n|---|---|\n`;
+  md += `| Posts planned this week | ${posts.length} |\n| Published | ${cnt("publicado")} |\n| Approved or scheduled | ${cnt("aprovado") + cnt("agendado")} |\n| Being revised or awaiting | ${cnt("ajuste") + cnt("aguardando")} |\n| Rejected | ${cnt("recusado")} |\n`;
+  md += `| Followers | ${cur && m ? fmtNum(m.seguidores) : "n/d"} |\n| Reach (7 days) | ${cur && m ? fmtNum(m.alcance7) : "n/d"} |\n| Pending decisions | ${decPend.length} |\n\n`;
+  if (!m) md += `Instagram metrics are n/a: the account is not in Metricool yet.\n\n`;
+  md += `## Posts of the week\n\n`;
   md += posts.length ? `| Data | Formato | Post | Status |\n|---|---|---|---|\n` + posts.map(p => `| ${fmtPostDate(p)} | ${FORMATOS[p.formato] || p.formato} | ${plain(p.titulo).replace(/\|/g, "/")} | ${(STATUS[p.status] || {}).t || p.status} |`).join("\n") + "\n\n" : "Nenhum post registrado nesta semana.\n\n";
-  md += `## Decisões\n\n`;
-  md += decResp.length ? decResp.map(d => `- **${d.titulo}**: ${d.status === "aprovado" ? "aprovado" : d.status === "ajuste" ? "pedido de ajuste" : "recusado"}${d.escolha ? " (" + d.escolha + ")" : ""}${d.comentario ? ". " + d.comentario : ""}`).join("\n") + "\n" : "- Nenhuma decisão respondida na semana.\n";
-  if (decPend.length) md += decPend.map(d => `- Pendente: ${d.titulo}`).join("\n") + "\n";
-  md += `\n## Problemas e avisos\n\n` + (S.avisos.length ? S.avisos.map(a => `- ${a.tipo === "problema" ? "**Problema:** " : ""}${a.texto}`).join("\n") : "- Nenhum aviso em aberto.") + "\n";
-  md += `\n## Próximos passos\n\n` + (S.passos.length ? S.passos.map(p => `- [${p.feito ? "x" : " "}] ${p.texto}${p.responsavel ? " (" + p.responsavel + ")" : ""}`).join("\n") : "- Nenhum passo registrado.") + "\n";
-  const now = new Date(); md += `\n_Gerado na Central de Marketing E2M em ${fmtDM(now)}/${now.getFullYear()} às ${pad2(now.getHours())}:${pad2(now.getMinutes())}._\n`;
+  md += `## Decisions\n\n`;
+  md += decResp.length ? decResp.map(d => `- **${d.titulo}**: ${d.status === "aprovado" ? "approved" : d.status === "ajuste" ? "change requested" : "rejected"}${d.escolha ? " (" + d.escolha + ")" : ""}${d.comentario ? ". " + d.comentario : ""}`).join("\n") + "\n" : "- No decisions answered this week.\n";
+  if (decPend.length) md += decPend.map(d => `- Pending: ${d.titulo}`).join("\n") + "\n";
+  md += `\n## Issues and warnings\n\n` + (S.avisos.length ? S.avisos.map(a => `- ${a.tipo === "problema" ? "**Problema:** " : ""}${a.texto}`).join("\n") : "- Nenhum aviso em aberto.") + "\n";
+  md += `\n## Next steps\n\n` + (S.passos.length ? S.passos.map(p => `- [${p.feito ? "x" : " "}] ${p.texto}${p.responsavel ? " (" + p.responsavel + ")" : ""}`).join("\n") : "- Nenhum passo registrado.") + "\n";
+  const now = new Date(); md += `\n_Generated by the E2M Marketing Hub on ${fmtDM(now)}/${now.getFullYear()} at ${pad2(now.getHours())}:${pad2(now.getMinutes())}._\n`;
   R.md = md; R.gerando = false; drawRel();
 }
 function inlineMd(text, parent) { String(text).split(/(\*\*[^*]+\*\*|_[^_]+_)/g).forEach(part => { if (/^\*\*[^*]+\*\*$/.test(part)) parent.append(h("strong", null, part.slice(2, -2))); else if (/^_[^_]+_$/.test(part)) parent.append(h("em", null, part.slice(1, -1))); else if (part) parent.append(part); }); }
@@ -2398,14 +2398,14 @@ function mdToDom(md, root) {
 }
 function mdToHtmlString(md) { const d = h("div"); mdToDom(md, d); return d.innerHTML; }
 async function baixarRel(md, ext) {
-  const name = `relatorio-marketing-e2m-${R.ver ? "salvo" : R.semana}`;
+  const name = `marketing-report-e2m-${R.ver ? "saved" : R.semana}`;
   let data = md;
-  if (ext === "html") data = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório de Marketing E2M</title><style>body{font-family:Inter,Arial,sans-serif;color:#1f1f1f;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.5}h1{font-size:26px;border-bottom:3px solid #121212;padding-bottom:12px}h1::before{content:"";display:block;width:64px;height:8px;background:#e5322d;margin-bottom:12px}h2{font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin-top:28px}h2::before{content:"";display:inline-block;width:18px;height:8px;background:#e5322d;margin-right:8px;vertical-align:middle}table{border-collapse:collapse;width:100%;font-size:14px}th{background:#121212;color:#fff;text-align:left;padding:8px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}td{border-bottom:1px solid #e7e7e7;padding:8px 10px}em{color:#6d6d6d}</style></head><body>${mdToHtmlString(md)}</body></html>`;
+  if (ext === "html") data = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E2M Marketing Report</title><style>body{font-family:Inter,Arial,sans-serif;color:#1f1f1f;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.5}h1{font-size:26px;border-bottom:3px solid #121212;padding-bottom:12px}h1::before{content:"";display:block;width:64px;height:8px;background:#e5322d;margin-bottom:12px}h2{font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin-top:28px}h2::before{content:"";display:inline-block;width:18px;height:8px;background:#e5322d;margin-right:8px;vertical-align:middle}table{border-collapse:collapse;width:100%;font-size:14px}th{background:#121212;color:#fff;text-align:left;padding:8px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}td{border-bottom:1px solid #e7e7e7;padding:8px 10px}em{color:#6d6d6d}</style></head><body>${mdToHtmlString(md)}</body></html>`;
   if (ext === "pdf") {
-    if (!window.jspdf || !window.jspdf.jsPDF) { toast("O gerador de PDF não carregou. Escolha HTML e tente de novo.", true); return; }
-    try { data = await mdToPdf(md); } catch { toast("Não foi possível montar o PDF. Tente em HTML.", true); return; }
+    if (!window.jspdf || !window.jspdf.jsPDF) { toast("The PDF generator didn't load. Pick HTML and try again.", true); return; }
+    try { data = await mdToPdf(md); } catch { toast("Couldn't build the PDF. Try HTML.", true); return; }
   }
-  try { await C.downloads.save({ filename: `${name}.${ext}`, data }); toast("Relatório pronto para baixar."); } catch (e) { if (!(e && e.code === "declined")) toast("Não foi possível baixar.", true); }
+  try { await C.downloads.save({ filename: `${name}.${ext}`, data }); toast("Report ready to download."); } catch (e) { if (!(e && e.code === "declined")) toast("Couldn't download.", true); }
 }
 
 /* ---------- abas ---------- */
@@ -2413,19 +2413,19 @@ function route() {
   const v = (location.hash || "#central").slice(1); const view = ["central", "editor", "relatorio"].includes(v) ? v : "central";
   for (const k of ["central", "editor", "relatorio"]) { $("#view-" + k).hidden = k !== view; $("#tab-" + k).setAttribute("aria-selected", String(k === view)); }
   try { if (view === "editor") drawEditor(); if (view === "relatorio") drawRel(); }
-  catch (e) { const el = $("#view-" + view); el.replaceChildren(h("div", { class: "notice" }, "Esta aba não abriu por um erro na página. Recarregue; se continuar, avise o Marketing com este texto: " + String((e && e.message) || e).slice(0, 160))); }
+  catch (e) { const el = $("#view-" + view); el.replaceChildren(h("div", { class: "notice" }, "This tab didn't open because of a page error. Reload; if it continues, report this text: " + String((e && e.message) || e).slice(0, 160))); }
 }
 window.addEventListener("hashchange", route);
 
 /* ---------- conexão ---------- */
 function setLive() {
   const el = $("#liveState"); const t = el.querySelector("span");
-  if (!C.db) { el.className = "live off"; t.textContent = "Dados compartilhados indisponíveis aqui"; return; }
+  if (!C.db) { el.className = "live off"; t.textContent = "Shared data unavailable here"; return; }
   const ok = ["posts", "decisoes", "avisos", "passos"].every(k => S.loaded.has(k));
-  el.className = "live" + (ok ? " on" : ""); t.textContent = ok ? "Ao vivo · o time vê as mesmas mudanças" : "Carregando dados…";
+  el.className = "live" + (ok ? " on" : ""); t.textContent = ok ? "Live · the team sees the same changes" : "Loading data…";
 }
 function subscribe() {
-  const db = C.db; const timer = setTimeout(() => { if (!S.loaded.has("posts")) { const el = $("#liveState"); el.className = "live off"; el.querySelector("span").textContent = "Os dados ainda não carregaram. Verifique a conexão."; } }, 10000);
+  const db = C.db; const timer = setTimeout(() => { if (!S.loaded.has("posts")) { const el = $("#liveState"); el.className = "live off"; el.querySelector("span").textContent = "Data hasn't loaded yet. Check the connection."; } }, 10000);
   const col = (name, key) => db.collection(name).onSnapshot(snap => { S[key] = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (!snap.metadata.fromCache) S.loaded.add(name); if (name === "posts") clearTimeout(timer); setLive(); renderAll(); }, () => { S.loaded.add(name); setLive(); });
   col("posts", "posts"); col("decisoes", "decisoes"); col("avisos", "avisos"); col("passos", "passos"); col("midias", "midias"); col("relatorios", "relatorios");
   db.doc("mkt/estado").onSnapshot(s => { S.estado = s.exists ? s.data() : null; THUMBS.clear(); renderAll(); }, () => {});
@@ -2435,7 +2435,7 @@ function subscribe() {
 async function sideUser() {
   const el = $("#sideUser"); el.replaceChildren(); if (!C.user) return;
   const me = await C.user.me();
-  el.append(h("div", { class: "row" }, h("img", { src: me.avatarUrl, alt: "" }), h("div", { style: "min-width:0" }, h("div", { class: "nm" }, me.name || "Você"))), h("div", { class: "role" }, "Operacional · Marketing"));
+  el.append(h("div", { class: "row" }, h("img", { src: me.avatarUrl, alt: "" }), h("div", { style: "min-width:0" }, h("div", { class: "nm" }, me.name || "You"))), h("div", { class: "role" }, "Operations · Marketing"));
 }
 
 async function boot() {

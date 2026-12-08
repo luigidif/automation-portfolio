@@ -1,4 +1,4 @@
-<title>Financeiro E2M Jr.</title>
+<title>E2M Jr. Finance</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -332,16 +332,16 @@ button.tile:hover .ti{border-color:var(--red);color:var(--red-600)}
   <aside class="side" aria-label="Menu">
     <div class="side-logo"><img id="sideLogo" alt="E2M"></div>
     <nav class="side-nav">
-      <a class="mod" href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Módulos</a>
-      <a href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Início</a>
-      <a href="https://gestao.e2mjr.com/tarefas" target="_blank" rel="noopener">Tarefas</a>
+      <a class="mod" href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Modules</a>
+      <a href="https://gestao.e2mjr.com/" target="_blank" rel="noopener">Home</a>
+      <a href="https://gestao.e2mjr.com/tarefas" target="_blank" rel="noopener">Tasks</a>
       <a href="https://gestao.e2mjr.com/weekly" target="_blank" rel="noopener">Weekly</a>
-      <a href="https://gestao.e2mjr.com/agendas" target="_blank" rel="noopener">Agenda</a>
+      <a href="https://gestao.e2mjr.com/agendas" target="_blank" rel="noopener">Calendar</a>
       <a href="https://gestao.e2mjr.com/okrs" target="_blank" rel="noopener">OKRs</a>
       <a href="https://gestao.e2mjr.com/workspace" target="_blank" rel="noopener">Work Space</a>
       <span class="sep" aria-hidden="true"></span>
       <a href="../marketing/" target="_blank" rel="noopener">Marketing</a>
-      <a class="active" href="#visao" aria-current="page">Financeiro</a>
+      <a class="active" href="#visao" aria-current="page">Finance</a>
     </nav>
     <div class="side-user" id="sideUser"></div>
   </aside>
@@ -350,25 +350,25 @@ button.tile:hover .ti{border-color:var(--red);color:var(--red-600)}
    <div class="wrap">
     <header class="head">
       <div>
-        <h1>Financeiro</h1>
-        <p>Caixa, faturamento, projetos, recebimentos e pipeline da E2M Jr., num lugar só.</p>
+        <h1>Finance</h1>
+        <p>Cash, revenue, projects, receivables and pipeline for E2M Jr., in one place.</p>
       </div>
-      <span class="role" id="role"><span class="dot"></span><span id="role-t">Carregando…</span></span>
+      <span class="role" id="role"><span class="dot"></span><span id="role-t">Loading…</span></span>
     </header>
-    <nav class="tabs" id="tabs" aria-label="Áreas do financeiro">
-      <a class="tab" href="#visao" data-v="visao">Visão geral</a>
-      <a class="tab" href="#projetos" data-v="projetos">Projetos</a>
-      <a class="tab" href="#lancamentos" data-v="lancamentos">Custos e lançamentos</a>
+    <nav class="tabs" id="tabs" aria-label="Finance areas">
+      <a class="tab" href="#visao" data-v="visao">Overview</a>
+      <a class="tab" href="#projetos" data-v="projetos">Projects</a>
+      <a class="tab" href="#lancamentos" data-v="lancamentos">Costs and entries</a>
       <a class="tab" href="#pipeline" data-v="pipeline">Pipeline</a>
-      <a class="tab" href="#contas" data-v="contas">Caixa</a>
-      <a class="tab" href="#historico" data-v="historico">Histórico</a>
-      <a class="tab add" href="#novo" data-v="novo">+ Adicionar contrato</a>
+      <a class="tab" href="#contas" data-v="contas">Cash</a>
+      <a class="tab" href="#historico" data-v="historico">History</a>
+      <a class="tab add" href="#novo" data-v="novo">+ Add contract</a>
     </nav>
     <div id="banner"></div>
     <div id="view">
       <div class="card pad">
-        <p class="sec-t">Carregando os dados do financeiro</p>
-        <p class="note">Aqui aparecem o caixa, o faturamento, os projetos em andamento, os recebimentos previstos, o lucro, os custos e o pipeline da E2M Jr.</p>
+        <p class="sec-t">Loading finance data</p>
+        <p class="note">Cash, revenue, ongoing projects, expected receipts, profit, costs and pipeline for E2M Jr. appear here.</p>
       </div>
     </div>
    </div>
@@ -378,41 +378,41 @@ button.tile:hover .ti{border-color:var(--red);color:var(--red-600)}
 
 <script>
 window.DEMO_CFG = {
-  key: "csg-demo-finance-v1",
+  key: "csg-demo-finance-en-v1",
   back: "../#finance",
-  note: "This is the real Finance dashboard UI (in Portuguese). Every client and amount here is fictional. Reading a contract PDF with AI is switched off; everything else works, including adding entries.",
+  note: "This is the real Finance dashboard I built, translated for this demo. Reading a contract PDF with AI is switched off; everything else works, including adding projects, entries and proposals.",
   seed: function () {
     var d = new Date(), iso = function (x) { return x.toISOString().slice(0, 10); };
     var add = function (n) { var x = new Date(d); x.setDate(x.getDate() + n); return iso(x); };
     return {
       "config/geral": { taxa: 10 },
-      "contas/fipai": { nome: "Fundação — conta do projeto", detalhe: "Conta administrada pela fundação da universidade", ordem: 1, saldo: 6420, dataRef: add(-3), aprox: false, obs: "Saldo do último extrato (exemplo)." },
-      "contas/presidente": { nome: "Conta auxiliar", detalhe: "Projetos pequenos fora da fundação", ordem: 2, saldo: 800, dataRef: add(-3), aprox: true, obs: "Exemplo." },
+      "contas/fipai": { nome: "Foundation project account", detalhe: "Account managed by the university foundation (FIPAI)", ordem: 1, saldo: 6420, dataRef: add(-3), aprox: false, obs: "Balance from the latest statement (example)." },
+      "contas/presidente": { nome: "Auxiliary account", detalhe: "Small projects outside the foundation", ordem: 2, saldo: 800, dataRef: add(-3), aprox: true, obs: "Example." },
       "projetos/alfa": {
-        cliente: "Metalúrgica Alfa (fictícia)", nome: "Análise de falha em eixo de transmissão", status: "andamento", valorTotal: 6000, inicio: add(-20), fimPrevisto: add(40), assinadoEm: add(-25), obs: "Exemplo de projeto com 3 parcelas.", contrato: null, proposta: null, composicaoImg: null,
-        composicao: { liquido: 1900, margem: 0.32, linhas: [{ rotulo: "Ensaios", valor: 2800 }, { rotulo: "Custos (total)", valor: 2800, destaque: true }, { rotulo: "Taxas (10%)", valor: 600 }, { rotulo: "Preço final", valor: 6000, destaque: true }] },
+        cliente: "Alfa Metalworks (fictional)", nome: "Failure analysis of a drive shaft", status: "andamento", valorTotal: 6000, inicio: add(-20), fimPrevisto: add(40), assinadoEm: add(-25), obs: "Example project with 3 installments.", contrato: null, proposta: null, composicaoImg: null,
+        composicao: { liquido: 1900, margem: 0.32, linhas: [{ rotulo: "Lab tests", valor: 2800 }, { rotulo: "Costs (total)", valor: 2800, destaque: true }, { rotulo: "Fees (10%)", valor: 600 }, { rotulo: "Final price", valor: 6000, destaque: true }] },
         parcelas: [
-          { id: "p1", descricao: "1ª parcela (40%)", valor: 2400, vencimento: add(-18), recebidoEm: add(-15), taxa: 240, conta: "fipai", estimada: false, doc: null, condicao: "Na assinatura" },
-          { id: "p2", descricao: "2ª parcela (30%)", valor: 1800, vencimento: add(10), recebidoEm: null, taxa: null, conta: "fipai", estimada: true, doc: null, condicao: "Meio do projeto" },
-          { id: "p3", descricao: "3ª parcela (30%)", valor: 1800, vencimento: add(40), recebidoEm: null, taxa: null, conta: "fipai", estimada: true, doc: null, condicao: "Entrega do relatório" }
+          { id: "p1", descricao: "1st installment (40%)", valor: 2400, vencimento: add(-18), recebidoEm: add(-15), taxa: 240, conta: "fipai", estimada: false, doc: null, condicao: "On signing" },
+          { id: "p2", descricao: "2nd installment (30%)", valor: 1800, vencimento: add(10), recebidoEm: null, taxa: null, conta: "fipai", estimada: true, doc: null, condicao: "Project midpoint" },
+          { id: "p3", descricao: "3rd installment (30%)", valor: 1800, vencimento: add(40), recebidoEm: null, taxa: null, conta: "fipai", estimada: true, doc: null, condicao: "Final report delivered" }
         ]
       },
       "projetos/beta": {
-        cliente: "Polímeros Beta (fictícia)", nome: "Caracterização térmica de resinas (DSC/TGA)", status: "andamento", valorTotal: 3200, inicio: add(-8), fimPrevisto: add(25), assinadoEm: add(-10), obs: "", contrato: null, proposta: null, composicaoImg: null, composicao: null,
+        cliente: "Beta Polymers (fictional)", nome: "Thermal characterization of resins (DSC/TGA)", status: "andamento", valorTotal: 3200, inicio: add(-8), fimPrevisto: add(25), assinadoEm: add(-10), obs: "", contrato: null, proposta: null, composicaoImg: null, composicao: null,
         parcelas: [
-          { id: "p1", descricao: "Parcela única", valor: 3200, vencimento: add(5), recebidoEm: null, taxa: null, conta: "fipai", estimada: false, doc: null, condicao: "5 dias úteis após a assinatura" }
+          { id: "p1", descricao: "Single installment", valor: 3200, vencimento: add(5), recebidoEm: null, taxa: null, conta: "fipai", estimada: false, doc: null, condicao: "5 business days after signing" }
         ]
       },
       "projetos/gama": {
-        cliente: "Instituto Gama (fictício)", nome: "Ensaio de dureza Rockwell em lote de peças", status: "concluido", valorTotal: 900, inicio: add(-70), fimPrevisto: add(-50), assinadoEm: add(-72), obs: "Recebido fora da fundação, sem taxa.", contrato: null, proposta: null, composicaoImg: null, composicao: null,
-        parcelas: [{ id: "p1", descricao: "Pagamento integral", valor: 900, vencimento: null, recebidoEm: add(-60), taxa: 0, conta: "presidente", estimada: false, doc: null, condicao: "Antes do início" }]
+        cliente: "Gama Institute (fictional)", nome: "Rockwell hardness test on a batch of parts", status: "concluido", valorTotal: 900, inicio: add(-70), fimPrevisto: add(-50), assinadoEm: add(-72), obs: "Received outside the foundation, no fee.", contrato: null, proposta: null, composicaoImg: null, composicao: null,
+        parcelas: [{ id: "p1", descricao: "Full payment", valor: 900, vencimento: null, recebidoEm: add(-60), taxa: 0, conta: "presidente", estimada: false, doc: null, condicao: "Before start" }]
       },
-      "lancamentos/alfa-ensaios": { tipo: "saida", data: add(12), descricao: "Ensaios de laboratório (terceirizado)", valor: 2800, categoria: "Custo de projeto", conta: "fipai", projetoId: "alfa", doc: null, previsto: true },
-      "lancamentos/material": { tipo: "saida", data: add(-12), descricao: "Material de consumo do laboratório", valor: 350, categoria: "Custo de projeto", conta: "fipai", projetoId: "alfa", doc: "NF 1234 (exemplo)" },
-      "lancamentos/evento": { tipo: "saida", data: add(-30), descricao: "Inscrição em feira de empresas", valor: 200, categoria: "Eventos", conta: "presidente", projetoId: null, doc: null },
-      "pipeline/delta": { cliente: "Fundição Delta (fictícia)", oportunidade: "Análise metalográfica de peças fundidas", etapa: "enviada", valorEstimado: 4500, previsao: "Início no próximo mês", proximoPasso: "Aguardando o retorno do cliente sobre a proposta.", responsavel: "Comercial", atualizadoEm: add(-2), enviadaEm: add(-6) },
-      "pipeline/epsilon": { cliente: "Usinagem Épsilon (fictícia)", oportunidade: "Ensaio de tração em barras (ASTM E8)", etapa: "enviada", valorEstimado: 2200, previsao: "Execução em 3 semanas", proximoPasso: "Ligar para o comprador na sexta.", responsavel: "Comercial", atualizadoEm: add(-1), enviadaEm: add(-4) },
-      "log/l1": { em: d.toISOString(), quem: null, acao: "Carga inicial da demonstração com dados fictícios" }
+      "lancamentos/alfa-ensaios": { tipo: "saida", data: add(12), descricao: "Outsourced lab tests", valor: 2800, categoria: "Project cost", conta: "fipai", projetoId: "alfa", doc: null, previsto: true },
+      "lancamentos/material": { tipo: "saida", data: add(-12), descricao: "Lab consumables", valor: 350, categoria: "Project cost", conta: "fipai", projetoId: "alfa", doc: "Invoice 1234 (example)" },
+      "lancamentos/evento": { tipo: "saida", data: add(-30), descricao: "Industry fair registration", valor: 200, categoria: "Events and training", conta: "presidente", projetoId: null, doc: null },
+      "pipeline/delta": { cliente: "Delta Foundry (fictional)", oportunidade: "Metallographic analysis of cast parts", etapa: "enviada", valorEstimado: 4500, previsao: "Start next month", proximoPasso: "Waiting for the client's reply on the proposal.", responsavel: "Sales", atualizadoEm: add(-2), enviadaEm: add(-6) },
+      "pipeline/epsilon": { cliente: "Epsilon Machining (fictional)", oportunidade: "Tensile test on bars (ASTM E8)", etapa: "enviada", valorEstimado: 2200, previsao: "Delivery in 3 weeks", proximoPasso: "Call the buyer on Friday.", responsavel: "Sales", atualizadoEm: add(-1), enviadaEm: add(-4) },
+      "log/l1": { em: d.toISOString(), quem: null, acao: "Demo loaded with fictional data" }
     };
   }
 };
@@ -481,15 +481,15 @@ window.DEMO_CFG = {
   function banner() {
     var b = document.createElement("div");
     b.setAttribute("role", "note");
-    b.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;max-width:340px;background:#14182b;color:#fff;font:13px/1.45 Arial,sans-serif;padding:12px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-    b.innerHTML = '<strong style="display:block;margin-bottom:4px">Public demo · sample data</strong>' + (CFG.note || "") +
-      ' Changes stay in this browser only.<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">' +
-      '<a href="' + (CFG.back || "../") + '" style="color:#fff;background:#2747d8;padding:5px 10px;border-radius:6px;text-decoration:none">← Back to portfolio</a>' +
-      '<button type="button" id="demoReset" style="background:transparent;color:#fff;border:1px solid #5d6275;padding:5px 10px;border-radius:6px;cursor:pointer">Reset demo</button>' +
-      '<button type="button" id="demoHide" style="background:transparent;color:#9a9fb4;border:0;cursor:pointer">Hide</button></div>';
-    document.body.appendChild(b);
+    b.id = "csgDemoBar";
+    b.style.cssText = "position:relative;z-index:5;background:#fff7e6;color:#5a3b00;border-bottom:1px solid #f0d9a8;font:14px/1.45 Inter,Arial,sans-serif;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+    b.innerHTML = '<span style="background:#a15c00;color:#fff;font-weight:600;font-size:12px;padding:3px 8px;border-radius:999px">Demo</span>' +
+      '<span style="flex:1;min-width:240px"><b>Demo version for Clear Summit Group.</b> ' + (CFG.note || "") +
+      ' Every company and number here is fictional, and nothing you change leaves your browser.</span>' +
+      '<a href="' + (CFG.back || "../") + '" style="color:#fff;background:#2747d8;padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;white-space:nowrap">← Back to portfolio</a>' +
+      '<button type="button" id="demoReset" style="background:#fff;color:#5a3b00;border:1px solid #e0c48a;padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap">Reset demo</button>';
+    document.body.insertBefore(b, document.body.firstChild);
     b.querySelector("#demoReset").onclick = function () { db.reset(); };
-    b.querySelector("#demoHide").onclick = function () { b.remove(); };
   }
   if (document.body) banner(); else document.addEventListener("DOMContentLoaded", banner);
 })();
@@ -503,13 +503,13 @@ let db=null,user=null,canWrite=false,myId=null,stale=false,dbMissing=false;
 const COLS=['contas','projetos','lancamentos','pipeline'];
 
 /* ---------- utilidades ---------- */
-const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=new Intl.NumberFormat('en-US',{style:'currency',currency:'BRL'});
 const C=v=>Math.round((Number(v)||0)*100);
 const R=cents=>brl.format((cents||0)/100);
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-function fd(iso){if(!iso)return '—';const p=String(iso).split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:esc(iso)}
+const MES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(iso){if(!iso)return '—';const p=String(iso).split('-');return p.length===3?`${p[1]}/${p[2]}/${p[0]}`:esc(iso)}
 function fdc(iso){if(!iso)return '—';const p=String(iso).split('-');return `${p[2]} ${MES[+p[1]-1]}`}
 function hoje(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dias(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
@@ -517,11 +517,11 @@ function taxaC(p){if(p.taxa!==undefined&&p.taxa!==null&&p.taxa!=='')return C(p.t
 function slug(s){return (String(s||'item').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'item')+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
 
-const ST_PROJ={andamento:['Em andamento','info'],concluido:['Concluído','ok'],pausado:['Pausado','warn'],cancelado:['Cancelado','']};
-const ETAPAS=[['prospeccao','Prospecção'],['elaboracao','Proposta em elaboração'],['enviada','Proposta enviada'],['ganho','Aprovada'],['perdido','Recusada']];
+const ST_PROJ={andamento:['In progress','info'],concluido:['Completed','ok'],pausado:['Paused','warn'],cancelado:['Cancelled','']};
+const ETAPAS=[['prospeccao','Prospecting'],['elaboracao','Proposal in progress'],['enviada','Proposal sent'],['ganho','Won'],['perdido','Lost']];
 const ETAPA_OUT=[];
-const CATS_S=['Custo de projeto','Taxa e tarifa','Operacional','Eventos e capacitação','Marketing','Outros custos'];
-const CATS_E=['Outras entradas','Patrocínio','Reembolso'];
+const CATS_S=['Project cost','Fees and charges','Operations','Events and training','Marketing','Other costs'];
+const CATS_E=['Other income','Sponsorship','Refund'];
 
 /* ---------- cálculos ---------- */
 function calc(){
@@ -551,15 +551,15 @@ function calc(){
   const semDe=d=>{d=String(d||'');return /^\d{4}-\d{2}/.test(d)?`${d.slice(0,4)}-${+d.slice(5,7)<=6?1:2}`:null};
   const atual=`${ano}-${semN}`,hist={};
   S.projetos.filter(p=>p.status!=='cancelado').forEach(p=>{const s=semDe(dRef(p));if(!s||s>=atual)return;(hist[s]=hist[s]||{v:0,n:0});hist[s].v+=C(p.valorTotal);hist[s].n++});
-  const semAnt=Object.keys(hist).sort().reverse().map(s=>({rot:`${s.slice(5)}º sem. ${s.slice(0,4)}`,v:hist[s].v,n:hist[s].n}));
-  return {parc,rec,pend,fat,tax,custos,outras,aPagar,caixa,aRec,aRecLiq,andamento,carteira,pipeAb,pipeVal,pipeSemValor,taxPend:sum(pend,taxaC),custosSair:sum(pend,taxaC)+aPagar,caixaPos:caixa-aPagar,balanco:caixa-aPagar+aRecLiq,lucro:fat-tax-custos,lucroPrev:fat-tax-custos+aRecLiq-aPagar,conf,projSem,carteiraSem,recSem,semAnt,semIni,semFim,semLabel:`${semN}º semestre de ${ano}`};
+  const semAnt=Object.keys(hist).sort().reverse().map(s=>({rot:`H${s.slice(5)} ${s.slice(0,4)}`,v:hist[s].v,n:hist[s].n}));
+  return {parc,rec,pend,fat,tax,custos,outras,aPagar,caixa,aRec,aRecLiq,andamento,carteira,pipeAb,pipeVal,pipeSemValor,taxPend:sum(pend,taxaC),custosSair:sum(pend,taxaC)+aPagar,caixaPos:caixa-aPagar,balanco:caixa-aPagar+aRecLiq,lucro:fat-tax-custos,lucroPrev:fat-tax-custos+aRecLiq-aPagar,conf,projSem,carteiraSem,recSem,semAnt,semIni,semFim,semLabel:`H${semN} ${ano}`};
 }
 
 /* ---------- cabeçalho / papel ---------- */
 function setRole(){
   const r=document.getElementById('role'),t=document.getElementById('role-t');
   r.classList.toggle('edit',canWrite);
-  t.textContent=canWrite?'Você pode editar · o time vê as mesmas mudanças':'Somente leitura · quem edita é o Financeiro';
+  t.textContent=canWrite?'You can edit · the team sees the same changes':'Read only · the Finance team edits';
   document.getElementById('main').classList.toggle('ro',!canWrite);
   if(typeof renderNovo==='function'&&NV.stage==='idle')renderNovo();
 }
@@ -569,10 +569,10 @@ async function sideUser(){
   let me;try{me=await user.me()}catch(e){return}
   const row=document.createElement('div');row.className='row';
   const img=document.createElement('img');img.src=me.avatarUrl;img.alt='';
-  const nm=document.createElement('div');nm.className='nm';nm.textContent=me.name||'Você';
+  const nm=document.createElement('div');nm.className='nm';nm.textContent=me.name||'You';
   const w=document.createElement('div');w.style.minWidth='0';w.appendChild(nm);
   row.append(img,w);
-  const rl=document.createElement('div');rl.className='rl';rl.textContent=canWrite?'Operacional · Financeiro':'Operacional · Leitura';
+  const rl=document.createElement('div');rl.className='rl';rl.textContent=canWrite?'Operations · Finance':'Operations · Read only';
   el.append(row,rl);
 }
 
@@ -598,166 +598,166 @@ function vVisao(k){
   const prox=k.pend.slice(0,6);
   const t=hoje();
   const conf=k.conf?(k.conf.dif===0
-      ?`<div class="check ok"><span>✓</span><span><b>O caixa da FIPAI bate com o extrato.</b> Recebimentos menos taxas e custos pagos pela FIPAI somam ${R(k.conf.esp)}.</span></div>`
-      :`<div class="check warn"><span>!</span><span><b>Diferença de ${R(Math.abs(k.conf.dif))} entre o saldo informado e os lançamentos.</b> Os lançamentos somam ${R(k.conf.esp)} e o saldo da conta FIPAI está em ${R(k.conf.inf)}. Confira se falta registrar algum recebimento ou pagamento.</span></div>`):'';
+      ?`<div class="check ok"><span>✓</span><span><b>The FIPAI account matches the bank statement.</b> Receipts minus fees and costs paid through FIPAI add up to ${R(k.conf.esp)}.</span></div>`
+      :`<div class="check warn"><span>!</span><span><b>${R(Math.abs(k.conf.dif))} difference between the reported balance and the entries.</b> Entries add up to ${R(k.conf.esp)} and the FIPAI balance is ${R(k.conf.inf)}. Check for a missing receipt or payment.</span></div>`):'';
   return `
-  <div class="page-h"><div><h2>Visão geral</h2><p>Valores em reais. A FIPAI recebe pela E2M e retém ${esc(S.config.taxa)}% de cada recebimento.</p></div></div>
+  <div class="page-h"><div><h2>Overview</h2><p>Amounts in Brazilian reais (R$). FIPAI, the university foundation that manages our contracts, receives payments for E2M and keeps ${esc(S.config.taxa)}% of each one.</p></div></div>
   <section class="tg">
-      ${tile('Caixa disponível',R(k.caixa),contas.map(a=>`${esc(String(a.nome).split(' — ')[0])} ${R(C(a.saldo))}${a.aprox?' (aprox.)':''}`).join(' · ')||'nenhuma conta cadastrada',false,'hl s3','caixa')}
-      ${tile('Faturamento total',R(k.carteira),`todos os contratos da E2M · ${S.projetos.filter(p=>p.status!=='cancelado').length} projetos`,false,'gr s3','fat')}
-      ${tile('Projetos em andamento',String(k.andamento.length),'em execução',false,'s3','andamento')}
-      ${tile('Carteira contratada',R(k.carteiraSem),`${k.semLabel} · ${k.projSem.length} contrato${k.projSem.length===1?'':'s'}`,false,'s3','carteira')}
-      ${tile('A receber',R(k.aRecLiq),`já sem os 10% da FIPAI · ${k.pend.length} parcela${k.pend.length===1?'':'s'}`,false,'s2','receber')}
-      ${tile('Caixa depois dos custos',(k.caixaPos<0?'− ':'')+R(Math.abs(k.caixaPos)),`caixa − ${R(k.aPagar)} de custos a pagar`,k.caixaPos<0,'s2','custos')}
-      ${tile('Lucro previsto',R(k.balanco),'a receber + caixa depois dos custos',k.balanco<0,'s2 ok','balanco')}
+      ${tile('Available cash',R(k.caixa),contas.map(a=>`${esc(String(a.nome).split(' — ')[0])} ${R(C(a.saldo))}${a.aprox?' (approx.)':''}`).join(' · ')||'no accounts yet',false,'hl s3','caixa')}
+      ${tile('Total revenue booked',R(k.carteira),`all E2M contracts · ${S.projetos.filter(p=>p.status!=='cancelado').length} projects`,false,'gr s3','fat')}
+      ${tile('Projects in progress',String(k.andamento.length),'being delivered',false,'s3','andamento')}
+      ${tile('Contracted backlog',R(k.carteiraSem),`${k.semLabel} · ${k.projSem.length} contract${k.projSem.length===1?'':'s'}`,false,'s3','carteira')}
+      ${tile('To receive',R(k.aRecLiq),`net of the 10% FIPAI fee · ${k.pend.length} installment${k.pend.length===1?'':'s'}`,false,'s2','receber')}
+      ${tile('Cash after costs',(k.caixaPos<0?'− ':'')+R(Math.abs(k.caixaPos)),`cash − ${R(k.aPagar)} of costs to pay`,k.caixaPos<0,'s2','custos')}
+      ${tile('Projected profit',R(k.balanco),'to receive + cash after costs',k.balanco<0,'s2 ok','balanco')}
   </section>  <section class="two">
     <div class="card pad">
-      <p class="sec-t">Recebimentos previstos</p>
+      <p class="sec-t">Expected receipts</p>
       ${prox.length?`<div class="list">${prox.map(x=>{const dd=x.vencimento?dias(t,x.vencimento):null;
-        const st=dd===null?['Sem data','']:dd<0?[`Atrasada ${-dd} d`,'red']:dd===0?['Vence hoje','warn']:dd<=7?[`Em ${dd} d`,'warn']:[x.estimada?'Data estimada':`Em ${dd} d`,x.estimada?'':'info'];
-        return `<div class="li"><span class="d num">${fdc(x.vencimento)}</span><span class="t">${esc(x.proj.cliente)} · ${esc(x.descricao||'Parcela')}<span class="s"> ${esc(x.proj.nome)}</span><br><span class="pill ${st[1]}">${st[0]}</span></span><span class="v num">${R(C(x.valor))}<small>líq. ${R(C(x.valor)-taxaC(x))}</small></span></div>`}).join('')}</div>`
-        :'<p class="note">Nenhuma parcela em aberto.</p>'}
-      ${k.pend.length>prox.length?`<p class="note" style="margin:10px 0 0">Mais ${k.pend.length-prox.length} parcela(s) na aba Projetos.</p>`:''}
+        const st=dd===null?['No date','']:dd<0?[`${-dd} d overdue`,'red']:dd===0?['Due today','warn']:dd<=7?[`In ${dd} d`,'warn']:[x.estimada?'Estimated date':`In ${dd} d`,x.estimada?'':'info'];
+        return `<div class="li"><span class="d num">${fdc(x.vencimento)}</span><span class="t">${esc(x.proj.cliente)} · ${esc(x.descricao||'Installment')}<span class="s"> ${esc(x.proj.nome)}</span><br><span class="pill ${st[1]}">${st[0]}</span></span><span class="v num">${R(C(x.valor))}<small>net ${R(C(x.valor)-taxaC(x))}</small></span></div>`}).join('')}</div>`
+        :'<p class="note">No open installments.</p>'}
+      ${k.pend.length>prox.length?`<p class="note" style="margin:10px 0 0">${k.pend.length-prox.length} more installment(s) in the Projects tab.</p>`:''}
     </div>
     <div class="card pad chart">
-      <p class="sec-t">Entradas por mês</p>
+      <p class="sec-t">Income by month</p>
       ${chart(k)}
-      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Recebido</span><span><i class="sw" style="background:var(--red-100);outline:1px dashed var(--red)"></i>Previsto</span></div>
+      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Received</span><span><i class="sw" style="background:var(--red-100);outline:1px dashed var(--red)"></i>Expected</span></div>
     </div>
   </section>
   <section class="card pad" style="margin-bottom:14px">
-    <p class="sec-t">Projetos em andamento</p>
+    <p class="sec-t">Projects in progress</p>
     ${k.andamento.length?`<div class="list">${k.andamento.map(p=>{const tot=C(p.valorTotal),r=sum((p.parcelas||[]).filter(x=>x.recebidoEm),x=>C(x.valor));const pct=tot?Math.min(100,Math.round(r/tot*100)):0;
-      return `<div class="li pj"><span class="t">${esc(p.cliente)}<span class="s"> · ${esc(p.nome)}</span><br><span class="s">Entrega prevista ${fd(p.fimPrevisto)}</span></span><span><div class="bar" title="${pct}% recebido"><i style="width:${pct}%"></i></div><span class="s num">${pct}% recebido</span></span><span class="v num">${R(tot)}<small>recebido ${R(r)}</small></span></div>`}).join('')}</div>`:'<p class="note">Nenhum projeto em andamento.</p>'}
+      return `<div class="li pj"><span class="t">${esc(p.cliente)}<span class="s"> · ${esc(p.nome)}</span><br><span class="s">Due ${fd(p.fimPrevisto)}</span></span><span><div class="bar" title="${pct}% received"><i style="width:${pct}%"></i></div><span class="s num">${pct}% received</span></span><span class="v num">${R(tot)}<small>received ${R(r)}</small></span></div>`}).join('')}</div>`:'<p class="note">No projects in progress.</p>'}
   </section>
   <section class="card pad" style="margin-bottom:14px">
-    <p class="sec-t">Pipeline · propostas enviadas</p>
-    ${k.pipeAb.length?`<div class="list">${k.pipeAb.map(o=>`<div class="li pj"><span class="t">${esc(o.cliente)}<span class="s"> · ${esc(o.oportunidade)}</span><br><span class="s">${o.enviadaEm?'Enviada em '+fd(o.enviadaEm):'Data de envio não informada'}</span></span><span><span class="pill info">Aguardando resposta</span></span><span class="v num">${C(o.valorEstimado)?R(C(o.valorEstimado)):'A definir'}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">Aprove ou recuse na aba <a class="lnk" href="#pipeline">Pipeline</a>.</p>`:'<p class="note" style="margin:0">Nenhuma proposta aguardando resposta.</p>'}
+    <p class="sec-t">Pipeline · proposals sent</p>
+    ${k.pipeAb.length?`<div class="list">${k.pipeAb.map(o=>`<div class="li pj"><span class="t">${esc(o.cliente)}<span class="s"> · ${esc(o.oportunidade)}</span><br><span class="s">${o.enviadaEm?'Sent on '+fd(o.enviadaEm):'Send date not set'}</span></span><span><span class="pill info">Awaiting reply</span></span><span class="v num">${C(o.valorEstimado)?R(C(o.valorEstimado)):'TBD'}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">Mark won or lost in the <a class="lnk" href="#pipeline">Pipeline</a> tab.</p>`:'<p class="note" style="margin:0">No proposals awaiting a reply.</p>'}
   </section>
   ${conf}`;
 }
 function tile(l,v,s,neg,cls,key){const inner=`<span class="lbl">${l}</span><span class="val num${neg?' neg':''}">${v}</span><span class="sub">${s}</span>`;
-  return key?`<button type="button" class="card tile${cls?' '+cls:''}" data-info="${key}" aria-label="${esc(l)}: ver o que significa e o detalhamento"><i class="ti" aria-hidden="true">i</i>${inner}</button>`:`<div class="card tile${cls?' '+cls:''}">${inner}</div>`}
+  return key?`<button type="button" class="card tile${cls?' '+cls:''}" data-info="${key}" aria-label="${esc(l)}: see what it means and the breakdown"><i class="ti" aria-hidden="true">i</i>${inner}</button>`:`<div class="card tile${cls?' '+cls:''}">${inner}</div>`}
 
 function chart(k){
   const m={};const key=d=>String(d).slice(0,7);
   k.rec.forEach(x=>{const kk=key(x.recebidoEm);(m[kk]=m[kk]||{r:0,p:0}).r+=C(x.valor)});
   k.pend.forEach(x=>{if(!x.vencimento)return;const kk=key(x.vencimento);(m[kk]=m[kk]||{r:0,p:0}).p+=C(x.valor)});
-  let ks=Object.keys(m).sort();if(!ks.length)return '<p class="note">Sem recebimentos registrados.</p>';
+  let ks=Object.keys(m).sort();if(!ks.length)return '<p class="note">No receipts recorded.</p>';
   const all=[];let [y,mo]=ks[0].split('-').map(Number);const [ye,me]=ks[ks.length-1].split('-').map(Number);
   while(y<ye||(y===ye&&mo<=me)){all.push(y+'-'+String(mo).padStart(2,'0'));mo++;if(mo>12){mo=1;y++}if(all.length>24)break}
   const mx=Math.max(...all.map(a=>(m[a]?m[a].r+m[a].p:0)),1);
   const steps=[50000,100000,200000,250000,500000,1000000,2000000];let st=steps.find(s=>mx/s<=5)||Math.ceil(mx/5);
   const top=Math.ceil(mx/st)*st;const W=560,H=220,L=52,B=28,T=10,Rr=8;const pw=W-L-Rr,ph=H-B-T;
   const bw=Math.min(54,pw/all.length*0.56);
-  let g='';for(let v=0;v<=top;v+=st){const yy=T+ph-(v/top)*ph;g+=`<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="var(--ink-3)">${v>=100000?(v/100000).toLocaleString('pt-BR')+' mil':(v/100).toLocaleString('pt-BR')}</text>`}
+  let g='';for(let v=0;v<=top;v+=st){const yy=T+ph-(v/top)*ph;g+=`<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="var(--ink-3)">${v>=100000?(v/100000).toLocaleString('en-US')+'k':(v/100).toLocaleString('en-US')}</text>`}
   let b='';all.forEach((a,i)=>{const cx=L+pw*(i+.5)/all.length;const d=m[a]||{r:0,p:0};const hr=d.r/top*ph,hp=d.p/top*ph;const x=cx-bw/2;
-    if(hr>0)b+=`<rect x="${x}" y="${T+ph-hr}" width="${bw}" height="${hr}" rx="3" fill="var(--red)"><title>${R(d.r)} recebido</title></rect>`;
-    if(hp>0)b+=`<rect x="${x+.5}" y="${T+ph-hr-hp+.5}" width="${bw-1}" height="${Math.max(hp-1,1)}" rx="3" fill="var(--red-100)" stroke="var(--red)" stroke-dasharray="3 2"><title>${R(d.p)} previsto</title></rect>`;
-    const tot=d.r+d.p;if(tot)b+=`<text x="${cx}" y="${T+ph-hr-hp-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)">${(tot/100).toLocaleString('pt-BR',{maximumFractionDigits:0})}</text>`;
+    if(hr>0)b+=`<rect x="${x}" y="${T+ph-hr}" width="${bw}" height="${hr}" rx="3" fill="var(--red)"><title>${R(d.r)} received</title></rect>`;
+    if(hp>0)b+=`<rect x="${x+.5}" y="${T+ph-hr-hp+.5}" width="${bw-1}" height="${Math.max(hp-1,1)}" rx="3" fill="var(--red-100)" stroke="var(--red)" stroke-dasharray="3 2"><title>${R(d.p)} expected</title></rect>`;
+    const tot=d.r+d.p;if(tot)b+=`<text x="${cx}" y="${T+ph-hr-hp-5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)">${(tot/100).toLocaleString('en-US',{maximumFractionDigits:0})}</text>`;
     const [yy,mm]=a.split('-');b+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${MES[+mm-1]}/${yy.slice(2)}</text>`});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entradas recebidas e previstas por mês">${g}${b}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Income received and expected by month">${g}${b}</svg>`;
 }
 
 function vProjetos(k){
   const order={andamento:0,pausado:1,concluido:2,cancelado:3};
   const ps=[...S.projetos].sort((a,b)=>(order[a.status]??9)-(order[b.status]??9)||String(b.inicio||'').localeCompare(String(a.inicio||'')));
   const allOpen=ps.length&&ps.every(p=>OPEN.has(p.id));
-  return `<div class="page-h"><div><h2>Projetos</h2><p>${ps.length} projeto(s) · carteira contratada ${R(k.carteira)} · a receber ${R(k.aRec)}</p></div><div class="m-act">${ps.length?`<button class="btn ghost" type="button" data-tg="${allOpen?'__none':'__all'}">${allOpen?'Recolher todos':'Abrir todos'}</button>`:''}<button class="btn pri w" data-a="proj-new">+ Novo projeto</button></div></div>
+  return `<div class="page-h"><div><h2>Projects</h2><p>${ps.length} project(s) · booked ${R(k.carteira)} · to receive ${R(k.aRec)}</p></div><div class="m-act">${ps.length?`<button class="btn ghost" type="button" data-tg="${allOpen?'__none':'__all'}">${allOpen?'Collapse all':'Expand all'}</button>`:''}<button class="btn pri w" data-a="proj-new">+ New project</button></div></div>
   <div class="projs">${ps.map(p=>{const s=ST_PROJ[p.status]||['—',''];const tot=C(p.valorTotal);const pr=p.parcelas||[];const r=sum(pr.filter(x=>x.recebidoEm),x=>C(x.valor));
    const soma=sum(pr,x=>C(x.valor));
    const cs=S.lancamentos.filter(l=>l.projetoId===p.id&&l.tipo==='saida').sort((a,b)=>String(a.data||'').localeCompare(String(b.data||'')));
    const cT=sum(cs,l=>C(l.valor)), taxT=pr.length?sum(pr,taxaC):Math.floor(tot*(Number(S.config.taxa)||0)/100), res=tot-taxT-cT;
    const blob=(o,l)=>{const id=o&&o.assetId?String(o.assetId):'';return /^[A-Za-z0-9_-]+$/.test(id)?` · <a class="lnk" href="/_blob/${id}" target="_blank" rel="noopener">${l}</a>`:''};
    const cp=p.composicao&&Array.isArray(p.composicao.linhas)?p.composicao:null;
-   const comp=cp?`<details class="comp"><summary>Composição do preço (proposta)</summary><table><tbody>${cp.linhas.map(l=>`<tr class="${l.destaque?'b':''}"><td>${esc(l.rotulo)}</td><td class="r num">${R(C(l.valor))}</td></tr>`).join('')}</tbody></table>${cp.liquido!=null||cp.margem!=null?`<div class="foot">${cp.liquido!=null?`<span>Líquido para a E2M <b class="num">${R(C(cp.liquido))}</b></span>`:''}${cp.margem!=null?`<span>Margem de lucro <b class="num">${(Number(cp.margem)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b></span>`:''}</div>`:''}</details>`:'';
+   const comp=cp?`<details class="comp"><summary>Price breakdown (proposal)</summary><table><tbody>${cp.linhas.map(l=>`<tr class="${l.destaque?'b':''}"><td>${esc(l.rotulo)}</td><td class="r num">${R(C(l.valor))}</td></tr>`).join('')}</tbody></table>${cp.liquido!=null||cp.margem!=null?`<div class="foot">${cp.liquido!=null?`<span>Net to E2M <b class="num">${R(C(cp.liquido))}</b></span>`:''}${cp.margem!=null?`<span>Profit margin <b class="num">${(Number(cp.margem)*100).toLocaleString('en-US',{maximumFractionDigits:1})}%</b></span>`:''}</div>`:''}</details>`:'';
    const pct=tot?Math.min(100,Math.round(r/tot*100)):0, open=OPEN.has(p.id);
    return `<article class="card prj${open?' open':''}">
-    <button class="prj-h" type="button" data-tg="${esc(p.id)}" aria-expanded="${open}" aria-label="${open?'Recolher':'Abrir'} ${esc(p.cliente)} · ${esc(p.nome)}">
+    <button class="prj-h" type="button" data-tg="${esc(p.id)}" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} ${esc(p.cliente)} · ${esc(p.nome)}">
       <span class="prj-t"><span class="cl">${esc(p.cliente)}</span><span class="nm">${esc(p.nome)}</span></span>
-      <span class="prj-p"><span class="bar"><i style="width:${pct}%"></i></span><span class="s num">${pct}% recebido</span></span>
+      <span class="prj-p"><span class="bar"><i style="width:${pct}%"></i></span><span class="s num">${pct}% received</span></span>
       <span class="prj-v num">${R(tot)}</span>
       <span class="prj-s"><span class="pill ${s[1]}">${s[0]}</span></span>
       <span class="chev" aria-hidden="true"></span>
     </button>
     ${open?`<div class="prj-b">
-    <div class="note num">${fd(p.inicio)} → ${fd(p.fimPrevisto)}${blob(p.contrato,'Ver contrato')}${blob(p.proposta,'Ver proposta')}${blob(p.composicaoImg,'Ver composição')}</div>
-    <div class="kv4"><div><small>Contrato</small><b class="num">${R(tot)}</b></div><div><small>Recebido</small><b class="num">${R(r)}</b></div><div><small>Custos</small><b class="num">${R(cT+taxT)}</b></div><div><small>Resultado previsto</small><b class="num${res<0?' neg':''}">${R(res)}</b></div></div>
-    <span class="note" style="margin-top:-6px">Custos = ${R(taxT)} de taxa FIPAI + ${R(cT)} de gastos do projeto</span>
-    <p class="blk-t" style="margin-bottom:-4px">Parcelas</p>
-    <div class="parc">${pr.map(x=>`<div class="pr"><div class="pd">${esc(x.descricao||'Parcela')}<small>${x.recebidoEm?`Recebida em ${fd(x.recebidoEm)} · ${(x.conta||'fipai')==='fipai'?'taxa FIPAI '+R(taxaC(x)):esc((S.contas.find(a=>a.id===x.conta)||{nome:'outra conta'}).nome)+', sem taxa FIPAI'}${x.doc?' · doc. '+esc(x.doc):''}`:`Vencimento ${x.estimada?'estimado ':''}${fd(x.vencimento)}${x.condicao?' · '+esc(x.condicao):''}`}</small></div>
-      <div class="pv num">${R(C(x.valor))}<br>${x.recebidoEm?'<span class="pill ok">Recebida</span>':'<span class="pill">A receber</span>'}</div>
-      <div class="pa w">${x.recebidoEm?'':`<button class="btn sm" data-a="parc-rec" data-p="${esc(p.id)}" data-x="${esc(x.id)}">Marcar recebida</button>`}<button class="btn sm ghost" data-a="parc-edit" data-p="${esc(p.id)}" data-x="${esc(x.id)}">Editar</button></div></div>`).join('')||'<div class="pr"><span class="note">Nenhuma parcela cadastrada.</span></div>'}</div>
-    ${soma!==tot&&pr.length?`<div class="check warn"><span>!</span><span>As parcelas somam ${R(soma)} e o contrato vale ${R(tot)}.</span></div>`:''}
-    <div><p class="blk-t">Custos do projeto</p><div class="parc">${cs.map(l=>`<div class="pr"><div class="pd">${esc(l.descricao)}<small>${l.previsto?`Previsto${l.data?' para '+fd(l.data):''}`:`Pago em ${fd(l.data)}`}${l.doc?' · '+esc(l.doc):''}</small></div>
-      <div class="pv num">${R(C(l.valor))}<br>${l.previsto?'<span class="pill warn">A pagar</span>':'<span class="pill ok">Pago</span>'}</div>
-      <div class="pa w">${l.previsto?`<button class="btn sm" data-a="lanc-pago" data-l="${esc(l.id)}">Marcar pago</button>`:''}<button class="btn sm ghost" data-a="lanc-edit" data-l="${esc(l.id)}">Editar</button></div></div>`).join('')||'<div class="pr"><span class="note">Nenhum custo lançado. Use "+ Custo" para laboratório, material, usinagem, frete e outros gastos.</span></div>'}</div></div>
+    <div class="note num">${fd(p.inicio)} → ${fd(p.fimPrevisto)}${blob(p.contrato,'View contract')}${blob(p.proposta,'View proposal')}${blob(p.composicaoImg,'View breakdown')}</div>
+    <div class="kv4"><div><small>Contract</small><b class="num">${R(tot)}</b></div><div><small>Received</small><b class="num">${R(r)}</b></div><div><small>Costs</small><b class="num">${R(cT+taxT)}</b></div><div><small>Projected result</small><b class="num${res<0?' neg':''}">${R(res)}</b></div></div>
+    <span class="note" style="margin-top:-6px">Costs = ${R(taxT)} FIPAI fee + ${R(cT)} project expenses</span>
+    <p class="blk-t" style="margin-bottom:-4px">Installments</p>
+    <div class="parc">${pr.map(x=>`<div class="pr"><div class="pd">${esc(x.descricao||'Installment')}<small>${x.recebidoEm?`Received on ${fd(x.recebidoEm)} · ${(x.conta||'fipai')==='fipai'?'FIPAI fee '+R(taxaC(x)):esc((S.contas.find(a=>a.id===x.conta)||{nome:'other account'}).nome)+', no FIPAI fee'}${x.doc?' · doc. '+esc(x.doc):''}`:`Due ${x.estimada?'(estimated) ':''}${fd(x.vencimento)}${x.condicao?' · '+esc(x.condicao):''}`}</small></div>
+      <div class="pv num">${R(C(x.valor))}<br>${x.recebidoEm?'<span class="pill ok">Received</span>':'<span class="pill">To receive</span>'}</div>
+      <div class="pa w">${x.recebidoEm?'':`<button class="btn sm" data-a="parc-rec" data-p="${esc(p.id)}" data-x="${esc(x.id)}">Mark received</button>`}<button class="btn sm ghost" data-a="parc-edit" data-p="${esc(p.id)}" data-x="${esc(x.id)}">Edit</button></div></div>`).join('')||'<div class="pr"><span class="note">No installments yet.</span></div>'}</div>
+    ${soma!==tot&&pr.length?`<div class="check warn"><span>!</span><span>Installments add up to ${R(soma)} and the contract is worth ${R(tot)}.</span></div>`:''}
+    <div><p class="blk-t">Project costs</p><div class="parc">${cs.map(l=>`<div class="pr"><div class="pd">${esc(l.descricao)}<small>${l.previsto?`Expected${l.data?' on '+fd(l.data):''}`:`Paid on ${fd(l.data)}`}${l.doc?' · '+esc(l.doc):''}</small></div>
+      <div class="pv num">${R(C(l.valor))}<br>${l.previsto?'<span class="pill warn">To pay</span>':'<span class="pill ok">Paid</span>'}</div>
+      <div class="pa w">${l.previsto?`<button class="btn sm" data-a="lanc-pago" data-l="${esc(l.id)}">Mark paid</button>`:''}<button class="btn sm ghost" data-a="lanc-edit" data-l="${esc(l.id)}">Edit</button></div></div>`).join('')||'<div class="pr"><span class="note">No costs yet. Use "+ Cost" for lab work, materials, machining, shipping and other expenses.</span></div>'}</div></div>
     ${comp}
     ${p.obs?`<div class="obs">${esc(p.obs)}</div>`:''}
-    <div class="m-act w" style="justify-content:flex-start"><button class="btn sm" data-a="parc-new" data-p="${esc(p.id)}">+ Parcela</button><button class="btn sm" data-a="custo-new" data-p="${esc(p.id)}">+ Custo</button><button class="btn sm ghost" data-a="proj-edit" data-p="${esc(p.id)}">Editar projeto</button></div>
+    <div class="m-act w" style="justify-content:flex-start"><button class="btn sm" data-a="parc-new" data-p="${esc(p.id)}">+ Installment</button><button class="btn sm" data-a="custo-new" data-p="${esc(p.id)}">+ Cost</button><button class="btn sm ghost" data-a="proj-edit" data-p="${esc(p.id)}">Edit project</button></div>
     </div>`:''}
-   </article>`}).join('')||'<div class="card pad note">Nenhum projeto cadastrado.</div>'}</div>`;
+   </article>`}).join('')||'<div class="card pad note">No projects yet.</div>'}</div>`;
 }
 
 /* ---------- explicação dos cards ---------- */
 function infoData(key,k){
   const pf=x=>(x.conta||'fipai')==='fipai';
-  const nm=x=>`${x.proj.cliente} · ${x.descricao||'Parcela'}`;
+  const nm=x=>`${x.proj.cliente} · ${x.descricao||'Installment'}`;
   const byD=(f)=>(a,b)=>String(f(a)||'').localeCompare(String(f(b)||''));
   const pagos=S.lancamentos.filter(l=>l.tipo==='saida'&&!l.previsto).sort(byD(l=>l.data));
   const aPag=S.lancamentos.filter(l=>l.tipo==='saida'&&l.previsto).sort(byD(l=>l.data));
-  const proj=l=>{const p=S.projetos.find(p=>p.id===l.projetoId);return p?p.cliente:'sem projeto vinculado'};
+  const proj=l=>{const p=S.projetos.find(p=>p.id===l.projetoId);return p?p.cliente:'no linked project'};
   const tx=Number(S.config.taxa)||10;
   if(key==='caixa'){const cs=[...S.contas].sort((a,b)=>(a.ordem||9)-(b.ordem||9));
-    return {t:'Caixa disponível',v:k.caixa,o:'Dinheiro que a E2M tem hoje, somando o saldo de todas as contas.',c:'Soma dos saldos informados na aba Caixa. O saldo não muda sozinho: ele é atualizado quando chega um extrato novo.',
-      rows:[...cs.map(a=>({l:a.nome,s:`Atualizado em ${fd(a.dataRef)}${a.aprox?' · valor aproximado':' · conferido no extrato'}`,v:C(a.saldo)})),{l:'Total em caixa',v:k.caixa,b:1}],
-      n:k.conf?(k.conf.dif===0?'A conta da FIPAI bate com os lançamentos: tudo que entrou, menos taxas e gastos pagos por ela, dá exatamente o saldo do extrato.':`A conta da FIPAI tem uma diferença de ${R(Math.abs(k.conf.dif))} em relação aos lançamentos. Falta registrar algum recebimento ou pagamento.`):''}}
+    return {t:'Available cash',v:k.caixa,o:'Money E2M has today, adding up the balances of all accounts.',c:'Sum of the balances entered in the Cash tab. The balance does not change on its own: it is updated when a new bank statement arrives.',
+      rows:[...cs.map(a=>({l:a.nome,s:`Updated on ${fd(a.dataRef)}${a.aprox?' · approximate value':' · checked against the statement'}`,v:C(a.saldo)})),{l:'Total cash',v:k.caixa,b:1}],
+      n:k.conf?(k.conf.dif===0?'The FIPAI account matches the entries: everything received, minus fees and expenses paid through it, equals the statement balance exactly.':`The FIPAI account is ${R(Math.abs(k.conf.dif))} off from the entries. A receipt or payment is missing.`):''}}
   if(key==='fat'){const ps=S.projetos.filter(p=>p.status!=='cancelado').sort(byD(p=>p.assinadoEm||p.inicio));
-    return {t:'Faturamento total',v:k.carteira,o:'Valor total de todos os contratos da E2M cadastrados no painel, somando o que já foi recebido e o que ainda falta receber.',c:'Soma do valor de contrato de todos os projetos que não foram cancelados.',
-      rows:[...ps.map(p=>{const r=sum((p.parcelas||[]).filter(x=>x.recebidoEm),x=>C(x.valor));return {l:`${p.cliente} · ${p.nome}`,s:`${(ST_PROJ[p.status]||['—'])[0]} · ${R(r)} recebido`,v:C(p.valorTotal)}}),{l:'Faturamento total',v:k.carteira,b:1},{l:'Já recebido',v:k.fat},{l:'Falta receber',v:k.aRec}],
-      n:`Valores no valor cheio, antes dos ${tx}% da FIPAI. Projetos fora da FIPAI não pagam taxa.`}}
+    return {t:'Total revenue booked',v:k.carteira,o:'Total value of all E2M contracts in the dashboard, including what has been received and what is still to come.',c:'Sum of the contract value of every project that was not cancelled.',
+      rows:[...ps.map(p=>{const r=sum((p.parcelas||[]).filter(x=>x.recebidoEm),x=>C(x.valor));return {l:`${p.cliente} · ${p.nome}`,s:`${(ST_PROJ[p.status]||['—'])[0]} · ${R(r)} received`,v:C(p.valorTotal)}}),{l:'Total revenue booked',v:k.carteira,b:1},{l:'Already received',v:k.fat},{l:'Still to receive',v:k.aRec}],
+      n:`Gross amounts, before the ${tx}% FIPAI fee. Projects outside FIPAI pay no fee.`}}
   if(key==='custos'){const rows=[];
     const rf=k.rec.filter(pf),pp=k.pend.filter(pf);
-    rows.push({l:'Caixa disponível',s:'dinheiro que a E2M tem hoje',v:k.caixa});
-    rows.push({h:'Custos a pagar'});aPag.forEach(l=>rows.push({l:l.descricao,s:`Previsto para ${fd(l.data)} · ${proj(l)}`,v:-C(l.valor)}));if(!aPag.length)rows.push({l:'Nenhum',v:0});
-    rows.push({l:'Caixa depois dos custos',v:k.caixaPos,b:1});
-    rows.push({h:'Para conferência · já saíram do caixa'});pagos.forEach(l=>rows.push({l:l.descricao,s:`Pago em ${fd(l.data)} · ${proj(l)}`,v:C(l.valor)}));rf.forEach(x=>rows.push({l:`Taxa FIPAI · ${nm(x)}`,s:`Retida em ${fd(x.recebidoEm)}`,v:taxaC(x)}));
-    return {t:'Caixa depois dos custos',v:k.caixaPos,o:'Como fica o caixa de hoje depois de pagar os custos que ainda estão pendentes, como o laboratório.',c:'Caixa disponível − custos a pagar. A taxa da FIPAI não entra aqui: ela não sai do caixa, ela é descontada das parcelas antes de chegarem (por isso aparece no card A receber).',rows,
-      n:k.caixaPos<0?`O caixa de hoje não cobre os custos pendentes: faltam ${R(-k.caixaPos)}, que serão cobertos pelas próximas parcelas a receber.`:'O caixa de hoje cobre os custos pendentes.'}}
+    rows.push({l:'Available cash',s:'money E2M has today',v:k.caixa});
+    rows.push({h:'Costs to pay'});aPag.forEach(l=>rows.push({l:l.descricao,s:`Expected on ${fd(l.data)} · ${proj(l)}`,v:-C(l.valor)}));if(!aPag.length)rows.push({l:'None',v:0});
+    rows.push({l:'Cash after costs',v:k.caixaPos,b:1});
+    rows.push({h:'For reference · already paid out'});pagos.forEach(l=>rows.push({l:l.descricao,s:`Paid on ${fd(l.data)} · ${proj(l)}`,v:C(l.valor)}));rf.forEach(x=>rows.push({l:`FIPAI fee · ${nm(x)}`,s:`Withheld on ${fd(x.recebidoEm)}`,v:taxaC(x)}));
+    return {t:'Cash after costs',v:k.caixaPos,o:"Today's cash after paying the costs that are still pending, such as lab work.",c:'Available cash − costs to pay. The FIPAI fee is not subtracted here: it never leaves the account, because it is deducted from installments before they arrive (that is why it shows in the To receive card).',rows,
+      n:k.caixaPos<0?`Today's cash does not cover the pending costs: ${R(-k.caixaPos)} short, to be covered by the next installments.`:"Today's cash covers the pending costs."}}
   if(key==='balanco'){
-    return {t:'Lucro previsto',v:k.balanco,o:'Quanto deve sobrar no caixa da E2M quando todas as parcelas forem recebidas e todos os custos pagos.',c:'A receber (já sem os 10% da FIPAI) + caixa depois dos custos.',
-      rows:[{l:'A receber',s:`${k.pend.length} parcela${k.pend.length===1?'':'s'}, já sem os ${tx}% da FIPAI`,v:k.aRecLiq},{l:'Caixa depois dos custos',s:`caixa de ${R(k.caixa)} − ${R(k.aPagar)} de custos a pagar`,v:k.caixaPos},{l:'Lucro previsto',v:k.balanco,b:1}],
-      n:'Muda quando o saldo do caixa é atualizado, quando entra um contrato novo, quando um custo é lançado ou quando uma parcela é recebida.'}}
+    return {t:'Projected profit',v:k.balanco,o:"What should be left in E2M's account once every installment is received and every cost is paid.",c:'To receive (net of the 10% FIPAI fee) + cash after costs.',
+      rows:[{l:'To receive',s:`${k.pend.length} installment${k.pend.length===1?'':'s'}, net of the ${tx}% FIPAI fee`,v:k.aRecLiq},{l:'Cash after costs',s:`cash of ${R(k.caixa)} − ${R(k.aPagar)} of costs to pay`,v:k.caixaPos},{l:'Projected profit',v:k.balanco,b:1}],
+      n:'Changes when the cash balance is updated, a new contract comes in, a cost is entered or an installment is received.'}}
   if(key==='lucro'){
     return {t:'Lucro realizado',v:k.lucro,o:'Quanto a E2M já ganhou de verdade com o que entrou e saiu até hoje.',c:'Faturamento recebido − taxa da FIPAI já retida − gastos já pagos.',
       rows:[{l:'Faturamento recebido',v:k.fat},{l:'Taxa FIPAI já retida',v:-k.tax},{l:'Gastos já pagos',v:-k.custos},{l:'Lucro realizado',v:k.lucro,b:1}],
       n:`Não conta o que ainda falta receber nem os gastos a pagar; isso está em Lucro previsto da carteira.${k.caixa!==k.lucro?` O caixa hoje (${R(k.caixa)}) está ${R(Math.abs(k.lucro-k.caixa))} ${k.caixa<k.lucro?'abaixo':'acima'} do lucro realizado. A diferença costuma ser um gasto ou uma entrada que ainda não foi lançada.`:''}`}}
   if(key==='receber'){
-    return {t:'A receber',v:k.aRecLiq,o:'O que ainda vai chegar para a E2M das parcelas que os clientes não pagaram, já sem a taxa da FIPAI.',c:`Soma das parcelas em aberto menos os ${tx}% que a FIPAI retém de cada uma.`,
-      rows:[...k.pend.map(x=>({l:nm(x),s:`Vence ${fd(x.vencimento)}${x.estimada?' (data estimada)':''} · parcela de ${R(C(x.valor))} − ${R(taxaC(x))} da FIPAI`,v:C(x.valor)-taxaC(x)})),{l:'Parcelas no valor cheio',v:k.aRec},{l:`Taxa FIPAI (${tx}%)`,v:-k.taxPend},{l:'A receber',v:k.aRecLiq,b:1}],
-      n:'Datas estimadas dependem de eventos do contrato, como a entrega do relatório. Quando o cliente pagar, marque a parcela como recebida na aba Projetos.'}}
+    return {t:'To receive',v:k.aRecLiq,o:'What E2M will still receive from installments clients have not paid yet, net of the FIPAI fee.',c:`Sum of open installments minus the ${tx}% FIPAI keeps from each one.`,
+      rows:[...k.pend.map(x=>({l:nm(x),s:`Due ${fd(x.vencimento)}${x.estimada?' (estimated date)':''} · installment of ${R(C(x.valor))} − ${R(taxaC(x))} FIPAI fee`,v:C(x.valor)-taxaC(x)})),{l:'Installments, gross',v:k.aRec},{l:`FIPAI fee (${tx}%)`,v:-k.taxPend},{l:'To receive',v:k.aRecLiq,b:1}],
+      n:'Estimated dates depend on contract milestones, such as delivering the report. When the client pays, mark the installment as received in the Projects tab.'}}
   if(key==='lucroPrev'){
     return {t:'Lucro previsto da carteira',v:k.lucroPrev,o:'Quanto deve sobrar para a E2M quando todos os projetos forem recebidos e todos os gastos pagos.',c:'Lucro realizado + o que falta receber (já sem a taxa da FIPAI) − gastos ainda a pagar.',
       rows:[{l:'Lucro realizado',v:k.lucro},{l:`A receber, líquido (sem os ${tx}% da FIPAI)`,v:k.aRecLiq},{l:'Gastos a pagar',v:-k.aPagar},{l:'Lucro previsto',v:k.lucroPrev,b:1}],
       n:'Muda quando entra um contrato novo, quando um custo é lançado ou quando o valor de uma parcela muda.'}}
   if(key==='andamento'){
-    return {t:'Projetos em andamento',vRaw:String(k.andamento.length),o:'Projetos em execução agora.',c:'Conta os projetos com a situação "Em andamento" na aba Projetos. Quando um projeto termina, mude a situação para Concluído.',
-      rows:k.andamento.map(p=>{const tot=C(p.valorTotal),r=sum((p.parcelas||[]).filter(x=>x.recebidoEm),x=>C(x.valor));return {l:`${p.cliente} · ${p.nome}`,s:`Entrega prevista ${fd(p.fimPrevisto)} · ${tot?Math.round(r/tot*100):0}% recebido`,v:tot}}),n:''}}
-  if(key==='carteira'){const rows=k.projSem.slice().sort(byD(p=>p.assinadoEm||p.inicio)).map(p=>({l:`${p.cliente} · ${p.nome}`,s:`${p.assinadoEm?'Assinado em '+fd(p.assinadoEm):'Início em '+fd(p.inicio)}`,v:C(p.valorTotal)}));
+    return {t:'Projects in progress',vRaw:String(k.andamento.length),o:'Projects being delivered right now.',c:'Counts projects with status "In progress" in the Projects tab. When a project ends, change its status to Completed.',
+      rows:k.andamento.map(p=>{const tot=C(p.valorTotal),r=sum((p.parcelas||[]).filter(x=>x.recebidoEm),x=>C(x.valor));return {l:`${p.cliente} · ${p.nome}`,s:`Due ${fd(p.fimPrevisto)} · ${tot?Math.round(r/tot*100):0}% received`,v:tot}}),n:''}}
+  if(key==='carteira'){const rows=k.projSem.slice().sort(byD(p=>p.assinadoEm||p.inicio)).map(p=>({l:`${p.cliente} · ${p.nome}`,s:`${p.assinadoEm?'Signed on '+fd(p.assinadoEm):'Started on '+fd(p.inicio)}`,v:C(p.valorTotal)}));
     rows.push({l:`Total · ${k.semLabel}`,v:k.carteiraSem,b:1});
-    if(k.semAnt.length){rows.push({h:'Semestres anteriores'});k.semAnt.forEach(s=>rows.push({l:s.rot,s:`${s.n} contrato${s.n===1?'':'s'}`,v:s.v}))}
-    return {t:'Carteira contratada',v:k.carteiraSem,o:`Valor total dos contratos fechados no ${k.semLabel}.`,c:`Soma do valor dos contratos assinados (ou iniciados) entre ${fd(k.semIni)} e ${fd(k.semFim)}.`,rows,
-      n:'A carteira recomeça do zero a cada semestre, em 1º de janeiro e em 1º de julho.'}}
+    if(k.semAnt.length){rows.push({h:'Previous semesters'});k.semAnt.forEach(s=>rows.push({l:s.rot,s:`${s.n} contract${s.n===1?'':'s'}`,v:s.v}))}
+    return {t:'Contracted backlog',v:k.carteiraSem,o:`Total value of contracts closed in ${k.semLabel}.`,c:`Sum of contracts signed (or started) between ${fd(k.semIni)} and ${fd(k.semFim)}.`,rows,
+      n:'The backlog resets every semester, on January 1 and July 1.'}}
   return null;
 }
 function openInfo(key){
   const d=infoData(key,calc());if(!d)return;
   const root=document.getElementById('modal-root');
   root.innerHTML=`<div class="ov" id="ov"><div class="modal info" role="dialog" aria-modal="true" aria-labelledby="in-t">
-    <div class="in-h"><div><p class="sec-t" style="margin:0 0 4px">Visão geral</p><h2 id="in-t">${esc(d.t)}</h2></div><button class="btn sm" type="button" id="in-x">Fechar</button></div>
+    <div class="in-h"><div><p class="sec-t" style="margin:0 0 4px">Overview</p><h2 id="in-t">${esc(d.t)}</h2></div><button class="btn sm" type="button" id="in-x">Close</button></div>
     <div class="in-v num${d.v<0?' negt':''}">${d.vRaw!=null?esc(d.vRaw):(d.v<0?'− '+R(-d.v):R(d.v))}</div>
-    <p class="in-p"><b>O que é.</b> ${esc(d.o)}</p>
-    <p class="in-p"><b>Como é calculado.</b> ${esc(d.c)}</p>
+    <p class="in-p"><b>What it is.</b> ${esc(d.o)}</p>
+    <p class="in-p"><b>How it is calculated.</b> ${esc(d.c)}</p>
     ${d.rows.length?`<div class="irows">${d.rows.map(r=>r.h?`<p class="blk-t">${esc(r.h)}</p>`:`<div class="irow${r.b?' b':''}"><span>${esc(r.l)}${r.s?`<small>${esc(r.s)}</small>`:''}</span><span class="num${r.v<0?' neg':''}">${r.v<0?'− '+R(-r.v):R(r.v)}</span></div>`).join('')}</div>`:''}
     ${d.n?`<p class="note" style="margin:0;line-height:1.5">${esc(d.n)}</p>`:''}
   </div></div>`;
@@ -778,15 +778,15 @@ function vLanc(k){
   const ls=[...S.lancamentos].sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
   const pn=id=>{const p=S.projetos.find(p=>p.id===id);return p?p.cliente+' · '+p.nome:'—'};
   const cn=id=>{const a=S.contas.find(a=>a.id===id);return a?a.nome:'—'};
-  const taxRows=k.rec.map(x=>`<tr><td class="num">${fd(x.recebidoEm)}</td><td>Taxa FIPAI (${esc(S.config.taxa)}%) sobre ${esc(x.descricao||'parcela')}</td><td>Taxa FIPAI</td><td>${esc(x.proj.cliente)} · ${esc(x.proj.nome)}</td><td class="r num negt">− ${R(taxaC(x))}</td></tr>`).join('');
-  return `<div class="page-h"><div><h2>Custos e lançamentos</h2><p>Despesas pagas ${R(k.custos)}${k.aPagar?' · a pagar '+R(k.aPagar):''} · taxas FIPAI ${R(k.tax)} · outras entradas ${R(k.outras)}</p></div><button class="btn pri w" data-a="lanc-new">+ Novo lançamento</button></div>
+  const taxRows=k.rec.map(x=>`<tr><td class="num">${fd(x.recebidoEm)}</td><td>FIPAI fee (${esc(S.config.taxa)}%) on ${esc(x.descricao||'installment')}</td><td>FIPAI fee</td><td>${esc(x.proj.cliente)} · ${esc(x.proj.nome)}</td><td class="r num negt">− ${R(taxaC(x))}</td></tr>`).join('');
+  return `<div class="page-h"><div><h2>Costs and entries</h2><p>Expenses paid ${R(k.custos)}${k.aPagar?' · to pay '+R(k.aPagar):''} · FIPAI fees ${R(k.tax)} · other income ${R(k.outras)}</p></div><button class="btn pri w" data-a="lanc-new">+ New entry</button></div>
   <section class="card" style="margin-bottom:14px"><div class="tbl-w"><table>
-   <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Projeto</th><th class="r">Valor</th><th class="w"></th></tr></thead>
-   <tbody>${ls.map(l=>`<tr><td class="num">${fd(l.data)}</td><td>${esc(l.descricao)}${l.doc?`<br><span class="note">${esc(l.doc)}</span>`:''}</td><td>${esc(l.categoria)}</td><td>${esc(cn(l.conta))}</td><td>${esc(pn(l.projetoId))}</td><td class="r num ${l.previsto?'':(l.tipo==='saida'?'negt':'pos')}">${l.tipo==='saida'?'−':'+'} ${R(C(l.valor))}${l.previsto?'<br><span class="pill warn">A pagar</span>':''}</td><td class="w"><button class="btn sm ghost" data-a="lanc-edit" data-l="${esc(l.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="7" class="note">Nenhum lançamento.</td></tr>'}</tbody>
+   <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th>Project</th><th class="r">Amount</th><th class="w"></th></tr></thead>
+   <tbody>${ls.map(l=>`<tr><td class="num">${fd(l.data)}</td><td>${esc(l.descricao)}${l.doc?`<br><span class="note">${esc(l.doc)}</span>`:''}</td><td>${esc(l.categoria)}</td><td>${esc(cn(l.conta))}</td><td>${esc(pn(l.projetoId))}</td><td class="r num ${l.previsto?'':(l.tipo==='saida'?'negt':'pos')}">${l.tipo==='saida'?'−':'+'} ${R(C(l.valor))}${l.previsto?'<br><span class="pill warn">To pay</span>':''}</td><td class="w"><button class="btn sm ghost" data-a="lanc-edit" data-l="${esc(l.id)}">Edit</button></td></tr>`).join('')||'<tr><td colspan="7" class="note">No entries.</td></tr>'}</tbody>
   </table></div></section>
-  <section class="card"><div class="pad" style="padding-bottom:0"><p class="sec-t">Taxas retidas pela FIPAI</p><p class="note" style="margin:-6px 0 6px">Calculadas a partir das parcelas recebidas. Para corrigir uma taxa, edite a parcela na aba Projetos.</p></div><div class="tbl-w"><table>
-   <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Projeto</th><th class="r">Valor</th></tr></thead>
-   <tbody>${taxRows||'<tr><td colspan="5" class="note">Nenhuma parcela recebida ainda.</td></tr>'}</tbody></table></div></section>`;
+  <section class="card"><div class="pad" style="padding-bottom:0"><p class="sec-t">Fees withheld by FIPAI</p><p class="note" style="margin:-6px 0 6px">Calculated from received installments. To fix a fee, edit the installment in the Projects tab.</p></div><div class="tbl-w"><table>
+   <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Project</th><th class="r">Amount</th></tr></thead>
+   <tbody>${taxRows||'<tr><td colspan="5" class="note">No installments received yet.</td></tr>'}</tbody></table></div></section>`;
 }
 
 function vPipe(k){
@@ -794,41 +794,41 @@ function vPipe(k){
   const env=S.pipeline.filter(o=>o.etapa==='enviada').sort((a,b)=>String(a.enviadaEm||'').localeCompare(String(b.enviadaEm||'')));
   const dec=S.pipeline.filter(o=>o.etapa==='ganho'||o.etapa==='perdido').sort((a,b)=>String(b.decididoEm||'').localeCompare(String(a.decididoEm||''))).slice(0,10);
   const elab=S.pipeline.filter(o=>o.etapa==='elaboracao'||o.etapa==='prospeccao'||o.etapa==='negociacao');
-  const val=o=>C(o.valorEstimado)?R(C(o.valorEstimado)):'Valor a definir';
-  return `<div class="page-h"><div><h2>Propostas enviadas</h2><p>${env.length?`${env.length} aguardando resposta do cliente${k.pipeVal?' · '+R(k.pipeVal):''}`:'Nenhuma proposta aguardando resposta.'}</p></div><button class="btn pri w" data-a="opp-new">+ Proposta enviada</button></div>
+  const val=o=>C(o.valorEstimado)?R(C(o.valorEstimado)):'Value TBD';
+  return `<div class="page-h"><div><h2>Proposals sent</h2><p>${env.length?`${env.length} awaiting the client's reply${k.pipeVal?' · '+R(k.pipeVal):''}`:'No proposals awaiting a reply.'}</p></div><button class="btn pri w" data-a="opp-new">+ Proposal sent</button></div>
   <section class="card pad" style="margin-bottom:14px">${env.map(o=>{const dd=o.enviadaEm?dias(o.enviadaEm,t):null;
-    return `<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4><span class="note">${o.enviadaEm?`Enviada em ${fd(o.enviadaEm)}${dd>0?` · há ${dd} dia${dd===1?'':'s'}`:''}`:'Data de envio não informada'}${o.responsavel?' · '+esc(o.responsavel):''}${o.previsao?' · '+esc(o.previsao):''}</span></div>
+    return `<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4><span class="note">${o.enviadaEm?`Sent on ${fd(o.enviadaEm)}${dd>0?` · ${dd} day${dd===1?'':'s'} ago`:''}`:'Send date not set'}${o.responsavel?' · '+esc(o.responsavel):''}${o.previsao?' · '+esc(o.previsao):''}</span></div>
       <div class="v num">${val(o)}</div>
-      <div class="acts w"><button class="btn sm okb" data-a="opp-ok" data-o="${esc(o.id)}">Aprovar</button><button class="btn sm" data-a="opp-no" data-o="${esc(o.id)}">Recusar</button><button class="btn sm ghost" data-a="opp-edit" data-o="${esc(o.id)}">Editar</button></div></div>`}).join('')||'<p class="note" style="margin:0">Quando uma proposta for enviada ao cliente, cadastre em "+ Proposta enviada". Ela aparece aqui para aprovar ou recusar.</p>'}</section>
-  ${dec.length?`<section class="card pad" style="margin-bottom:14px"><p class="sec-t">Decididas</p>${dec.map(o=>`<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4><span class="note">${o.etapa==='ganho'?'Aprovada':'Recusada'}${o.decididoEm?' em '+fd(o.decididoEm):''}${o.motivo?' · '+esc(o.motivo):''}${o.etapa==='ganho'&&!o.projetoId?' · contrato ainda não cadastrado':''}</span></div>
-      <div class="v num">${val(o)}<br><span class="pill ${o.etapa==='ganho'?'ok':'red'}">${o.etapa==='ganho'?'Aprovada':'Recusada'}</span></div>
-      <div class="acts w">${o.etapa==='ganho'&&!o.projetoId?`<button class="btn sm" data-a="opp-contrato" data-o="${esc(o.id)}">Adicionar contrato</button>`:''}<button class="btn sm ghost" data-a="opp-reopen" data-o="${esc(o.id)}">Reabrir</button></div></div>`).join('')}</section>`:''}
-  ${elab.length?`<details class="card pad"><summary style="cursor:pointer;font-weight:500">Em elaboração (${elab.length})</summary><div style="margin-top:10px">${elab.map(o=>`<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4>${o.proximoPasso?`<span class="note">${esc(o.proximoPasso)}</span>`:''}</div><div class="v num">${val(o)}</div><div class="acts w"><button class="btn sm" data-a="opp-sent" data-o="${esc(o.id)}">Marcar como enviada</button><button class="btn sm ghost" data-a="opp-edit" data-o="${esc(o.id)}">Editar</button></div></div>`).join('')}</div></details>`:''}`;
+      <div class="acts w"><button class="btn sm okb" data-a="opp-ok" data-o="${esc(o.id)}">Won</button><button class="btn sm" data-a="opp-no" data-o="${esc(o.id)}">Lost</button><button class="btn sm ghost" data-a="opp-edit" data-o="${esc(o.id)}">Edit</button></div></div>`}).join('')||'<p class="note" style="margin:0">When a proposal is sent to a client, add it with "+ Proposal sent". It shows up here to mark as won or lost.</p>'}</section>
+  ${dec.length?`<section class="card pad" style="margin-bottom:14px"><p class="sec-t">Decided</p>${dec.map(o=>`<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4><span class="note">${o.etapa==='ganho'?'Won':'Lost'}${o.decididoEm?' on '+fd(o.decididoEm):''}${o.motivo?' · '+esc(o.motivo):''}${o.etapa==='ganho'&&!o.projetoId?' · contract not added yet':''}</span></div>
+      <div class="v num">${val(o)}<br><span class="pill ${o.etapa==='ganho'?'ok':'red'}">${o.etapa==='ganho'?'Won':'Lost'}</span></div>
+      <div class="acts w">${o.etapa==='ganho'&&!o.projetoId?`<button class="btn sm" data-a="opp-contrato" data-o="${esc(o.id)}">Add contract</button>`:''}<button class="btn sm ghost" data-a="opp-reopen" data-o="${esc(o.id)}">Reopen</button></div></div>`).join('')}</section>`:''}
+  ${elab.length?`<details class="card pad"><summary style="cursor:pointer;font-weight:500">In progress (${elab.length})</summary><div style="margin-top:10px">${elab.map(o=>`<div class="prow"><div style="min-width:0"><span class="cl">${esc(o.cliente)}</span><h4>${esc(o.oportunidade)}</h4>${o.proximoPasso?`<span class="note">${esc(o.proximoPasso)}</span>`:''}</div><div class="v num">${val(o)}</div><div class="acts w"><button class="btn sm" data-a="opp-sent" data-o="${esc(o.id)}">Mark as sent</button><button class="btn sm ghost" data-a="opp-edit" data-o="${esc(o.id)}">Edit</button></div></div>`).join('')}</div></details>`:''}`;
 }
 
 function vContas(k){
   const contas=[...S.contas].sort((a,b)=>(a.ordem||9)-(b.ordem||9));
-  return `<div class="page-h"><div><h2>Caixa</h2><p>Total disponível ${R(k.caixa)}. Atualize o saldo sempre que chegar um extrato novo.</p></div><button class="btn pri w" data-a="conta-new">+ Nova conta</button></div>
+  return `<div class="page-h"><div><h2>Cash</h2><p>Total available ${R(k.caixa)}. Update the balance whenever a new bank statement arrives.</p></div><button class="btn pri w" data-a="conta-new">+ New account</button></div>
   <div class="accs">${contas.map(a=>`<article class="card pad" style="display:flex;flex-direction:column;gap:10px">
-    <div class="proj-h"><div><div class="cl note" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">${a.aprox?'Valor aproximado':'Saldo conferido'}</div><h3 style="margin:2px 0 0;font-size:15px;font-weight:600">${esc(a.nome)}</h3></div>${a.aprox?'<span class="pill warn">Aproximado</span>':'<span class="pill ok">Extrato</span>'}</div>
+    <div class="proj-h"><div><div class="cl note" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">${a.aprox?'Approximate value':'Checked balance'}</div><h3 style="margin:2px 0 0;font-size:15px;font-weight:600">${esc(a.nome)}</h3></div>${a.aprox?'<span class="pill warn">Approximate</span>':'<span class="pill ok">Statement</span>'}</div>
     <div style="font-size:28px;font-weight:700;letter-spacing:-.6px" class="num">${R(C(a.saldo))}</div>
-    <span class="note">${esc(a.detalhe||'')}${a.detalhe?' · ':''}atualizado em ${fd(a.dataRef)}</span>
+    <span class="note">${esc(a.detalhe||'')}${a.detalhe?' · ':''}updated on ${fd(a.dataRef)}</span>
     ${a.obs?`<div class="obs">${esc(a.obs)}</div>`:''}
-    <div class="w"><button class="btn sm" data-a="conta-edit" data-c="${esc(a.id)}">Atualizar saldo</button></div></article>`).join('')||'<div class="card pad note">Nenhuma conta cadastrada.</div>'}</div>
-  ${k.conf?`<div style="margin-top:14px">${k.conf.dif===0?`<div class="check ok"><span>✓</span><span><b>A conta FIPAI bate com os lançamentos.</b> ${R(k.conf.esp)} esperados, ${R(k.conf.inf)} no extrato.</span></div>`:`<div class="check warn"><span>!</span><span><b>Diferença de ${R(Math.abs(k.conf.dif))} na conta FIPAI.</b> Lançamentos: ${R(k.conf.esp)}. Extrato: ${R(k.conf.inf)}.</span></div>`}</div>`:''}
-  <section class="card pad" style="margin-top:14px"><p class="sec-t">Configuração</p><p class="note" style="margin:0 0 10px">Taxa retida pela FIPAI sobre cada recebimento: <b>${esc(S.config.taxa)}%</b>.</p><button class="btn sm w" data-a="cfg-edit">Alterar taxa</button></section>`;
+    <div class="w"><button class="btn sm" data-a="conta-edit" data-c="${esc(a.id)}">Update balance</button></div></article>`).join('')||'<div class="card pad note">No accounts yet.</div>'}</div>
+  ${k.conf?`<div style="margin-top:14px">${k.conf.dif===0?`<div class="check ok"><span>✓</span><span><b>The FIPAI account matches the entries.</b> ${R(k.conf.esp)} expected, ${R(k.conf.inf)} on the statement.</span></div>`:`<div class="check warn"><span>!</span><span><b>${R(Math.abs(k.conf.dif))} difference in the FIPAI account.</b> Entries: ${R(k.conf.esp)}. Statement: ${R(k.conf.inf)}.</span></div>`}</div>`:''}
+  <section class="card pad" style="margin-top:14px"><p class="sec-t">Settings</p><p class="note" style="margin:0 0 10px">Fee FIPAI withholds from each receipt: <b>${esc(S.config.taxa)}%</b>.</p><button class="btn sm w" data-a="cfg-edit">Change fee</button></section>`;
 }
 
 function vHist(){
   const ls=[...S.log].sort((a,b)=>String(b.em).localeCompare(String(a.em))).slice(0,150);
-  return `<div class="page-h"><div><h2>Histórico</h2><p>Toda alteração feita pelo Financeiro fica registrada aqui.</p></div></div>
-  <section class="card pad">${ls.length?`<div class="list">${ls.map(l=>{const d=new Date(l.em);const ds=isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    return `<div class="li" style="grid-template-columns:130px minmax(0,1fr)"><span class="d num">${esc(ds)}</span><span class="t">${esc(l.acao)}<br><span class="s" data-uid="${esc(l.quem||'')}">${l.quem?'…':'Carga inicial'}</span></span></div>`}).join('')}</div>`:'<p class="note">Nenhuma alteração registrada ainda.</p>'}</section>`;
+  return `<div class="page-h"><div><h2>History</h2><p>Every change the Finance team makes is logged here.</p></div></div>
+  <section class="card pad">${ls.length?`<div class="list">${ls.map(l=>{const d=new Date(l.em);const ds=isNaN(d)?'':d.toLocaleString('en-US',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    return `<div class="li" style="grid-template-columns:130px minmax(0,1fr)"><span class="d num">${esc(ds)}</span><span class="t">${esc(l.acao)}<br><span class="s" data-uid="${esc(l.quem||'')}">${l.quem?'…':'Initial load'}</span></span></div>`}).join('')}</div>`:'<p class="note">No changes logged yet.</p>'}</section>`;
 }
 async function fillHistNames(){
   if(!user)return;const els=[...document.querySelectorAll('[data-uid]')].filter(e=>e.dataset.uid);if(!els.length)return;
   const ps=await user.profiles([...new Set(els.map(e=>e.dataset.uid))]);
-  els.forEach(e=>{const p=ps[e.dataset.uid];e.textContent=p&&p.name?p.name:'Alguém do Financeiro'});
+  els.forEach(e=>{const p=ps[e.dataset.uid];e.textContent=p&&p.name?p.name:'Someone from Finance'});
 }
 
 /* ---------- formulários ---------- */
@@ -844,25 +844,25 @@ function openForm(o){
     else inp=`<input id="${id}" name="${f.k}" type="${f.type==='number'?'number':f.type||'text'}"${f.type==='number'?' step="0.01" inputmode="decimal"':''} value="${esc(val)}"${f.ph?` placeholder="${esc(f.ph)}"`:''}>`;
     return `<div class="${cls}"><label for="${id}">${esc(f.label)}${f.req?' *':''}</label>${inp}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}</div>`}).join('')}</div>
     <div class="err" id="merr"></div>
-    <div class="m-act">${o.onDelete?'<button type="button" class="btn ghost danger" id="mdel">Excluir</button>':''}<span class="sp"></span><button type="button" class="btn" id="mcan">Cancelar</button><button type="submit" class="btn pri" id="msave">Salvar</button></div></form></div>`;
+    <div class="m-act">${o.onDelete?'<button type="button" class="btn ghost danger" id="mdel">Delete</button>':''}<span class="sp"></span><button type="button" class="btn" id="mcan">Cancel</button><button type="submit" class="btn pri" id="msave">Save</button></div></form></div>`;
   const close=()=>{root.innerHTML=''};
   document.getElementById('mcan').onclick=close;
   document.getElementById('ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')close()});
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
   const err=document.getElementById('merr');
   const del=document.getElementById('mdel');
-  if(del){let armed=false;del.onclick=async()=>{if(!armed){armed=true;del.textContent='Confirmar exclusão';return}del.disabled=true;try{await o.onDelete();close();toast('Excluído')}catch(e){err.textContent=msgErr(e);del.disabled=false}}}
+  if(del){let armed=false;del.onclick=async()=>{if(!armed){armed=true;del.textContent='Confirm delete';return}del.disabled=true;try{await o.onDelete();close();toast('Deleted')}catch(e){err.textContent=msgErr(e);del.disabled=false}}}
   document.getElementById('mf').onsubmit=async e=>{e.preventDefault();const out={};
     for(const f of o.fields){const el=document.getElementById('f_'+f.k);let x=f.type==='checkbox'?el.checked:el.value.trim();
       if(f.type==='number')x=x===''?null:Number(String(x).replace(',','.'));
-      if(f.req&&(x===''||x===null||(f.type==='number'&&isNaN(x)))){err.textContent=`Preencha o campo "${f.label}".`;el.focus();return}
-      if(f.type==='number'&&x!==null&&isNaN(x)){err.textContent=`"${f.label}" precisa ser um número.`;el.focus();return}
+      if(f.req&&(x===''||x===null||(f.type==='number'&&isNaN(x)))){err.textContent=`Fill in "${f.label}".`;el.focus();return}
+      if(f.type==='number'&&x!==null&&isNaN(x)){err.textContent=`"${f.label}" must be a number.`;el.focus();return}
       out[f.k]=x}
-    const b=document.getElementById('msave');b.disabled=true;b.textContent='Salvando…';
-    try{await o.onSave(out);close();toast('Salvo')}catch(e2){err.textContent=msgErr(e2);b.disabled=false;b.textContent='Salvar'}};
+    const b=document.getElementById('msave');b.disabled=true;b.textContent='Saving…';
+    try{await o.onSave(out);close();toast('Saved')}catch(e2){err.textContent=msgErr(e2);b.disabled=false;b.textContent='Save'}};
   const first=root.querySelector('input,select,textarea');if(first)first.focus();
 }
-function msgErr(e){const c=e&&e.code;if(c==='invalid_argument')return 'Não foi possível salvar. Só quem é do Financeiro (Editor desta página) pode alterar os dados.';if(c==='quota_exceeded')return 'O banco de dados está cheio. Apague lançamentos antigos e tente de novo.';return 'Não foi possível salvar agora. Tente de novo em alguns segundos.'}
+function msgErr(e){const c=e&&e.code;if(c==='invalid_argument')return 'Could not save. Only the Finance team (editors of this page) can change data.';if(c==='quota_exceeded')return 'The database is full. Delete old entries and try again.';return 'Could not save right now. Try again in a few seconds.'}
 
 async function save(col,id,data,acao){
   await db.collection(col).doc(id).set(data);
@@ -875,77 +875,77 @@ async function remove(col,id,acao){
 const clean=o=>{const r={};Object.keys(o).forEach(k=>{if(k!=='id'&&k!=='proj')r[k]=o[k]});return r};
 
 const projFields=[
-  {k:'cliente',label:'Cliente',req:1},{k:'nome',label:'Projeto',req:1},
-  {k:'valorTotal',label:'Valor do contrato (R$)',type:'number',req:1},
-  {k:'status',label:'Situação',type:'select',options:Object.entries(ST_PROJ).map(([k,v])=>[k,v[0]])},
-  {k:'inicio',label:'Início',type:'date'},{k:'fimPrevisto',label:'Entrega prevista',type:'date'},
-  {k:'obs',label:'Observações',type:'textarea',full:1}];
+  {k:'cliente',label:'Client',req:1},{k:'nome',label:'Project',req:1},
+  {k:'valorTotal',label:'Contract value (R$)',type:'number',req:1},
+  {k:'status',label:'Status',type:'select',options:Object.entries(ST_PROJ).map(([k,v])=>[k,v[0]])},
+  {k:'inicio',label:'Start',type:'date'},{k:'fimPrevisto',label:'Due date',type:'date'},
+  {k:'obs',label:'Notes',type:'textarea',full:1}];
 const parcFields=()=>[
-  {k:'descricao',label:'Descrição',req:1,full:1,ph:'2ª parcela (20%) — meio do projeto'},
-  {k:'conta',label:'Conta onde o dinheiro entra',type:'select',full:1,options:S.contas.map(a=>[a.id,a.nome])},
-  {k:'valor',label:'Valor (R$)',type:'number',req:1},{k:'vencimento',label:'Vencimento',type:'date'},
-  {k:'estimada',label:'Data de vencimento estimada',type:'checkbox',full:1},
-  {k:'condicao',label:'Condição do contrato',full:1,ph:'5 dias úteis após a entrega do relatório'},
-  {k:'recebidoEm',label:'Recebida em',type:'date',hint:'Deixe vazio enquanto não for paga'},
-  {k:'taxa',label:'Taxa FIPAI (R$)',type:'number',hint:'Vazio = calcula pela taxa padrão'},
-  {k:'doc',label:'Nº do documento FIPAI',full:1}];
+  {k:'descricao',label:'Description',req:1,full:1,ph:'2nd installment (20%), mid-project'},
+  {k:'conta',label:'Account the money goes into',type:'select',full:1,options:S.contas.map(a=>[a.id,a.nome])},
+  {k:'valor',label:'Amount (R$)',type:'number',req:1},{k:'vencimento',label:'Due date',type:'date'},
+  {k:'estimada',label:'Estimated due date',type:'checkbox',full:1},
+  {k:'condicao',label:'Contract condition',full:1,ph:'5 business days after the report is delivered'},
+  {k:'recebidoEm',label:'Received on',type:'date',hint:'Leave empty until it is paid'},
+  {k:'taxa',label:'FIPAI fee (R$)',type:'number',hint:'Empty = uses the default rate'},
+  {k:'doc',label:'FIPAI document no.',full:1}];
 const lancFields=()=>[
-  {k:'tipo',label:'Tipo',type:'select',options:[['saida','Saída (custo)'],['entrada','Entrada']]},
-  {k:'data',label:'Data',type:'date',req:1},
-  {k:'descricao',label:'Descrição',req:1,full:1},
-  {k:'valor',label:'Valor (R$)',type:'number',req:1},
-  {k:'categoria',label:'Categoria',type:'select',options:[...CATS_S,...CATS_E].map(c=>[c,c])},
-  {k:'conta',label:'Conta',type:'select',options:S.contas.map(a=>[a.id,a.nome])},
-  {k:'projetoId',label:'Projeto',type:'select',options:[['','Nenhum'],...S.projetos.map(p=>[p.id,p.cliente+' · '+p.nome])]},
-  {k:'doc',label:'Documento / requisição',full:1},
-  {k:'previsto',label:'Ainda não foi pago (custo previsto)',type:'checkbox',full:1}];
+  {k:'tipo',label:'Type',type:'select',options:[['saida','Outflow (cost)'],['entrada','Inflow']]},
+  {k:'data',label:'Date',type:'date',req:1},
+  {k:'descricao',label:'Description',req:1,full:1},
+  {k:'valor',label:'Amount (R$)',type:'number',req:1},
+  {k:'categoria',label:'Category',type:'select',options:[...CATS_S,...CATS_E].map(c=>[c,c])},
+  {k:'conta',label:'Account',type:'select',options:S.contas.map(a=>[a.id,a.nome])},
+  {k:'projetoId',label:'Project',type:'select',options:[['','None'],...S.projetos.map(p=>[p.id,p.cliente+' · '+p.nome])]},
+  {k:'doc',label:'Document / request',full:1},
+  {k:'previsto',label:'Not paid yet (expected cost)',type:'checkbox',full:1}];
 const oppFields=[
-  {k:'cliente',label:'Cliente',req:1},{k:'oportunidade',label:'Proposta',req:1},
-  {k:'etapa',label:'Situação',type:'select',options:[...ETAPAS,...ETAPA_OUT]},
-  {k:'enviadaEm',label:'Enviada em',type:'date'},
-  {k:'valorEstimado',label:'Valor da proposta (R$)',type:'number',hint:'Vazio = a definir'},
-  {k:'previsao',label:'Previsão',ph:'Execução em jan/2027'},{k:'responsavel',label:'Responsável'},
-  {k:'proximoPasso',label:'Próximo passo',type:'textarea',full:1}];
+  {k:'cliente',label:'Client',req:1},{k:'oportunidade',label:'Proposal',req:1},
+  {k:'etapa',label:'Status',type:'select',options:[...ETAPAS,...ETAPA_OUT]},
+  {k:'enviadaEm',label:'Sent on',type:'date'},
+  {k:'valorEstimado',label:'Proposal value (R$)',type:'number',hint:'Empty = TBD'},
+  {k:'previsao',label:'Timeline',ph:'Delivery in Jan 2027'},{k:'responsavel',label:'Owner'},
+  {k:'proximoPasso',label:'Next step',type:'textarea',full:1}];
 const contaFields=[
-  {k:'nome',label:'Nome da conta',req:1,full:1},{k:'saldo',label:'Saldo (R$)',type:'number',req:1},
-  {k:'dataRef',label:'Data do saldo',type:'date',req:1},{k:'aprox',label:'Valor aproximado (ainda sem extrato)',type:'checkbox',full:1},
-  {k:'detalhe',label:'Detalhe',full:1},{k:'obs',label:'Observações',type:'textarea',full:1}];
+  {k:'nome',label:'Account name',req:1,full:1},{k:'saldo',label:'Balance (R$)',type:'number',req:1},
+  {k:'dataRef',label:'Balance date',type:'date',req:1},{k:'aprox',label:'Approximate value (no statement yet)',type:'checkbox',full:1},
+  {k:'detalhe',label:'Detail',full:1},{k:'obs',label:'Notes',type:'textarea',full:1}];
 
 function act(e){
   const b=e.target.closest('[data-a]');if(!b)return;
   if(!canWrite)return;
   const a=b.dataset.a,P=id=>S.projetos.find(p=>p.id===id);
-  if(a==='proj-new')openForm({title:'Novo projeto',fields:projFields,values:{status:'andamento',inicio:hoje()},onSave:d=>save('projetos',slug(d.cliente+' '+d.nome),Object.assign(d,{parcelas:[]}),`Criou o projeto ${d.cliente} · ${d.nome}`)});
-  if(a==='proj-edit'){const p=P(b.dataset.p);openForm({title:'Editar projeto',fields:projFields,values:p,onSave:d=>save('projetos',p.id,Object.assign(clean(p),d),`Editou o projeto ${d.cliente} · ${d.nome}`),onDelete:()=>remove('projetos',p.id,`Excluiu o projeto ${p.cliente} · ${p.nome}`)})}
-  if(a==='parc-new'){const p=P(b.dataset.p);openForm({title:'Nova parcela',intro:`${p.cliente} · ${p.nome}`,fields:parcFields(),values:{},onSave:d=>{const pr=[...(p.parcelas||[]),Object.assign({id:'p'+Date.now().toString(36)},norm(d))];return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Adicionou parcela "${d.descricao}" em ${p.cliente}`)}})}
-  if(a==='parc-edit'){const p=P(b.dataset.p);const x=(p.parcelas||[]).find(x=>x.id===b.dataset.x);openForm({title:'Editar parcela',intro:`${p.cliente} · ${p.nome}`,fields:parcFields(),values:x,
-    onSave:d=>{const pr=(p.parcelas||[]).map(y=>y.id===x.id?Object.assign({id:x.id},norm(d)):y);return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Editou "${d.descricao}" de ${p.cliente}`)},
-    onDelete:()=>save('projetos',p.id,Object.assign(clean(p),{parcelas:(p.parcelas||[]).filter(y=>y.id!==x.id)}),`Excluiu "${x.descricao}" de ${p.cliente}`)})}
-  if(a==='parc-rec'){const p=P(b.dataset.p);const x=(p.parcelas||[]).find(x=>x.id===b.dataset.x);openForm({title:'Registrar recebimento',intro:`${p.cliente} · ${x.descricao} · ${R(C(x.valor))}`,
-    fields:[{k:'recebidoEm',label:'Recebida em',type:'date',req:1},{k:'taxa',label:'Taxa FIPAI (R$)',type:'number',hint:'Confira no extrato da FIPAI'},{k:'doc',label:'Nº do documento FIPAI'}],
+  if(a==='proj-new')openForm({title:'New project',fields:projFields,values:{status:'andamento',inicio:hoje()},onSave:d=>save('projetos',slug(d.cliente+' '+d.nome),Object.assign(d,{parcelas:[]}),`Created project ${d.cliente} · ${d.nome}`)});
+  if(a==='proj-edit'){const p=P(b.dataset.p);openForm({title:'Edit project',fields:projFields,values:p,onSave:d=>save('projetos',p.id,Object.assign(clean(p),d),`Edited project ${d.cliente} · ${d.nome}`),onDelete:()=>remove('projetos',p.id,`Deleted project ${p.cliente} · ${p.nome}`)})}
+  if(a==='parc-new'){const p=P(b.dataset.p);openForm({title:'New installment',intro:`${p.cliente} · ${p.nome}`,fields:parcFields(),values:{},onSave:d=>{const pr=[...(p.parcelas||[]),Object.assign({id:'p'+Date.now().toString(36)},norm(d))];return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Added installment "${d.descricao}" to ${p.cliente}`)}})}
+  if(a==='parc-edit'){const p=P(b.dataset.p);const x=(p.parcelas||[]).find(x=>x.id===b.dataset.x);openForm({title:'Edit installment',intro:`${p.cliente} · ${p.nome}`,fields:parcFields(),values:x,
+    onSave:d=>{const pr=(p.parcelas||[]).map(y=>y.id===x.id?Object.assign({id:x.id},norm(d)):y);return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Edited "${d.descricao}" for ${p.cliente}`)},
+    onDelete:()=>save('projetos',p.id,Object.assign(clean(p),{parcelas:(p.parcelas||[]).filter(y=>y.id!==x.id)}),`Deleted "${x.descricao}" for ${p.cliente}`)})}
+  if(a==='parc-rec'){const p=P(b.dataset.p);const x=(p.parcelas||[]).find(x=>x.id===b.dataset.x);openForm({title:'Record receipt',intro:`${p.cliente} · ${x.descricao} · ${R(C(x.valor))}`,
+    fields:[{k:'recebidoEm',label:'Received on',type:'date',req:1},{k:'taxa',label:'FIPAI fee (R$)',type:'number',hint:'Check the FIPAI statement'},{k:'doc',label:'FIPAI document no.'}],
     values:{recebidoEm:hoje(),taxa:(taxaC(x)/100).toFixed(2),doc:x.doc||''},
-    onSave:d=>{const pr=(p.parcelas||[]).map(y=>y.id===x.id?Object.assign({},y,norm(d)):y);return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Registrou recebimento de ${R(C(x.valor))} de ${p.cliente}`)}})}
-  if(a==='lanc-new')openForm({title:'Novo lançamento',fields:lancFields(),values:{tipo:'saida',data:hoje(),conta:'fipai',categoria:'Custo de projeto'},onSave:d=>save('lancamentos',slug(d.descricao),norm(d),`Lançou ${d.tipo==='saida'?'custo':'entrada'} de ${R(C(d.valor))}: ${d.descricao}`)});
-  if(a==='custo-new'){const p=P(b.dataset.p);openForm({title:'Novo custo do projeto',intro:`${p.cliente} · ${p.nome}`,fields:lancFields(),values:{tipo:'saida',data:hoje(),conta:'fipai',categoria:'Custo de projeto',projetoId:p.id,previsto:true},onSave:d=>save('lancamentos',slug(d.descricao),norm(d),`Lançou custo ${d.previsto?'previsto':'pago'} de ${R(C(d.valor))} em ${p.cliente}: ${d.descricao}`)})}
-  if(a==='lanc-pago'){const l=S.lancamentos.find(l=>l.id===b.dataset.l);openForm({title:'Registrar pagamento',intro:`${l.descricao} · ${R(C(l.valor))}`,fields:[{k:'data',label:'Pago em',type:'date',req:1},{k:'valor',label:'Valor pago (R$)',type:'number',req:1},{k:'conta',label:'Conta',type:'select',options:S.contas.map(a=>[a.id,a.nome])},{k:'doc',label:'Documento / requisição'}],values:{data:hoje(),valor:l.valor,conta:l.conta||'fipai',doc:l.doc||''},onSave:d=>save('lancamentos',l.id,Object.assign(clean(l),norm(d),{previsto:false}),`Registrou pagamento de ${R(C(d.valor))}: ${l.descricao}`)})}
-  if(a==='lanc-edit'){const l=S.lancamentos.find(l=>l.id===b.dataset.l);openForm({title:'Editar lançamento',fields:lancFields(),values:l,onSave:d=>save('lancamentos',l.id,norm(d),`Editou o lançamento: ${d.descricao}`),onDelete:()=>remove('lancamentos',l.id,`Excluiu o lançamento: ${l.descricao}`)})}
-  if(a==='opp-new')openForm({title:'Nova proposta enviada',fields:oppFields,values:{etapa:'enviada',enviadaEm:hoje()},onSave:d=>save('pipeline',slug(d.cliente+' '+d.oportunidade),Object.assign(norm(d),{atualizadoEm:hoje()}),`Registrou a proposta ${d.cliente} · ${d.oportunidade}`)});
+    onSave:d=>{const pr=(p.parcelas||[]).map(y=>y.id===x.id?Object.assign({},y,norm(d)):y);return save('projetos',p.id,Object.assign(clean(p),{parcelas:pr}),`Recorded receipt of ${R(C(x.valor))} from ${p.cliente}`)}})}
+  if(a==='lanc-new')openForm({title:'New entry',fields:lancFields(),values:{tipo:'saida',data:hoje(),conta:'fipai',categoria:'Project cost'},onSave:d=>save('lancamentos',slug(d.descricao),norm(d),`Entered ${d.tipo==='saida'?'cost':'income'} of ${R(C(d.valor))}: ${d.descricao}`)});
+  if(a==='custo-new'){const p=P(b.dataset.p);openForm({title:'New project cost',intro:`${p.cliente} · ${p.nome}`,fields:lancFields(),values:{tipo:'saida',data:hoje(),conta:'fipai',categoria:'Project cost',projetoId:p.id,previsto:true},onSave:d=>save('lancamentos',slug(d.descricao),norm(d),`Entered ${d.previsto?'expected':'paid'} cost of ${R(C(d.valor))} for ${p.cliente}: ${d.descricao}`)})}
+  if(a==='lanc-pago'){const l=S.lancamentos.find(l=>l.id===b.dataset.l);openForm({title:'Record payment',intro:`${l.descricao} · ${R(C(l.valor))}`,fields:[{k:'data',label:'Paid on',type:'date',req:1},{k:'valor',label:'Amount paid (R$)',type:'number',req:1},{k:'conta',label:'Account',type:'select',options:S.contas.map(a=>[a.id,a.nome])},{k:'doc',label:'Document / request'}],values:{data:hoje(),valor:l.valor,conta:l.conta||'fipai',doc:l.doc||''},onSave:d=>save('lancamentos',l.id,Object.assign(clean(l),norm(d),{previsto:false}),`Recorded payment of ${R(C(d.valor))}: ${l.descricao}`)})}
+  if(a==='lanc-edit'){const l=S.lancamentos.find(l=>l.id===b.dataset.l);openForm({title:'Edit entry',fields:lancFields(),values:l,onSave:d=>save('lancamentos',l.id,norm(d),`Edited entry: ${d.descricao}`),onDelete:()=>remove('lancamentos',l.id,`Deleted entry: ${l.descricao}`)})}
+  if(a==='opp-new')openForm({title:'New proposal sent',fields:oppFields,values:{etapa:'enviada',enviadaEm:hoje()},onSave:d=>save('pipeline',slug(d.cliente+' '+d.oportunidade),Object.assign(norm(d),{atualizadoEm:hoje()}),`Added proposal ${d.cliente} · ${d.oportunidade}`)});
   const O=()=>S.pipeline.find(o=>o.id===b.dataset.o);
-  if(a==='opp-ok'){const o=O();save('pipeline',o.id,Object.assign(clean(o),{etapa:'ganho',decididoEm:hoje(),motivo:null,atualizadoEm:hoje()}),`Aprovou a proposta ${o.cliente} · ${o.oportunidade}`).then(()=>perguntaContrato(o)).catch(e=>toast(msgErr(e)))}
-  if(a==='opp-no'){const o=O();openForm({title:'Recusar proposta',intro:`${o.cliente} · ${o.oportunidade}`,fields:[{k:'motivo',label:'Motivo (opcional)',type:'textarea',full:1}],values:{},onSave:d=>save('pipeline',o.id,Object.assign(clean(o),{etapa:'perdido',decididoEm:hoje(),motivo:d.motivo||null,atualizadoEm:hoje()}),`Recusou a proposta ${o.cliente} · ${o.oportunidade}`)})}
-  if(a==='opp-reopen'){const o=O();save('pipeline',o.id,Object.assign(clean(o),{etapa:'enviada',decididoEm:null,motivo:null,atualizadoEm:hoje()}),`Reabriu a proposta ${o.cliente} · ${o.oportunidade}`).then(()=>toast('Proposta reaberta')).catch(e=>toast(msgErr(e)))}
-  if(a==='opp-sent'){const o=O();openForm({title:'Marcar como enviada',intro:`${o.cliente} · ${o.oportunidade}`,fields:[{k:'enviadaEm',label:'Enviada em',type:'date',req:1},{k:'valorEstimado',label:'Valor da proposta (R$)',type:'number'}],values:{enviadaEm:hoje(),valorEstimado:o.valorEstimado},onSave:d=>save('pipeline',o.id,Object.assign(clean(o),norm(d),{etapa:'enviada',atualizadoEm:hoje()}),`Marcou como enviada a proposta ${o.cliente} · ${o.oportunidade}`)})}
+  if(a==='opp-ok'){const o=O();save('pipeline',o.id,Object.assign(clean(o),{etapa:'ganho',decididoEm:hoje(),motivo:null,atualizadoEm:hoje()}),`Marked proposal as won: ${o.cliente} · ${o.oportunidade}`).then(()=>perguntaContrato(o)).catch(e=>toast(msgErr(e)))}
+  if(a==='opp-no'){const o=O();openForm({title:'Mark proposal as lost',intro:`${o.cliente} · ${o.oportunidade}`,fields:[{k:'motivo',label:'Reason (optional)',type:'textarea',full:1}],values:{},onSave:d=>save('pipeline',o.id,Object.assign(clean(o),{etapa:'perdido',decididoEm:hoje(),motivo:d.motivo||null,atualizadoEm:hoje()}),`Marked proposal as lost: ${o.cliente} · ${o.oportunidade}`)})}
+  if(a==='opp-reopen'){const o=O();save('pipeline',o.id,Object.assign(clean(o),{etapa:'enviada',decididoEm:null,motivo:null,atualizadoEm:hoje()}),`Reopened proposal ${o.cliente} · ${o.oportunidade}`).then(()=>toast('Proposal reopened')).catch(e=>toast(msgErr(e)))}
+  if(a==='opp-sent'){const o=O();openForm({title:'Mark as sent',intro:`${o.cliente} · ${o.oportunidade}`,fields:[{k:'enviadaEm',label:'Sent on',type:'date',req:1},{k:'valorEstimado',label:'Proposal value (R$)',type:'number'}],values:{enviadaEm:hoje(),valorEstimado:o.valorEstimado},onSave:d=>save('pipeline',o.id,Object.assign(clean(o),norm(d),{etapa:'enviada',atualizadoEm:hoje()}),`Marked proposal as sent: ${o.cliente} · ${o.oportunidade}`)})}
   if(a==='opp-contrato'){irParaContrato(O())}
-  if(a==='opp-edit'){const o=S.pipeline.find(o=>o.id===b.dataset.o);openForm({title:'Editar proposta',fields:oppFields,values:o,onSave:d=>save('pipeline',o.id,Object.assign(clean(o),norm(d),{atualizadoEm:hoje()}),`Editou a proposta ${d.cliente} · ${d.oportunidade}`),onDelete:()=>remove('pipeline',o.id,`Excluiu a oportunidade ${o.cliente} · ${o.oportunidade}`)})}
-  if(a==='conta-new')openForm({title:'Nova conta',fields:contaFields,values:{dataRef:hoje()},onSave:d=>save('contas',slug(d.nome),Object.assign(norm(d),{ordem:S.contas.length+1}),`Criou a conta ${d.nome} com ${R(C(d.saldo))}`)});
-  if(a==='conta-edit'){const c=S.contas.find(c=>c.id===b.dataset.c);openForm({title:'Atualizar saldo',fields:contaFields,values:Object.assign({},c,{dataRef:hoje()}),onSave:d=>save('contas',c.id,Object.assign(clean(c),norm(d)),`Atualizou o saldo de ${d.nome}: ${R(C(c.saldo))} → ${R(C(d.saldo))}`),onDelete:c.id==='fipai'?null:()=>remove('contas',c.id,`Excluiu a conta ${c.nome}`)})}
-  if(a==='cfg-edit')openForm({title:'Taxa da FIPAI',fields:[{k:'taxa',label:'Taxa sobre cada recebimento (%)',type:'number',req:1}],values:S.config,onSave:d=>save('config','geral',{taxa:d.taxa},`Alterou a taxa da FIPAI para ${d.taxa}%`)});
+  if(a==='opp-edit'){const o=S.pipeline.find(o=>o.id===b.dataset.o);openForm({title:'Edit proposal',fields:oppFields,values:o,onSave:d=>save('pipeline',o.id,Object.assign(clean(o),norm(d),{atualizadoEm:hoje()}),`Edited proposal ${d.cliente} · ${d.oportunidade}`),onDelete:()=>remove('pipeline',o.id,`Deleted opportunity ${o.cliente} · ${o.oportunidade}`)})}
+  if(a==='conta-new')openForm({title:'New account',fields:contaFields,values:{dataRef:hoje()},onSave:d=>save('contas',slug(d.nome),Object.assign(norm(d),{ordem:S.contas.length+1}),`Created account ${d.nome} with ${R(C(d.saldo))}`)});
+  if(a==='conta-edit'){const c=S.contas.find(c=>c.id===b.dataset.c);openForm({title:'Update balance',fields:contaFields,values:Object.assign({},c,{dataRef:hoje()}),onSave:d=>save('contas',c.id,Object.assign(clean(c),norm(d)),`Updated ${d.nome} balance: ${R(C(c.saldo))} → ${R(C(d.saldo))}`),onDelete:c.id==='fipai'?null:()=>remove('contas',c.id,`Deleted account ${c.nome}`)})}
+  if(a==='cfg-edit')openForm({title:'FIPAI fee',fields:[{k:'taxa',label:'Fee on each receipt (%)',type:'number',req:1}],values:S.config,onSave:d=>save('config','geral',{taxa:d.taxa},`Changed the FIPAI fee to ${d.taxa}%`)});
 }
 function irParaContrato(o){if(!o)return;resetNV();NV.prefill={oppId:o.id,cliente:o.cliente||'',nome:o.oportunidade||'',valor:Number(o.valorEstimado)||null};document.getElementById('modal-root').innerHTML='';location.hash='novo';if(curView()==='novo'){const v=document.getElementById('view');v.innerHTML='<div id="nv-root"></div>';renderNovo()}}
 function perguntaContrato(o){
   const root=document.getElementById('modal-root');
-  root.innerHTML=`<div class="ov" id="ov"><div class="modal" role="dialog" aria-labelledby="pc-t"><h2 id="pc-t">Proposta aprovada</h2><p style="margin:0">${esc(o.cliente)} · ${esc(o.oportunidade)} foi marcada como aprovada. Quer cadastrar o contrato assinado agora? O sistema monta o projeto, as parcelas e os custos.</p><div class="m-act"><button class="btn" type="button" id="pc-no">Depois</button><button class="btn pri" type="button" id="pc-ok">Adicionar contrato</button></div></div></div>`;
-  document.getElementById('pc-no').onclick=()=>{root.innerHTML='';toast('Proposta aprovada')};
+  root.innerHTML=`<div class="ov" id="ov"><div class="modal" role="dialog" aria-labelledby="pc-t"><h2 id="pc-t">Proposal won</h2><p style="margin:0">${esc(o.cliente)} · ${esc(o.oportunidade)} was marked as won. Add the signed contract now? The system builds the project, installments and costs.</p><div class="m-act"><button class="btn" type="button" id="pc-no">Later</button><button class="btn pri" type="button" id="pc-ok">Add contract</button></div></div></div>`;
+  document.getElementById('pc-no').onclick=()=>{root.innerHTML='';toast('Proposal won')};
   document.getElementById('pc-ok').onclick=()=>irParaContrato(o);
   document.getElementById('pc-ok').focus();
 }
@@ -990,7 +990,7 @@ Regras:
 - Confira se a soma das parcelas bate com o valor total; se não bater, avise em "alertas".
 
 ${txt.slice(0,90000)}`}
-function vazio(){return {cliente:'',nome:'',valorTotal:null,assinadoEm:null,inicio:hoje(),fimPrevisto:null,status:'andamento',parcelas:[{descricao:'Parcela única',valor:null,vencimento:null,estimada:false,condicao:''}],custos:[],composicao:null,obs:'',alertas:[]}}
+function vazio(){return {cliente:'',nome:'',valorTotal:null,assinadoEm:null,inicio:hoje(),fimPrevisto:null,status:'andamento',parcelas:[{descricao:'Single installment',valor:null,vencimento:null,estimada:false,condicao:''}],custos:[],composicao:null,obs:'',alertas:[]}}
 function normData(d){
   d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   const num=v=>{if(v===null||v===undefined||v==='')return null;const n=typeof v==='number'?v:Number(String(v).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?Math.round(n*100)/100:null};
@@ -1004,37 +1004,37 @@ function normData(d){
     obs:str(d.obs,1200),alertas:arr(d.alertas).slice(0,10).map(x=>str(x,300)).filter(Boolean)};
 }
 function errIA(e){const c=e&&e.code;
-  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled')return 'A leitura automática não foi autorizada nesta visualização. Confira e preencha os dados abaixo à mão.';
-  if(c==='rate_limited')return 'Muitas leituras seguidas. Espere alguns minutos e tente de novo, ou preencha à mão.';
-  if(c==='prompt_too_large')return 'O contrato é grande demais para ler de uma vez. Preencha os dados à mão.';
-  if(c==='invalid_json'||c==='empty_completion')return 'Não consegui organizar a leitura deste contrato. Tente de novo ou preencha à mão.';
-  return 'A leitura falhou. Tente de novo ou preencha os dados à mão.'}
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled')return 'Automatic reading is not enabled in this view. Check and fill in the fields below by hand.';
+  if(c==='rate_limited')return 'Too many reads in a row. Wait a few minutes and try again, or fill it in by hand.';
+  if(c==='prompt_too_large')return 'The contract is too long to read at once. Fill in the fields by hand.';
+  if(c==='invalid_json'||c==='empty_completion')return 'Could not structure this contract. Try again or fill it in by hand.';
+  return 'Reading failed. Try again or fill in the fields by hand.'}
 async function lerComIA(){
-  if(!sample){NV.err='A leitura automática não está disponível agora. Confira e preencha os dados abaixo à mão.';NV.data=vazio();NV.stage='revisar';renderNovo();return}
-  NV.stage='ia';NV.msg='A IA está lendo o contrato e montando as parcelas. Leva até um minuto.';NV.err='';renderNovo();
+  if(!sample){NV.err='AI contract reading is switched off in this demo. Fill in the fields below by hand.';NV.data=vazio();NV.stage='revisar';renderNovo();return}
+  NV.stage='ia';NV.msg='The AI is reading the contract and building the installments. This takes up to a minute.';NV.err='';renderNovo();
   NV.ctl=new AbortController();
   let imgs=null,avisoImg='';
-  if(NV.img){try{const lim=await sample.limits();const L=lim&&lim.images;if(L&&L.mediaTypes.includes(NV.img.type)&&NV.img.size<=L.maxInputBytes)imgs=[NV.img];else avisoImg='A imagem da composição não pôde ser enviada para leitura. Confira os custos à mão.'}catch(e){avisoImg='A imagem da composição não pôde ser enviada para leitura. Confira os custos à mão.'}}
+  if(NV.img){try{const lim=await sample.limits();const L=lim&&lim.images;if(L&&L.mediaTypes.includes(NV.img.type)&&NV.img.size<=L.maxInputBytes)imgs=[NV.img];else avisoImg='The cost breakdown image could not be sent for reading. Check the costs by hand.'}catch(e){avisoImg='The cost breakdown image could not be sent for reading. Check the costs by hand.'}}
   try{const d=await sample.json(promptIA(NV.text,!!imgs),imgs?{signal:NV.ctl.signal,images:imgs}:{signal:NV.ctl.signal});NV.data=normData(d);if(!NV.data.parcelas.length)NV.data.parcelas=vazio().parcelas;if(avisoImg)NV.data.alertas.unshift(avisoImg);NV.stage='revisar'}
   catch(e){if(e&&e.code==='cancelled'){NV.stage='idle'}else{NV.err=errIA(e);NV.data=vazio();NV.stage='revisar'}}
   aplicarPrefill();renderNovo();
 }
 function aplicarPrefill(){if(!NV.data||!NV.prefill)return;if(!NV.data.cliente)NV.data.cliente=NV.prefill.cliente||'';if(!NV.data.nome)NV.data.nome=NV.prefill.nome||'';if(!NV.data.valorTotal&&NV.prefill.valor)NV.data.valorTotal=NV.prefill.valor}
-const SLOTS={contrato:{k:'file',t:'Contrato assinado',sub:'PDF · obrigatório',acc:'application/pdf,.pdf'},proposta:{k:'prop',t:'Proposta comercial',sub:'PDF · recomendado',acc:'application/pdf,.pdf'},custo:{k:'img',t:'Composição do custo',sub:'Imagem da precificação (print). Você também pode colar com Ctrl+V.',acc:'image/png,image/jpeg,image/webp'}};
+const SLOTS={contrato:{k:'file',t:'Signed contract',sub:'PDF · required',acc:'application/pdf,.pdf'},proposta:{k:'prop',t:'Commercial proposal',sub:'PDF · recommended',acc:'application/pdf,.pdf'},custo:{k:'img',t:'Cost breakdown',sub:'Pricing sheet image (screenshot). You can also paste it with Ctrl+V.',acc:'image/png,image/jpeg,image/webp'}};
 function setSlot(slot,f){
   const s=SLOTS[slot];if(!s||!f)return;
-  if(slot==='custo'){if(!/^image\/(png|jpe?g|webp|gif)$/i.test(f.type||'')){NV.err='A composição do custo precisa ser uma imagem PNG, JPG ou WebP.';renderNovo();return}
+  if(slot==='custo'){if(!/^image\/(png|jpe?g|webp|gif)$/i.test(f.type||'')){NV.err='The cost breakdown must be a PNG, JPG or WebP image.';renderNovo();return}
     try{if(NV.imgUrl)URL.revokeObjectURL(NV.imgUrl);NV.imgUrl=URL.createObjectURL(f)}catch(e){NV.imgUrl=''}}
-  else if(!/pdf$/i.test(f.type||'')&&!/\.pdf$/i.test(f.name||'')){NV.err=`${s.t}: envie um arquivo PDF.`;renderNovo();return}
+  else if(!/pdf$/i.test(f.type||'')&&!/\.pdf$/i.test(f.name||'')){NV.err=`${s.t}: please upload a PDF file.`;renderNovo();return}
   NV[s.k]=f;NV.err='';renderNovo();
 }
 async function lerDocs(){
-  if(!NV.file){NV.err='Envie o contrato assinado em PDF.';renderNovo();return}
-  NV.err='';NV.stage='lendo';NV.msg='Abrindo o contrato…';renderNovo();
+  if(!NV.file){NV.err='Upload the signed contract as a PDF.';renderNovo();return}
+  NV.err='';NV.stage='lendo';NV.msg='Opening the contract…';renderNovo();
   let ct='',pt='';
-  try{ct=await pdfText(NV.file)}catch(e){NV.stage='idle';NV.err='Não consegui abrir o contrato. Cole o texto abaixo ou preencha à mão.';renderNovo();return}
-  if(ct.replace(/\s/g,'').length<200){NV.stage='idle';NV.err='O contrato parece ser uma imagem escaneada, sem texto para ler. Cole o texto abaixo ou preencha à mão.';renderNovo();return}
-  if(NV.prop){try{NV.msg='Abrindo a proposta…';renderNovo();pt=await pdfText(NV.prop)}catch(e){pt=''}}
+  try{ct=await pdfText(NV.file)}catch(e){NV.stage='idle';NV.err='Could not open the contract. Paste the text below or fill it in by hand.';renderNovo();return}
+  if(ct.replace(/\s/g,'').length<200){NV.stage='idle';NV.err='The contract looks like a scanned image with no text. Paste the text below or fill it in by hand.';renderNovo();return}
+  if(NV.prop){try{NV.msg='Opening the proposal…';renderNovo();pt=await pdfText(NV.prop)}catch(e){pt=''}}
   NV.text='CONTRATO:\n'+ct.slice(0,60000)+(pt.replace(/\s/g,'').length>100?'\n\nPROPOSTA COMERCIAL:\n'+pt.slice(0,30000):'');
   lerComIA();
 }
@@ -1044,72 +1044,72 @@ function nvIn(path,label,type,val,cls,extra){const id='nv_'+path.replace(/\./g,'
   return `<div class="f ${cls||''}"><label for="${id}">${label}</label><input id="${id}" data-f="${path}" type="${type}"${type==='number'?' step="0.01" inputmode="decimal"':''} value="${esc(val==null?'':val)}"${extra||''}></div>`}
 function nvCk(path,label,val){return `<label class="ck"><input type="checkbox" data-f="${path}"${val?' checked':''}>${label}</label>`}
 function updateSum(){const el=document.getElementById('nv-sum');if(!el||!NV.data)return;const d=NV.data;const s=sum(d.parcelas,x=>C(x.valor)),t=C(d.valorTotal);
-  el.className='sumline '+(s===t&&t>0?'ok':'warn');el.textContent=t>0?(s===t?`As parcelas somam ${R(s)}, igual ao valor do contrato.`:`As parcelas somam ${R(s)} e o contrato vale ${R(t)}. Diferença de ${R(Math.abs(t-s))}.`):'Informe o valor do contrato.'}
+  el.className='sumline '+(s===t&&t>0?'ok':'warn');el.textContent=t>0?(s===t?`Installments add up to ${R(s)}, matching the contract value.`:`Installments add up to ${R(s)} but the contract is ${R(t)}. Difference: ${R(Math.abs(t-s))}.`):'Enter the contract value.'}
 function renderNovo(){
   const el=document.getElementById('nv-root');if(!el)return;
-  const head=`<div class="page-h"><div><h2>Adicionar contrato${NV.prefill?` · ${esc(NV.prefill.cliente)}`:''}</h2><p>Envie o contrato assinado, a proposta e a imagem da composição do custo. O sistema lê cliente, valor, prazo, parcelas e custos, e você confere antes de salvar.</p></div></div>`;
-  if(!canWrite){el.innerHTML=head+'<div class="card pad note">Só quem é do Financeiro (Editor desta página) pode adicionar contratos.</div>';return}
+  const head=`<div class="page-h"><div><h2>Add contract${NV.prefill?` · ${esc(NV.prefill.cliente)}`:''}</h2><p>Upload the signed contract, the proposal and the cost breakdown image. The system reads client, value, timeline, installments and costs, and you review before saving.</p></div></div>`;
+  if(!canWrite){el.innerHTML=head+'<div class="card pad note">Only the Finance team (editors of this page) can add contracts.</div>';return}
   const err=NV.err?`<div class="banner">${esc(NV.err)}</div>`:'';
   if(NV.stage==='idle'){
-    const slot=(id)=>{const s=SLOTS[id],f=NV[s.k];return `<label class="slot${f?' has':''}" data-slot="${id}" for="nv-file-${id}"><span class="slot-t">${s.t}${id==='contrato'?'':'<i>recomendado</i>'}</span>
-      ${id==='custo'&&f&&NV.imgUrl?`<img src="${esc(NV.imgUrl)}" alt="Prévia da composição do custo">`:''}
+    const slot=(id)=>{const s=SLOTS[id],f=NV[s.k];return `<label class="slot${f?' has':''}" data-slot="${id}" for="nv-file-${id}"><span class="slot-t">${s.t}${id==='contrato'?'':'<i>recommended</i>'}</span>
+      ${id==='custo'&&f&&NV.imgUrl?`<img src="${esc(NV.imgUrl)}" alt="Cost breakdown preview">`:''}
       <span class="note">${f?esc(f.name)+' · '+Math.max(1,Math.round(f.size/1024))+' KB':esc(s.sub)}</span>
-      <span class="slot-row"><span class="btn sm">${f?'Trocar':'Escolher arquivo'}</span>${f?`<button class="btn sm ghost danger" type="button" data-nv="rm-slot" data-k="${id}">Remover</button>`:''}</span>
+      <span class="slot-row"><span class="btn sm">${f?'Replace':'Choose file'}</span>${f?`<button class="btn sm ghost danger" type="button" data-nv="rm-slot" data-k="${id}">Remove</button>`:''}</span>
       <input type="file" id="nv-file-${id}" data-slot="${id}" accept="${s.acc}" hidden></label>`};
     el.innerHTML=head+err+`<div class="slots">${slot('contrato')}${slot('proposta')}${slot('custo')}</div>
-    <div class="go-row"><button class="btn pri" type="button" data-nv="go"${NV.file?'':' disabled'}>Ler documentos</button><span class="note">${NV.file?(NV.img?'A IA lê o contrato, a proposta e os custos da imagem.':'Sem a imagem da composição, os custos ficam para você preencher.'):'Arraste os arquivos para os quadros ou clique para escolher.'}</span></div>
-    <div class="steps" style="justify-content:flex-start;margin-top:14px"><span><b>1</b>Você envia os documentos</span><span><b>2</b>A IA lê tudo</span><span><b>3</b>Você confere e salva</span></div>
-    <details class="card pad" style="margin-top:14px"><summary style="cursor:pointer;font-weight:500">PDF escaneado ou sem arquivo? Cole o texto ou preencha à mão</summary><div class="f" style="margin-top:12px"><label for="nv-txt">Texto do contrato</label><textarea id="nv-txt" style="min-height:140px"></textarea></div><div class="m-act" style="margin-top:10px;justify-content:flex-start"><button class="btn" data-nv="txt" type="button">Ler este texto</button><button class="btn ghost" data-nv="manual" type="button">Preencher à mão</button></div></details>`;
+    <div class="go-row"><button class="btn pri" type="button" data-nv="go"${NV.file?'':' disabled'}>Read documents</button><span class="note">${NV.file?(NV.img?'The AI reads the contract, the proposal and the costs in the image.':'Without the cost breakdown image, you fill in the costs yourself.'):'Drag files onto the boxes or click to choose.'}</span></div>
+    <div class="steps" style="justify-content:flex-start;margin-top:14px"><span><b>1</b>You upload the documents</span><span><b>2</b>The AI reads everything</span><span><b>3</b>You review and save</span></div>
+    <details class="card pad" style="margin-top:14px"><summary style="cursor:pointer;font-weight:500">Scanned PDF or no file? Paste the text or fill it in by hand</summary><div class="f" style="margin-top:12px"><label for="nv-txt">Contract text</label><textarea id="nv-txt" style="min-height:140px"></textarea></div><div class="m-act" style="margin-top:10px;justify-content:flex-start"><button class="btn" data-nv="txt" type="button">Read this text</button><button class="btn ghost" data-nv="manual" type="button">Fill in by hand</button></div></details>`;
     return}
   if(NV.stage==='lendo'||NV.stage==='ia'||NV.stage==='salvando'){
-    el.innerHTML=head+`<div class="card pad" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="spin"></span><span style="flex:1;min-width:0">${esc(NV.msg)}${NV.file?`<br><span class="note">${esc(NV.file.name)}</span>`:''}</span>${NV.stage==='ia'?'<button class="btn sm" data-nv="stop" type="button">Parar</button>':''}</div>`;
+    el.innerHTML=head+`<div class="card pad" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="spin"></span><span style="flex:1;min-width:0">${esc(NV.msg)}${NV.file?`<br><span class="note">${esc(NV.file.name)}</span>`:''}</span>${NV.stage==='ia'?'<button class="btn sm" data-nv="stop" type="button">Stop</button>':''}</div>`;
     return}
   const d=NV.data;
   el.innerHTML=head+err+`<div class="stack">
-    ${d.alertas.length?`<div class="check warn"><span>!</span><div><b>Confira antes de salvar</b><ul class="alerts">${d.alertas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>`:''}
-    <section class="card pad"><p class="sec-t">Projeto${NV.file?` · ${esc(NV.file.name)}`:''}</p><div class="fg3">
-      ${nvIn('cliente','Cliente *','text',d.cliente)}${nvIn('nome','Projeto *','text',d.nome,'span2')}
-      ${nvIn('valorTotal','Valor do contrato (R$) *','number',d.valorTotal)}${nvIn('assinadoEm','Assinado em','date',d.assinadoEm)}
-      <div class="f"><label for="nv_status">Situação</label><select id="nv_status" data-f="status">${Object.entries(ST_PROJ).map(([k,v])=>`<option value="${k}"${k===d.status?' selected':''}>${v[0]}</option>`).join('')}</select></div>
-      ${nvIn('inicio','Início','date',d.inicio)}${nvIn('fimPrevisto','Entrega prevista','date',d.fimPrevisto)}<div></div>
-      ${nvIn('obs','Observações','textarea',d.obs,'span2')}
-      ${(NV.file||NV.prop||NV.img)&&assets?`<div class="f" style="justify-content:flex-end">${nvCk('__anexar','Guardar os documentos junto do projeto',NV.anexar)}</div>`:''}
+    ${d.alertas.length?`<div class="check warn"><span>!</span><div><b>Review before saving</b><ul class="alerts">${d.alertas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>`:''}
+    <section class="card pad"><p class="sec-t">Project${NV.file?` · ${esc(NV.file.name)}`:''}</p><div class="fg3">
+      ${nvIn('cliente','Client *','text',d.cliente)}${nvIn('nome','Project *','text',d.nome,'span2')}
+      ${nvIn('valorTotal','Contract value (R$) *','number',d.valorTotal)}${nvIn('assinadoEm','Signed on','date',d.assinadoEm)}
+      <div class="f"><label for="nv_status">Status</label><select id="nv_status" data-f="status">${Object.entries(ST_PROJ).map(([k,v])=>`<option value="${k}"${k===d.status?' selected':''}>${v[0]}</option>`).join('')}</select></div>
+      ${nvIn('inicio','Start','date',d.inicio)}${nvIn('fimPrevisto','Expected delivery','date',d.fimPrevisto)}<div></div>
+      ${nvIn('obs','Notes','textarea',d.obs,'span2')}
+      ${(NV.file||NV.prop||NV.img)&&assets?`<div class="f" style="justify-content:flex-end">${nvCk('__anexar','Store the documents with the project',NV.anexar)}</div>`:''}
     </div></section>
-    ${d.composicao?`<section class="card pad comp"><p class="sec-t">Composição do preço · lida da imagem</p><table><tbody>${d.composicao.linhas.map(l=>`<tr class="${l.destaque?'b':''}"><td>${esc(l.rotulo)}</td><td class="r num">${R(C(l.valor))}</td></tr>`).join('')}</tbody></table>${d.composicao.liquido!=null||d.composicao.margem!=null?`<div class="foot">${d.composicao.liquido!=null?`<span>Líquido para a E2M <b class="num">${R(C(d.composicao.liquido))}</b></span>`:''}${d.composicao.margem!=null?`<span>Margem <b class="num">${(d.composicao.margem*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b></span>`:''}</div>`:''}<p class="note" style="margin:8px 0 0">Os custos abaixo vieram desta composição. Confira os valores com a imagem.</p></section>`:''}
-    <section class="card pad"><p class="sec-t">Parcelas</p><div class="erows">${d.parcelas.map((x,i)=>`<div class="erow">
-      ${nvIn(`parcelas.${i}.descricao`,'Descrição','text',x.descricao,'d')}${nvIn(`parcelas.${i}.valor`,'Valor (R$)','number',x.valor)}${nvIn(`parcelas.${i}.vencimento`,'Vencimento','date',x.vencimento)}${nvIn(`parcelas.${i}.condicao`,'Condição','text',x.condicao,'d')}
-      <div class="erow-a">${nvCk(`parcelas.${i}.estimada`,'Data estimada',x.estimada)}<button class="btn sm ghost danger" data-nv="rm-p" data-i="${i}" type="button">Remover</button></div></div>`).join('')}</div>
+    ${d.composicao?`<section class="card pad comp"><p class="sec-t">Price breakdown · read from the image</p><table><tbody>${d.composicao.linhas.map(l=>`<tr class="${l.destaque?'b':''}"><td>${esc(l.rotulo)}</td><td class="r num">${R(C(l.valor))}</td></tr>`).join('')}</tbody></table>${d.composicao.liquido!=null||d.composicao.margem!=null?`<div class="foot">${d.composicao.liquido!=null?`<span>Net to E2M <b class="num">${R(C(d.composicao.liquido))}</b></span>`:''}${d.composicao.margem!=null?`<span>Margin <b class="num">${(d.composicao.margem*100).toLocaleString('en-US',{maximumFractionDigits:1})}%</b></span>`:''}</div>`:''}<p class="note" style="margin:8px 0 0">The costs below came from this breakdown. Check the amounts against the image.</p></section>`:''}
+    <section class="card pad"><p class="sec-t">Installments</p><div class="erows">${d.parcelas.map((x,i)=>`<div class="erow">
+      ${nvIn(`parcelas.${i}.descricao`,'Description','text',x.descricao,'d')}${nvIn(`parcelas.${i}.valor`,'Amount (R$)','number',x.valor)}${nvIn(`parcelas.${i}.vencimento`,'Due date','date',x.vencimento)}${nvIn(`parcelas.${i}.condicao`,'Condition','text',x.condicao,'d')}
+      <div class="erow-a">${nvCk(`parcelas.${i}.estimada`,'Estimated date',x.estimada)}<button class="btn sm ghost danger" data-nv="rm-p" data-i="${i}" type="button">Remove</button></div></div>`).join('')}</div>
       <div id="nv-sum" class="sumline"></div>
-      <div class="m-act" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" data-nv="add-p" type="button">+ Parcela</button></div></section>
-    <section class="card pad"><p class="sec-t">Custos do projeto</p><p class="note" style="margin:-4px 0 12px">Gastos que a E2M paga para executar: laboratório, material, usinagem, deslocamento. A taxa da FIPAI é calculada sozinha.</p><div class="erows">${d.custos.map((x,i)=>`<div class="erow c">
-      ${nvIn(`custos.${i}.descricao`,'Descrição','text',x.descricao,'d')}${nvIn(`custos.${i}.valor`,'Valor (R$)','number',x.valor)}${nvIn(`custos.${i}.data`,'Data','date',x.data)}
-      <div class="erow-a">${nvCk(`custos.${i}.pago`,'Já pago',x.pago)}<button class="btn sm ghost danger" data-nv="rm-c" data-i="${i}" type="button">Remover</button></div></div>`).join('')||'<p class="note" style="margin:0">Nenhum custo lido no contrato.</p>'}</div>
-      <div class="m-act" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" data-nv="add-c" type="button">+ Custo</button></div></section>
-    <div class="m-act"><button class="btn ghost" data-nv="discard" type="button">Descartar</button><button class="btn pri" data-nv="save" type="button">Salvar projeto</button></div>
+      <div class="m-act" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" data-nv="add-p" type="button">+ Installment</button></div></section>
+    <section class="card pad"><p class="sec-t">Project costs</p><p class="note" style="margin:-4px 0 12px">Expenses E2M pays to deliver: lab work, materials, machining, travel. The FIPAI fee is calculated automatically.</p><div class="erows">${d.custos.map((x,i)=>`<div class="erow c">
+      ${nvIn(`custos.${i}.descricao`,'Description','text',x.descricao,'d')}${nvIn(`custos.${i}.valor`,'Amount (R$)','number',x.valor)}${nvIn(`custos.${i}.data`,'Date','date',x.data)}
+      <div class="erow-a">${nvCk(`custos.${i}.pago`,'Already paid',x.pago)}<button class="btn sm ghost danger" data-nv="rm-c" data-i="${i}" type="button">Remove</button></div></div>`).join('')||'<p class="note" style="margin:0">No costs read from the contract.</p>'}</div>
+      <div class="m-act" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" data-nv="add-c" type="button">+ Cost</button></div></section>
+    <div class="m-act"><button class="btn ghost" data-nv="discard" type="button">Discard</button><button class="btn pri" data-nv="save" type="button">Save project</button></div>
   </div>`;
   updateSum();
 }
 async function salvarNovo(){
   const d=NV.data;const falta=[];
-  if(!String(d.cliente||'').trim())falta.push('o cliente');if(!String(d.nome||'').trim())falta.push('o nome do projeto');if(!(Number(d.valorTotal)>0))falta.push('o valor do contrato');
-  if(falta.length){NV.err='Preencha '+falta.join(', ')+'.';renderNovo();window.scrollTo(0,0);return}
-  NV.stage='salvando';NV.msg='Salvando o projeto…';renderNovo();
+  if(!String(d.cliente||'').trim())falta.push('the client');if(!String(d.nome||'').trim())falta.push('the project name');if(!(Number(d.valorTotal)>0))falta.push('the contract value');
+  if(falta.length){NV.err='Please fill in '+falta.join(', ')+'.';renderNovo();window.scrollTo(0,0);return}
+  NV.stage='salvando';NV.msg='Saving the project…';renderNovo();
   const id=slug(d.cliente+' '+d.nome);let contrato=null,aviso='';
   let proposta=null,composicaoImg=null;
   if(NV.anexar&&assets){
-    const up=async f=>{if(!f)return null;try{const r=await assets.upload(f);return {assetId:r.id,arquivo:f.name}}catch(e){aviso=' Algum documento não foi guardado.';return null}};
-    NV.msg='Guardando os documentos…';renderNovo();
+    const up=async f=>{if(!f)return null;try{const r=await assets.upload(f);return {assetId:r.id,arquivo:f.name}}catch(e){aviso=' Some documents were not stored.';return null}};
+    NV.msg='Storing the documents…';renderNovo();
     contrato=await up(NV.file);proposta=await up(NV.prop);composicaoImg=await up(NV.img);
   }
-  const parcelas=d.parcelas.filter(x=>x.descricao||x.valor).map((x,i)=>({id:'p'+(i+1),descricao:x.descricao||`Parcela ${i+1}`,valor:Number(x.valor)||0,vencimento:x.vencimento||null,estimada:!!x.estimada,condicao:x.condicao||null,recebidoEm:null,taxa:null,doc:null}));
+  const parcelas=d.parcelas.filter(x=>x.descricao||x.valor).map((x,i)=>({id:'p'+(i+1),descricao:x.descricao||`Installment ${i+1}`,valor:Number(x.valor)||0,vencimento:x.vencimento||null,estimada:!!x.estimada,condicao:x.condicao||null,recebidoEm:null,taxa:null,doc:null}));
   try{
     await db.collection('projetos').doc(id).set({cliente:String(d.cliente).trim(),nome:String(d.nome).trim(),valorTotal:Number(d.valorTotal),status:d.status||'andamento',inicio:d.inicio||null,fimPrevisto:d.fimPrevisto||null,assinadoEm:d.assinadoEm||null,obs:d.obs||null,parcelas,contrato,proposta,composicaoImg,composicao:d.composicao||null});
     if(NV.prefill&&NV.prefill.oppId){try{await db.collection('pipeline').doc(NV.prefill.oppId).update({projetoId:id})}catch(e){}}
     let n=0;
-    for(const c of d.custos){if(!c.descricao&&!c.valor)continue;n++;await db.collection('lancamentos').doc(slug(c.descricao||'custo')).set({tipo:'saida',data:c.data||d.inicio||hoje(),descricao:c.descricao||'Custo do projeto',valor:Number(c.valor)||0,categoria:'Custo de projeto',conta:'fipai',projetoId:id,doc:null,previsto:!c.pago})}
-    try{await db.collection('log').add({em:new Date().toISOString(),quem:myId,acao:`Adicionou o contrato ${d.cliente} · ${d.nome} (${R(C(d.valorTotal))}, ${parcelas.length} parcela(s), ${n} custo(s))`})}catch(e){}
+    for(const c of d.custos){if(!c.descricao&&!c.valor)continue;n++;await db.collection('lancamentos').doc(slug(c.descricao||'custo')).set({tipo:'saida',data:c.data||d.inicio||hoje(),descricao:c.descricao||'Project cost',valor:Number(c.valor)||0,categoria:'Project cost',conta:'fipai',projetoId:id,doc:null,previsto:!c.pago})}
+    try{await db.collection('log').add({em:new Date().toISOString(),quem:myId,acao:`Added contract ${d.cliente} · ${d.nome} (${R(C(d.valorTotal))}, ${parcelas.length} installment(s), ${n} cost(s))`})}catch(e){}
     resetNV();
-    toast('Projeto salvo.'+aviso);location.hash='projetos';
+    toast('Project saved.'+aviso);location.hash='projetos';
   }catch(e){NV.stage='revisar';NV.err=msgErr(e);renderNovo()}
 }
 function nvField(e){const t=e.target;if(!t||!t.dataset||!t.dataset.f||!t.closest('#nv-root')||!NV.data)return;
@@ -1127,7 +1127,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='stop'&&NV.ctl)NV.ctl.abort();
   if(a==='go')lerDocs();
   if(a==='rm-slot'){e.preventDefault();const s=SLOTS[b.dataset.k];if(s){NV[s.k]=null;if(b.dataset.k==='custo'&&NV.imgUrl){try{URL.revokeObjectURL(NV.imgUrl)}catch(x){}NV.imgUrl=''}}renderNovo()}
-  if(a==='txt'){const t=document.getElementById('nv-txt').value.trim();if(t.length<100){NV.err='Cole o texto completo do contrato.';renderNovo();return}NV.file=null;NV.text=t;lerComIA()}
+  if(a==='txt'){const t=document.getElementById('nv-txt').value.trim();if(t.length<100){NV.err='Paste the full contract text.';renderNovo();return}NV.file=null;NV.text=t;lerComIA()}
   if(a==='manual'){NV.err='';NV.data=vazio();aplicarPrefill();NV.stage='revisar';renderNovo()}
   if(a==='add-p'){NV.data.parcelas.push({descricao:'',valor:null,vencimento:null,estimada:false,condicao:''});renderNovo()}
   if(a==='rm-p'){NV.data.parcelas.splice(i,1);renderNovo()}
